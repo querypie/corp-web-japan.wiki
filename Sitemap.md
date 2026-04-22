@@ -1,8 +1,16 @@
 # Sitemap
 
-Base URL: https://stage.querypie.ai/
+## Writing guidelines
 
-This page lists implemented site content except blog content.
+- This page lists implemented site content except blog content.
+- Blog content should be excluded from this document and documented separately on the Blog page.
+- Include implemented main pages and non-blog content indexes relevant to the current site structure.
+- For content lists, record the page title and its destination URL.
+- Use the stage site URL as the base URL for all listed links.
+- Organize the document from higher-level pages to individual content items.
+- This document is based on the current code implementation.
+
+Base URL: https://stage.querypie.ai/
 
 ## Main pages
 - [Home — 信頼できるAIが、現場を動かす｜QueryPie AI](https://stage.querypie.ai/)
