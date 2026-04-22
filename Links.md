@@ -1,15 +1,15 @@
 # Links
 
-## 작성 지침
+## Writing guidelines
 
-- Sitemap 을 복제하여 시작하되, 각 페이지에서 다른 페이지로 향하는 링크 내역을 모두 조사한다.
-- 각 페이지에서 button, a 등 cursor 의 액션을 받아들이는 모든 요소를 검사한다.
-- Folded item 을 expand 하는 UX 는 `folded item` 으로 표기한다.
-- Carousel type 의 list 를 rolling 하는 UX 가 있으면 해당 유형이라고 표기한다.
-- 다른 페이지를 가리키는 링크 요소라면, 사이트 내 링크는 destination URI 를, 외부 사이트는 full URL 을 적는다.
-- GNB, Header, Footer 등 공통 요소는 별도의 페이지처럼 가장 앞에 구분하여 정리한다.
-- 각 페이지 하위 bullet list 에는 해당 컨텐츠 고유의 링크 요소만 나열한다.
-- 본 문서는 코드 구현 기준으로 정리했다.
+- Start from the Sitemap structure and investigate every link or action that points from each page to another page or destination.
+- Inspect every element that accepts cursor-driven interaction, including `button`, `a`, and equivalent interactive controls.
+- If the UX expands a folded item, label it as `folded item`.
+- If the UX rolls or rotates a carousel-style list, label it by that interaction type.
+- If an interactive element points to another page, record either the destination URI for internal links or the full URL for external links.
+- Treat shared elements such as the GNB, Header, and Footer as separate sections and place them at the beginning of the Links page.
+- Under each page section, list only the link or action elements unique to that page’s own content.
+- This document is organized based on the current code implementation.
 
 Base URL: https://stage.querypie.ai/
 
