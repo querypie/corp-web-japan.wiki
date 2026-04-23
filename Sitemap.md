@@ -25,23 +25,23 @@ Base URL: https://stage.querypie.ai/
   - Original title: 信頼できるAIが、現場を動かす｜QueryPie AI
   - Korean translation: 신뢰할 수 있는 AI가 현장을 움직인다｜QueryPie AI
 - [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
-  - Original title: 作業を減らし、成果を増やす。
-  - Korean translation: 작업을 줄이고, 성과를 늘린다.
+  - Original title: 作業を減らし、成果を増やす。| AI Crew | QueryPie AI
+  - Korean translation: 작업을 줄이고, 성과를 늘린다.| AI Crew | QueryPie AI
 - [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
   - Original title: 自社サービスをAI搭載SaaSへ最短で進化させる | AI Dashi | QueryPie AI
   - Korean translation: 자사 서비스를 AI 탑재 SaaS로 가장 빠르게 진화시킨다 | AI Dashi | QueryPie AI
 - [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
-  - Original title: ユースケース | AI Crew
-  - Korean translation: 유스케이스 | AI Crew
+  - Original title: ~~ユースケース | AI Crew~~ => 活用事例 | QueryPie AI
+  - Korean translation: 유스케이스 | ~~AI Crew~~QueryPie AI
 - [`/blog`](https://stage.querypie.ai/blog)
-  - Original title: ブログ | *AI Staff* 
-  - Korean translation: 블로그 | AI Staff
+  - Original title: ブログ | ~~AI Staff~~QueryPie AI
+  - Korean translation: 블로그 | ~~AI Staff~~QueryPie AI
 - [`/whitepaper`](https://stage.querypie.ai/whitepaper)
-  - Original title: ホワイトペーパー | AI Staff
-  - Korean translation: 화이트페이퍼 | AI Staff
+  - Original title: ホワイトペーパー | ~~AI Staff~~QueryPie AI
+  - Korean translation: 화이트페이퍼 | ~~AI Staff~~QueryPie AI
 - [`/events`](https://stage.querypie.ai/events)
-  - Original title: イベント | AI Staff
-  - Korean translation: 이벤트 | AI Staff
+  - Original title: イベント | ~~AI Staff~~QueryPie AI
+  - Korean translation: 이벤트 | ~~AI Staff~~QueryPie AI
 
 ## Separated comparison pages
 
