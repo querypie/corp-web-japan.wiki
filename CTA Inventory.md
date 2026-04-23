@@ -46,7 +46,7 @@ Shared across public pages via header, footer, and floating CTA.
 | プライバシーポリシー | 개인정보 처리방침 | [/ja/privacy-policy](https://www.querypie.com/ja/privacy-policy) | [/ja/privacy-policy](https://www.querypie.com/ja/privacy-policy) |
 | EULA | EULA | [/ja/eula](https://www.querypie.com/ja/eula) | [/ja/eula](https://www.querypie.com/ja/eula) |
 
-## Home (`/`)
+## Home ([`/`](https://querypie.ai/))
 
 | CTA name | Korean translation | Current link | Target link |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Notes:
 - The generic top-page download CTAs were previously discussed to converge on whitepaper `24`.
 - The second whitepaper card CTA remains the page-specific whitepaper `30` download.
 
-## AI Crew (`/solutions/ai-crew`)
+## AI Crew ([`/solutions/ai-crew`](https://querypie.ai/solutions/ai-crew))
 
 | CTA name | Korean translation | Current link | Target link |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ Notes:
 - `活用事例を見る` and `すべての活用事例を見る` should point to the real demo/use-cases destination rather than an in-page anchor.
 - `進め方を相談する` and other consultation CTAs should resolve to `contact-us`.
 
-## AI Dashi (`/solutions/ai-dashi`)
+## AI Dashi ([`/solutions/ai-dashi`](https://querypie.ai/solutions/ai-dashi))
 
 | CTA name | Korean translation | Current link | Target link |
 | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Notes:
 - The page-specific download CTA is best aligned to the AI Dashi whitepaper `30`, not the generic `/whitepapers` index.
 - The FAQ CTA and final CTA should both resolve to `contact-us`.
 
-## Use Cases (`/demo/use-cases`)
+## Use Cases ([`/demo/use-cases`](https://querypie.ai/demo/use-cases))
 
 | CTA name | Korean translation | Current link | Target link |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ Notes:
 | すべての活用事例を見る | 모든 활용 사례 보기 | [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
 | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
 
-## Blog (`/blog`)
+## Blog ([`/blog`](https://querypie.ai/blog))
 
 No dedicated CTA buttons on the page body.
 
@@ -131,7 +131,7 @@ CTA-like navigation / links:
 | ブログ | 블로그 | [/blog](/blog) | [/blog](https://querypie.ai/blog) |
 | Blog card items | 블로그 카드 항목 | Each card uses its item URL from `src/content/resources/blog.ts` | Each card should keep its item URL from `src/content/resources/blog.ts` |
 
-## Whitepapers (`/whitepapers`)
+## Whitepapers ([`/whitepapers`](https://querypie.ai/whitepapers))
 
 No dedicated CTA buttons on the page body.
 
@@ -147,7 +147,7 @@ CTA-like navigation / links:
 | ブログ | 블로그 | [/blog](/blog) | [/blog](https://querypie.ai/blog) |
 | Whitepaper card items | 화이트페이퍼 카드 항목 | Each card uses its item URL from `src/content/whitepapers.ts` | Each card should keep its item URL from `src/content/whitepapers.ts` |
 
-## Events (`/events`)
+## Events ([`/events`](https://querypie.ai/events))
 
 Latest `main` currently returns `notFound()` unless the `unblock` query parameter is present.
 
@@ -165,7 +165,7 @@ CTA-like navigation / links:
 | ブログ | 블로그 | [/blog](/blog) | [/blog](https://querypie.ai/blog) |
 | Event card items | 이벤트 카드 항목 | Each card uses its item URL from `src/content/resources/events.ts` | Each card should keep its item URL from `src/content/resources/events.ts` |
 
-## Event post detail (`/posts/[category]/[slug]`)
+## Event post detail ([`/posts/[category]/[slug]`](https://querypie.ai/posts/%5Bcategory%5D/%5Bslug%5D))
 
 Currently used for local event posts on latest `main`.
 
