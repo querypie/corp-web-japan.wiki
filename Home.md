@@ -4,8 +4,11 @@ This wiki organizes the corp-web-japan site structure and blog implementation st
 
 ## Pages
 
-- [[Sitemap]] — site content list excluding blog content
-- [[Blog]] — blog implementation status and blog content list
+- [[Sitemap]] — site structure and current main pages on the latest implementation
+- [[Links]] — implemented interactive links and navigation destinations
+- [[Blog]] — blog implementation status and current local blog index coverage
+- [[WhitePapers]] — whitepaper mapping and whitepaper-related comparison notes
+- [[Events]] — events mapping and event-related comparison notes
 
 ## Base URL
 
