@@ -2,69 +2,68 @@
 
 ## Writing guidelines
 
-- This page documents implemented interactive links and navigation actions based on the latest `main` branch code.
-- Base URL for internal links in this document: `https://stage.querypie.ai/`.
-- Start from the Sitemap structure, then document shared navigation first and page-specific links second.
-- Treat shared elements such as Header / GNB and Footer as separate common sections at the top of the page.
-- For each page section, list only the links and interaction elements that are unique to that page’s own content.
-- Record internal links with full stage URLs.
+- This page must reflect the latest `origin/main` implementation of `corp-web-japan`, not an in-progress feature branch.
+- Document only links and interactive navigation behavior that are actually implemented in the live code.
+- Use the current source of truth in this order:
+  - `src/components/layout/site-header.tsx`
+  - `src/components/layout/site-footer.tsx`
+  - route files under `src/app/**/page.tsx`
+  - referenced content files such as `src/content/top-page.ts`, `src/content/home.ts`, `src/content/resources/blog.ts`, and `src/content/whitepapers.ts`
+- Record internal links with full stage URLs based on `https://stage.querypie.ai`.
 - Record external links with their full destination URL.
-- If an item expands or collapses content in place, label it as `folded item` or `toggle action` and note that it has no destination.
-- If an item switches tabs, slides, or filtered states in place, label it as `tab switch` or `state switch` and note that it has no destination.
-- If an index page renders cards from structured content, document the card links as part of that index page section.
-- If a route family exists in code but is intentionally excluded from the current site architecture, note that explicitly instead of listing it as a normal navigation destination.
-- This document should be kept aligned with the latest `main` branch implementation, not with older wiki text or planning notes.
+- If an item opens, closes, expands, filters, scrolls, switches tabs, or zooms in place, describe it as an in-place interaction and note that it has no destination URL.
+- If a route exists in code but currently returns `notFound()` or is intentionally excluded from shared navigation, document that in the route policy section instead of listing it as a normal destination.
+- For resource hubs, document both the shared sidebar links and the card destinations configured in structured content.
 
-Base URL: https://stage.querypie.ai/
+Base URL: https://stage.querypie.ai
+Reference repo revision: `origin/main` @ `c48bef2` (`Fix AI Dashi value diagram (#51)`)
 
 ## Common — Header / GNB
 - Logo — internal link — https://stage.querypie.ai/
-- サービス — folded menu toggle — expands in place; no destination
+- サービス — menu toggle — opens/closes in place; no destination
   - AIプラットフォーム｜AIP — external link — https://www.querypie.com/ja/solutions/aip
   - アクセス制御プラットフォーム｜ACP — external link — https://www.querypie.com/ja/solutions/acp
   - AI専門家伴走支援｜FDE — external link — https://www.querypie.com/ja/solutions/aip/fde-services
-- ソリューション — folded menu toggle — expands in place; no destination
+- ソリューション — menu toggle — opens/closes in place; no destination
   - 社内業務効率化｜AI Crew — internal link — https://stage.querypie.ai/solutions/ai-crew
   - 自社サービスAI化｜AI Dashi — internal link — https://stage.querypie.ai/solutions/ai-dashi
-- デモ — folded menu toggle — expands in place; no destination
-  - ユースケース — internal link — https://stage.querypie.ai/demo/use-cases
-  - AIP機能 — external link — https://www.querypie.com/ja/solutions/aip
-  - ACP機能 — external link — https://www.querypie.com/ja/solutions/acp
-- リソース — folded menu toggle — expands in place; no destination
-  - 紹介資料 — external link — https://www.querypie.com/ja/features/documentation/aip-introduction-download
-  - 用語集 — external link — https://www.querypie.com/ja/features/documentation/glossary-items
-  - マニュアル — external link — https://www.querypie.com/ja/features/documentation/querypie-install-guide
+- デモ — menu toggle — opens/closes in place; no destination
+  - ユースケース — external link — https://www.querypie.com/ja/features/demo?category=use-cases
+  - AIP機能 — external link — https://www.querypie.com/ja/features/demo?category=aip-features
+  - ACP機能 — external link — https://www.querypie.com/ja/features/demo?category=acp-features
+- リソース — menu toggle — opens/closes in place; no destination
+  - 紹介資料 — external link — https://www.querypie.com/features/ja/documentation?category=introduction-deck
+  - 用語集 — external link — https://www.querypie.com/ja/features/documentation?category=glossary
+  - マニュアル — external link — https://www.querypie.com/ja/features/documentation?category=manual
   - ホワイトペーパー — internal link — https://stage.querypie.ai/whitepapers
   - ブログ — internal link — https://stage.querypie.ai/blog
-  - イベント — internal link — https://stage.querypie.ai/events
-- 会社情報 — folded menu toggle — expands in place; no destination
+- 会社情報 — menu toggle — opens/closes in place; no destination
   - 私たちについて — external link — https://www.querypie.com/ja/company/about-us
   - 認証情報 — external link — https://www.querypie.com/ja/company/certifications
   - ニュース — external link — https://www.querypie.com/ja/company/news
   - お問い合わせ — external link — https://www.querypie.com/ja/company/contact-us
-- お問い合わせ — header CTA — external link — https://www.querypie.com/ja/company/contact-us
-- Backdrop close — dismiss action — closes open menu; no destination
+- Header CTA: お問い合わせ — external link — https://www.querypie.com/ja/company/contact-us
+- Backdrop close button — dismiss action — closes open menu in place; no destination
 
 ## Common — Footer
-- ソーシャル: LinkedIn — external link — https://kr.linkedin.com/company/querypie-01
-- ソーシャル: YouTube — external link — https://www.youtube.com/@querypie
-- ソーシャル: X — external link — https://x.com/querypie
-- ソーシャル: Facebook — external link — https://www.facebook.com/querypie
-- ソーシャル: Instagram — external link — https://www.instagram.com/querypie.ai/
+- Social: LinkedIn — external link — https://kr.linkedin.com/company/querypie-01
+- Social: YouTube — external link — https://www.youtube.com/@querypie
+- Social: X — external link — https://x.com/querypie
+- Social: Facebook — external link — https://www.facebook.com/querypie
+- Social: Instagram — external link — https://www.instagram.com/querypie.ai/
 - サービス > AIプラットフォーム｜AIP — external link — https://www.querypie.com/ja/solutions/aip
 - サービス > アクセス制御プラットフォーム｜ACP — external link — https://www.querypie.com/ja/solutions/acp
 - サービス > AI専門家伴走支援｜FDE — external link — https://www.querypie.com/ja/solutions/aip/fde-services
 - ソリューション > 社内業務効率化｜AI Crew — internal link — https://stage.querypie.ai/solutions/ai-crew
 - ソリューション > 自社サービスAI化｜AI Dashi — internal link — https://stage.querypie.ai/solutions/ai-dashi
-- デモ > 活用事例 — internal link — https://stage.querypie.ai/demo/use-cases
-- デモ > AIP 機能 — external link — https://www.querypie.com/ja/solutions/aip
-- デモ > ACP 機能 — external link — https://www.querypie.com/ja/solutions/acp
-- リソース > 紹介資料 — external link — https://www.querypie.com/ja/features/documentation/aip-introduction-download
-- リソース > 用語集 — external link — https://www.querypie.com/ja/features/documentation/glossary-items
-- リソース > マニュアル — external link — https://www.querypie.com/ja/features/documentation/querypie-install-guide
+- デモ > 活用事例 — external link — https://www.querypie.com/ja/features/demo?category=use-cases
+- デモ > AIP 機能 — external link — https://www.querypie.com/ja/features/demo?category=aip-features
+- デモ > ACP 機能 — external link — https://www.querypie.com/ja/features/demo?category=acp-features
+- リソース > 紹介資料 — external link — https://www.querypie.com/features/ja/documentation?category=introduction-deck
+- リソース > 用語集 — external link — https://www.querypie.com/ja/features/documentation?category=glossary
+- リソース > マニュアル — external link — https://www.querypie.com/ja/features/documentation?category=manual
 - リソース > ホワイトペーパー — internal link — https://stage.querypie.ai/whitepapers
 - リソース > ブログ — internal link — https://stage.querypie.ai/blog
-- リソース > イベント — internal link — https://stage.querypie.ai/events
 - 会社情報 > 会社概要 — external link — https://www.querypie.com/ja/company/about-us
 - 会社情報 > 認定・認証 — external link — https://www.querypie.com/ja/company/certifications
 - 会社情報 > ニュース — external link — https://www.querypie.com/ja/company/news
@@ -75,109 +74,105 @@ Base URL: https://stage.querypie.ai/
 - Legal > EULA — external link — https://www.querypie.com/ja/eula
 
 ## Home — /
-- 導入相談・デモ依頼 — floating in-page CTA — #contact
-- お問い合わせ — hero CTA — #contact
-- 資料をダウンロード — hero CTA — #download
-- AI Crew card — clickable card / internal link — https://stage.querypie.ai/solutions/ai-crew
-- AI Dashi card — clickable card / internal link — https://stage.querypie.ai/solutions/ai-dashi
+- Floating CTA: 導入相談・デモ依頼 — in-page anchor — https://stage.querypie.ai/#contact
+- Hero CTA: お問い合わせ — in-page anchor — https://stage.querypie.ai/#contact
+- Hero CTA: 資料をダウンロード — in-page anchor — https://stage.querypie.ai/#download
+- Solution card: 社内業務効率化の進め方を見る — internal link — https://stage.querypie.ai/solutions/ai-crew
+- Solution card: 自社サービスAI化の進め方を見る — internal link — https://stage.querypie.ai/solutions/ai-dashi
 - Roadmap tab: 社内業務効率化 — tab switch — switches content in place; no destination
 - Roadmap tab: 自社サービスAI化 — tab switch — switches content in place; no destination
-- Roadmap link card: 社内業務効率化の進め方を見る — clickable card / internal link — https://stage.querypie.ai/solutions/ai-crew
-- Roadmap link card: 自社サービスAI化の進め方を見る — clickable card / internal link — https://stage.querypie.ai/solutions/ai-dashi
-- Security CTA — external link — https://trust.querypie.com/
+- Roadmap link card: 社内業務効率化の進め方を見る — internal link — https://stage.querypie.ai/solutions/ai-crew
+- Roadmap link card: 自社サービスAI化の進め方を見る — internal link — https://stage.querypie.ai/solutions/ai-dashi
+- Campaign CTA: 無料でダウンロードする — in-page anchor — https://stage.querypie.ai/#contact
+- Security CTA: セキュリティ・コンプライアンス（Trust Center）の詳細を見る — external link — https://trust.querypie.com/
 - Whitepaper card: なぜ今、日本企業がAIトランスフォーメーションに取り組むべきなのか — external link — https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan
-- Whitepaper card fold: 目次を見る — folded item — expands in place; no destination
+- Whitepaper card action: 目次を見る — expand/collapse action — toggles in place; no destination
+- Whitepaper card CTA: 無料ダウンロード — external link — https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan
 - Whitepaper card: SaaSの終焉か、進化か 〜AIエージェント時代にSaaS企業が取るべき戦略〜 — external link — https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution
-- Whitepaper card fold: 目次を見る — folded item — expands in place; no destination
-- Final CTA: デモを依頼 — in-page anchor — #contact
-- Final CTA: 資料をダウンロード — in-page anchor — #download
-- Final CTA: 導入について相談する — in-page anchor — #contact
+- Whitepaper card action: 目次を見る — expand/collapse action — toggles in place; no destination
+- Whitepaper card CTA: 無料ダウンロード — external link — https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution
+- Final CTA: デモを依頼 — in-page anchor — https://stage.querypie.ai/#contact
+- Final CTA: 資料をダウンロード — in-page anchor — https://stage.querypie.ai/#download
+- Final CTA: 導入について相談する — in-page anchor — https://stage.querypie.ai/#contact
 
 ## AI Crew — /solutions/ai-crew
-- 導入相談・デモ依頼 — floating in-page CTA — #contact
-- 業務に合うAI活用を相談する — hero CTA — #contact
-- 活用事例を見る — hero CTA — #roles
-- ホワイトペーパーを読む — external link — https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan
+- Floating CTA: 導入相談・デモ依頼 — in-page anchor — https://stage.querypie.ai/solutions/ai-crew#contact
+- Hero CTA: 業務に合うAI活用を相談する — in-page anchor — https://stage.querypie.ai/solutions/ai-crew#contact
+- Hero CTA: 活用事例を見る — in-page anchor — https://stage.querypie.ai/solutions/ai-crew#roles
+- Whitepaper CTA: ホワイトペーパーを読む — external link — https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan
 - Use case cards — video modal trigger — opens YouTube modal in place; no destination
-- Use case tabs inside selected cards — tab switch — switches use-case variant in place; no destination
+- Use case tab switches inside selected cards — in-place state switch — no destination
 - Use case detail: SEO分析 — external link — https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst
 - Use case detail: 見積分析 — external link — https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent
 - Use case detail: 見積書作成 — external link — https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent
 - Use case detail: 開発インサイト — external link — https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent
 - Use case detail: データ分析 — external link — https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent
-- すべての活用事例を見る — external link — https://www.querypie.ai/ja/features/demo?category=use-cases
-- 業務に合うAI活用を相談する — section CTA — #contact
-- 進め方を相談する — process CTA — #contact
-- 活用事例を見る — process CTA / external link — https://www.querypie.ai/ja/features/demo?category=use-cases
-- 業務に合うAI活用を相談する — contact CTA — #contact
-- 活用事例を見る — contact CTA / external link — https://www.querypie.ai/ja/features/demo?category=use-cases
-- 自社サービスAI化の進め方を見る — internal link — https://stage.querypie.ai/solutions/ai-dashi
+- Showcase CTA: すべての活用事例を見る — external link — https://www.querypie.ai/ja/features/demo?category=use-cases
+- Showcase CTA: 業務に合うAI活用を相談する — in-page anchor — https://stage.querypie.ai/solutions/ai-crew#contact
+- Process CTA: 進め方を相談する — in-page anchor — https://stage.querypie.ai/solutions/ai-crew#contact
+- Process CTA: 活用事例を見る — external link — https://www.querypie.ai/ja/features/demo?category=use-cases
+- Contact CTA: 業務に合うAI活用を相談する — in-page anchor — https://stage.querypie.ai/solutions/ai-crew#contact
+- Contact CTA: 活用事例を見る — external link — https://www.querypie.ai/ja/features/demo?category=use-cases
+- Partner CTA: 自社サービスAI化の進め方を見る — internal link — https://stage.querypie.ai/solutions/ai-dashi
 
 ## AI Dashi — /solutions/ai-dashi
-- 導入相談・デモ依頼 — floating in-page CTA — #ai-dashi-cta
-- Hero CTA: 無料で導入相談・お見積り — in-page anchor — #ai-dashi-cta
+- Floating CTA: 導入相談・デモ依頼 — in-page anchor — https://stage.querypie.ai/solutions/ai-dashi#ai-dashi-cta
+- Hero CTA: 無料で導入相談・お見積り — in-page anchor — https://stage.querypie.ai/solutions/ai-dashi#ai-dashi-cta
 - Hero CTA: 資料をダウンロード — internal link — https://stage.querypie.ai/whitepapers
-- Final CTA: 今すぐお問い合わせ — in-page anchor — #ai-dashi-cta
+- Value diagram — zoom action — opens expanded image modal in place; no destination
+- Embedded whitepaper card: SaaSの終焉か、進化か 〜AIエージェント時代にSaaS企業が取るべき戦略〜 — external link — https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution
+- Final CTA: 今すぐお問い合わせ — internal link to home contact section — https://stage.querypie.ai/#contact
 
 ## Use cases — /demo/use-cases
 - Use case cards — video modal trigger — opens YouTube modal in place; no destination
-- Use case tabs inside selected cards — tab switch — switches use-case variant in place; no destination
+- Use case tab switches inside selected cards — in-place state switch — no destination
 - Use case detail: SEO分析 — external link — https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst
 - Use case detail: 見積分析 — external link — https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent
 - Use case detail: 見積書作成 — external link — https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent
 - Use case detail: 開発インサイト — external link — https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent
 - Use case detail: データ分析 — external link — https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent
-- すべての活用事例を見る — external link — https://www.querypie.ai/ja/features/demo?category=use-cases
-- 業務に合うAI活用を相談する — internal anchor inherited from shared CTA data — #contact
+- Showcase CTA: すべての活用事例を見る — external link — https://www.querypie.ai/ja/features/demo?category=use-cases
+- Showcase CTA: 業務に合うAI活用を相談する — in-page anchor — https://stage.querypie.ai/demo/use-cases#contact
+- Note link inside showcase note — external link — https://www.querypie.ai/ja/features/demo?category=use-cases
 
 ## Blog index — /blog
-- Category: 全て — state placeholder link — #
-- Category: 紹介資料 — state placeholder link — #
-- Category: 用語集 — state placeholder link — #
-- Category: マニュアル — state placeholder link — #
-- Category: ホワイトペーパー — internal link — https://stage.querypie.ai/whitepapers
-- Category: ブログ — internal link — https://stage.querypie.ai/blog
-- Category: イベント — internal link — https://stage.querypie.ai/events
-- Blog card: AIセキュリティ脅威マップ2026｜CxOが備えるべき7つの攻撃ベクトルと実務対策フレームワーク — internal link — https://stage.querypie.ai/posts/blog/b-001
-- Blog card: 【2026年最新】シャドーAIリスクの全貌｜情報漏洩・コンプライアンス違反を防ぐCxOの5つの対策 — internal link — https://stage.querypie.ai/posts/blog/b-002
-- Blog card: QueryPie AI、株式会社テラスカイと協業しAIエージェント「mitoco Buddy」を発表 — internal link — https://stage.querypie.ai/posts/blog/b-010
-- Blog card: 株式会社ペイロールとQueryPieがAIセキュリティ分野で技術提携 — internal link — https://stage.querypie.ai/posts/blog/b-003
-- Blog card: AIはどこまで信じていいのか？Replit事件から振り返るAIエージェントセキュリティの現実 — internal link — https://stage.querypie.ai/posts/blog/b-004
-- Blog card: AIが命令を聞かなかった：なぜAI Red Teamingが必要なのか — internal link — https://stage.querypie.ai/posts/blog/b-005
+### Shared sidebar links
+- 全て — external link — https://www.querypie.com/ja/features/documentation?category=all
+- 紹介資料 — external link — https://www.querypie.com/features/ja/documentation?category=introduction-deck
+- 用語集 — external link — https://www.querypie.com/ja/features/documentation?category=glossary
+- マニュアル — external link — https://www.querypie.com/ja/features/documentation?category=manual
+- ホワイトペーパー — internal link — https://stage.querypie.ai/whitepapers
+- ブログ — internal link — https://stage.querypie.ai/blog
+
+### Blog cards
+- AIセキュリティ脅威マップ2026｜CxOが備えるべき7つの攻撃ベクトルと実務対策フレームワーク — external link — https://www.querypie.com/ja/features/documentation/blog/28/ai-security-threat-map-2026-cxo
+- 【2026年最新】シャドーAIリスクの全貌｜情報漏洩・コンプライアンス違反を防ぐCxOの5つの対策 — external link — https://www.querypie.com/ja/features/documentation/blog/27/shadow-ai-risk-cxo-countermeasures
+- QueryPie AI、株式会社テラスカイと協業しAIエージェント「mitoco Buddy」を発表 — external link — https://www.querypie.com/ja/features/documentation/blog/25/terrasky-mitoco-buddy
+- 株式会社ペイロールとQueryPieがAIセキュリティ分野で技術提携 — external link — https://www.querypie.com/ja/features/documentation/blog/23/querypie-payroll-partnership
+- AIはどこまで信じていいのか？Replit事件から振り返るAIエージェントセキュリティの現実 — external link — https://www.querypie.com/ja/features/documentation/blog/22/ai-agent-security-replit-case
+- AIが命令を聞かなかった：なぜAI Red Teamingが必要なのか — external link — https://www.querypie.com/ja/features/documentation/blog/21/why-we-need-ai-red-teaming
 
 ## Whitepaper index — /whitepapers
-- Category: 全て — state placeholder link — #
-- Category: 紹介資料 — state placeholder link — #
-- Category: 用語集 — state placeholder link — #
-- Category: マニュアル — state placeholder link — #
-- Category: ホワイトペーパー — internal link — https://stage.querypie.ai/whitepapers
-- Category: ブログ — internal link — https://stage.querypie.ai/blog
-- Category: イベント — internal link — https://stage.querypie.ai/events
-- Whitepaper card: AIエージェント時代のガードレール設計（2026年版）── 前編：思想・設計編 — external link — https://www.querypie.com/ja/features/documentation/white-paper/28/ai-agent-guardrails-governance-2026
-- Whitepaper card: コード生成およびAgentic RAGタスクを中心とした特定ドメインのためのLLM比較評価【前編】 — external link — https://www.querypie.com/ja/features/documentation/white-paper/26/llm-evaluation-agentic-rag-part1
-- Whitepaper card: なぜ今、日本企業がAIトランスフォーメーションに取り組むべきなのか — external link — https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan
-- Whitepaper card: RAG 2.0 セキュリティ – Microsoft・Metaの戦略、QueryPieが繋ぐ — external link — https://www.querypie.com/ja/features/documentation/white-paper/23/rag-security-querypie-builds-the-bridge
-- Whitepaper card: MCPとAIエージェントが対決：あなたの設計は安全か？ — external link — https://www.querypie.com/ja/features/documentation/white-paper/22/your-architect-vs-ai-agents
-- Whitepaper card: コードは止まり、エージェントが動く – AgentSecOpsの時代へ — external link — https://www.querypie.com/ja/features/documentation/white-paper/21/welcome-to-the-age-of-agentsecops
-- Note: latest `main` does not keep local whitepaper article detail routes in normal navigation; the whitepaper index links directly to `querypie.com/ja`.
+### Shared sidebar links
+- 全て — external link — https://www.querypie.com/ja/features/documentation?category=all
+- 紹介資料 — external link — https://www.querypie.com/features/ja/documentation?category=introduction-deck
+- 用語集 — external link — https://www.querypie.com/ja/features/documentation?category=glossary
+- マニュアル — external link — https://www.querypie.com/ja/features/documentation?category=manual
+- ホワイトペーパー — internal link — https://stage.querypie.ai/whitepapers
+- ブログ — internal link — https://stage.querypie.ai/blog
 
-## Events index — /events
-- Category: 全て — state placeholder link — #
-- Category: 紹介資料 — state placeholder link — #
-- Category: 用語集 — state placeholder link — #
-- Category: マニュアル — state placeholder link — #
-- Category: ホワイトペーパー — internal link — https://stage.querypie.ai/whitepapers
-- Category: ブログ — internal link — https://stage.querypie.ai/blog
-- Category: イベント — internal link — https://stage.querypie.ai/events
-- Event card: 【ウェビナー】AIエージェント導入の現場から──失敗しない進め方と組織変革のリアル — internal link — https://stage.querypie.ai/posts/event/ev-001
-- Event card: 【オンラインセミナー】企業AIのセキュリティ設計入門──ゼロトラストとRAGの組み合わせ — internal link — https://stage.querypie.ai/posts/event/ev-002
-- Event card: 【東京開催】QueryPie AI Summit 2026──AIガバナンスと競争優位の新地平 — internal link — https://stage.querypie.ai/posts/event/ev-003
-- Event card: 【ハンズオン】AIP×MCP実践ワークショップ──エージェントを30分で動かす — internal link — https://stage.querypie.ai/posts/event/ev-004
-- Event card: 【ウェビナー録画】SaaSベンダー向けAI出汁活用戦略──自社プロダクトにAIを組み込む方法 — internal link — https://stage.querypie.ai/posts/event/ev-005
-- Event card: 【大阪開催】関西AI実践ミートアップ Vol.3──現場エンジニアが語るLLMの本音 — internal link — https://stage.querypie.ai/posts/event/ev-006
+### Whitepaper cards
+- AIエージェント時代のガードレール設計（2026年版）── 前編：思想・設計編 — external link — https://www.querypie.com/ja/features/documentation/white-paper/28/ai-agent-guardrails-governance-2026
+- コード生成およびAgentic RAGタスクを中心とした特定ドメインのためのLLM比較評価【前編】 — external link — https://www.querypie.com/ja/features/documentation/white-paper/26/llm-evaluation-agentic-rag-part1
+- なぜ今、日本企業がAIトランスフォーメーションに取り組むべきなのか — external link — https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan
+- RAG 2.0 セキュリティ – Microsoft・Metaの戦略、QueryPieが繋ぐ — external link — https://www.querypie.com/ja/features/documentation/white-paper/23/rag-security-querypie-builds-the-bridge
+- MCPとAIエージェントが対決：あなたの設計は安全か？ — external link — https://www.querypie.com/ja/features/documentation/white-paper/22/your-architect-vs-ai-agents
+- コードは止まり、エージェントが動く – AgentSecOpsの時代へ — external link — https://www.querypie.com/ja/features/documentation/white-paper/21/welcome-to-the-age-of-agentsecops
 
-## Local detail route policy
-- Local post detail route family exists at `/posts/[category]/[slug]`.
-- Latest `main` statically serves only `blog` and `event` categories from this route family.
-- `whitepaper` is excluded from static local article routing in current `main` and is not linked from the local whitepaper index.
-- `pricing/calculator` exists in code as a `notFound()` stub and is not part of the user-facing link architecture.
+## Route policy and excluded surfaces
+- `/events` exists in `src/app/events/page.tsx` but currently returns `notFound()` and is not part of the user-facing navigation.
+- `/pricing/calculator` exists in `src/app/pricing/calculator/page.tsx` but currently returns `notFound()`.
+- Local resource detail route family exists at `/posts/[category]/[slug]`.
+- Current static local resource post generation is limited to categories included in `STATIC_ROUTE_CATEGORIES` in `src/lib/resource-posts.ts`.
+- Latest `origin/main` does not keep blog or whitepaper detail pages in local shared navigation. The local `/blog` and `/whitepapers` hubs link directly to external `querypie.com/ja` destinations for each card.
+- If someone directly visits a non-static category under `/posts/[category]/[slug]`, the route returns `notFound()`.
