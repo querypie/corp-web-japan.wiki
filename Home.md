@@ -1,6 +1,12 @@
 # Home
 
-This wiki organizes the corp-web-japan site structure and blog implementation status.
+This wiki documents the current `corp-web-japan` website from multiple angles based on the latest maintained state.
+
+It is intended to help with:
+- understanding the current site structure and page inventory
+- checking implemented links and navigation behavior
+- comparing local `corp-web-japan` content against corresponding `querypie.com/ja` destinations
+- tracking which content remains local and which content is mapped externally
 
 ## Pages
 
@@ -14,7 +20,14 @@ This wiki organizes the corp-web-japan site structure and blog implementation st
 
 - https://stage.querypie.ai/
 
+## How to use this wiki
+
+- Start with [[Sitemap]] when you need the top-level page structure.
+- Use [[Links]] when you need the actual destination behavior of shared navigation and page-level CTAs.
+- Use [[Blog]], [[WhitePapers]], and [[Events]] when you need content-type-specific implementation or comparison notes.
+
 ## Notes
 
-- Sitemap excludes blog content and focuses on the rest of the implemented site content.
-- Blog documents both the blog feature implementation and the current blog content list.
+- These wiki pages should be maintained from the current implementation, not from outdated planning notes.
+- Shared navigation behavior is documented separately from page-specific content behavior.
+- Comparison pages are especially useful when local `corp-web-japan` routes and `querypie.com/ja` destinations are intentionally mixed.
