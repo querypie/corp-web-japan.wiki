@@ -1,0 +1,197 @@
+# Call_To_Action
+
+Last updated from latest `origin/main` of `querypie/corp-web-japan`.
+Source-of-truth commit: `5a3fc2e` (`fix: add SEO baseline metadata routes (#68)`).
+Open PR content was not used as source-of-truth.
+
+## Scope
+
+This page inventories user-facing CTA buttons and CTA-like primary links on the public Japan site, then records the intended link target URL for each item.
+
+Conventions:
+- Internal site routes use `https://querypie.ai` as the representative production base URL.
+- External contact / demo / documentation targets use their live destination URLs.
+- `Events` is currently hidden on latest `main` unless `?unblock` is present, but its CTA-like links are listed for completeness.
+- Resource index pages such as `Blog`, `Whitepapers`, and `Events` mostly use clickable cards rather than explicit button labels. Those are noted separately.
+
+## Global / shared layout
+
+Shared across public pages via header, footer, and floating CTA.
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| お問い合わせ | 문의하기 | https://www.querypie.com/ja/company/contact-us |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | https://www.querypie.com/ja/company/contact-us |
+| AIプラットフォーム｜AIP | AI 플랫폼｜AIP | https://www.querypie.com/ja/solutions/aip |
+| アクセス制御プラットフォーム｜ACP | 접근 제어 플랫폼｜ACP | https://www.querypie.com/ja/solutions/acp |
+| AI専門家伴走支援｜FDE | AI 전문가 밀착 지원｜FDE | https://www.querypie.com/ja/solutions/aip/fde-services |
+| 社内業務効率化｜AI Crew | 사내 업무 효율화｜AI Crew | https://querypie.ai/solutions/ai-crew |
+| 自社サービスAI化｜AI Dashi | 자사 서비스 AI화｜AI Dashi | https://querypie.ai/solutions/ai-dashi |
+| ユースケース | 유스케이스 | https://www.querypie.com/ja/features/demo?category=use-cases |
+| AIP機能 | AIP 기능 | https://www.querypie.com/ja/features/demo?category=aip-features |
+| ACP機能 / ACP 機能 | ACP 기능 | https://www.querypie.com/ja/features/demo?category=acp-features |
+| 紹介資料 | 소개 자료 | https://www.querypie.com/features/ja/documentation?category=introduction-deck |
+| 用語集 | 용어집 | https://www.querypie.com/ja/features/documentation?category=glossary |
+| マニュアル | 매뉴얼 | https://www.querypie.com/ja/features/documentation?category=manual |
+| ホワイトペーパー | 화이트페이퍼 | https://querypie.ai/whitepapers |
+| ブログ | 블로그 | https://querypie.ai/blog |
+| 私たちについて / 会社概要 | 회사 소개 | https://www.querypie.com/ja/company/about-us |
+| 認証情報 / 認定・認証 | 인증 정보 / 인증 및 자격 | https://www.querypie.com/ja/company/certifications |
+| ニュース | 뉴스 | https://www.querypie.com/ja/company/news |
+| Cookie設定 | 쿠키 설정 | https://www.querypie.com/ja/cookie-preference |
+| 利用規約 | 이용약관 | https://www.querypie.com/ja/terms-of-service |
+| プライバシーポリシー | 개인정보 처리방침 | https://www.querypie.com/ja/privacy-policy |
+| EULA | EULA | https://www.querypie.com/ja/eula |
+
+## `/` Home
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | https://www.querypie.com/ja/company/contact-us |
+| お問い合わせ | 문의하기 | https://www.querypie.com/ja/company/contact-us |
+| 資料をダウンロード | 자료 다운로드 | https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan |
+| 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | https://querypie.ai/solutions/ai-crew |
+| 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | https://querypie.ai/solutions/ai-dashi |
+| 無料でダウンロードする | 무료로 다운로드하기 | https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan |
+| 無料ダウンロード | 무료 다운로드 | https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan |
+| 無料ダウンロード | 무료 다운로드 | https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution |
+| デモを依頼 | 데모 요청하기 | https://www.querypie.com/ja/company/contact-us |
+| 導入について相談する | 도입에 대해 상담하기 | https://www.querypie.com/ja/company/contact-us |
+
+Notes:
+- The generic top-page download CTAs were previously discussed to converge on whitepaper `24`.
+- The second whitepaper card CTA remains the page-specific whitepaper `30` download.
+
+## `/solutions/ai-crew`
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | https://www.querypie.com/ja/company/contact-us |
+| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | https://www.querypie.com/ja/company/contact-us |
+| 活用事例を見る | 활용 사례 보기 | https://www.querypie.com/ja/features/demo?category=use-cases |
+| ホワイトペーパーを読む | 화이트페이퍼 읽기 | https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan |
+| 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst |
+| 詳しく見る - 見積分析 | 자세히 보기 - 견적 분석 | https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent |
+| 詳しく見る - 見積書作成 | 자세히 보기 - 견적서 작성 | https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent |
+| 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent |
+| 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent |
+| すべての活用事例を見る | 모든 활용 사례 보기 | https://www.querypie.com/ja/features/demo?category=use-cases |
+| 進め方を相談する | 진행 방식을 상담하기 | https://www.querypie.com/ja/company/contact-us |
+| ユースケースを見る | 유스케이스 보기 | https://querypie.ai/solutions/ai-crew#roles |
+| すべてのデモを見る | 모든 데모 보기 | https://www.querypie.com/ja/features/demo?category=use-cases |
+| 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | https://querypie.ai/solutions/ai-dashi |
+
+Notes:
+- `活用事例を見る` and `すべての活用事例を見る` should point to the real demo/use-cases destination rather than an in-page anchor.
+- `進め方を相談する` and other consultation CTAs should resolve to `contact-us`.
+
+## `/solutions/ai-dashi`
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | https://www.querypie.com/ja/company/contact-us |
+| 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | https://www.querypie.com/ja/company/contact-us |
+| 資料をダウンロード | 자료 다운로드 | https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution |
+| 無料ダウンロード | 무료 다운로드 | https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution |
+| お問い合わせ | 문의하기 | https://www.querypie.com/ja/company/contact-us |
+| 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | https://www.querypie.com/ja/company/contact-us |
+
+Notes:
+- The page-specific download CTA is best aligned to the AI Dashi whitepaper `30`, not the generic `/whitepapers` index.
+- The FAQ CTA and final CTA should both resolve to `contact-us`.
+
+## `/demo/use-cases`
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst |
+| 詳しく見る - 見積分析 | 자세히 보기 - 견적 분석 | https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent |
+| 詳しく見る - 見積書作成 | 자세히 보기 - 견적서 작성 | https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent |
+| 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent |
+| 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent |
+| すべての活用事例を見る | 모든 활용 사례 보기 | https://www.querypie.com/ja/features/demo?category=use-cases |
+| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | https://www.querypie.com/ja/company/contact-us |
+
+## `/blog`
+
+No dedicated CTA buttons on the page body.
+
+CTA-like navigation / links:
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 全て | 전체 | https://www.querypie.com/ja/features/documentation?category=all |
+| 紹介資料 | 소개 자료 | https://www.querypie.com/features/ja/documentation?category=introduction-deck |
+| 用語集 | 용어집 | https://www.querypie.com/ja/features/documentation?category=glossary |
+| マニュアル | 매뉴얼 | https://www.querypie.com/ja/features/documentation?category=manual |
+| ホワイトペーパー | 화이트페이퍼 | https://querypie.ai/whitepapers |
+| ブログ | 블로그 | https://querypie.ai/blog |
+| Blog card items | 블로그 카드 항목 | Each card uses its item URL from `src/content/resources/blog.ts` |
+
+## `/whitepapers`
+
+No dedicated CTA buttons on the page body.
+
+CTA-like navigation / links:
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 全て | 전체 | https://www.querypie.com/ja/features/documentation?category=all |
+| 紹介資料 | 소개 자료 | https://www.querypie.com/features/ja/documentation?category=introduction-deck |
+| 用語集 | 용어집 | https://www.querypie.com/ja/features/documentation?category=glossary |
+| マニュアル | 매뉴얼 | https://www.querypie.com/ja/features/documentation?category=manual |
+| ホワイトペーパー | 화이트페이퍼 | https://querypie.ai/whitepapers |
+| ブログ | 블로그 | https://querypie.ai/blog |
+| Whitepaper card items | 화이트페이퍼 카드 항목 | Each card uses its item URL from `src/content/whitepapers.ts` |
+
+## `/events`
+
+Latest `main` currently returns `notFound()` unless the `unblock` query parameter is present.
+
+When exposed, the page has no dedicated CTA buttons on the page body.
+
+CTA-like navigation / links:
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 全て | 전체 | https://www.querypie.com/ja/features/documentation?category=all |
+| 紹介資料 | 소개 자료 | https://www.querypie.com/features/ja/documentation?category=introduction-deck |
+| 用語集 | 용어집 | https://www.querypie.com/ja/features/documentation?category=glossary |
+| マニュアル | 매뉴얼 | https://www.querypie.com/ja/features/documentation?category=manual |
+| ホワイトペーパー | 화이트페이퍼 | https://querypie.ai/whitepapers |
+| ブログ | 블로그 | https://querypie.ai/blog |
+| Event card items | 이벤트 카드 항목 | Each card uses its item URL from `src/content/resources/events.ts` |
+
+## `/posts/[category]/[slug]`
+
+Currently used for local event posts on latest `main`.
+
+| CTA name | Korean translation | Link URL |
+| --- | --- | --- |
+| 今すぐお問い合わせ | 지금 바로 문의하기 | https://www.querypie.com/ja/company/contact-us |
+| Related content cards | 관련 콘텐츠 카드 | Each card uses its parsed `relatedItems[].href` value |
+
+## Source files checked
+
+- `src/app/page.tsx`
+- `src/app/solutions/ai-crew/page.tsx`
+- `src/app/solutions/ai-dashi/page.tsx`
+- `src/app/demo/use-cases/page.tsx`
+- `src/app/blog/page.tsx`
+- `src/app/whitepapers/page.tsx`
+- `src/app/events/page.tsx`
+- `src/app/posts/[category]/[slug]/page.tsx`
+- `src/content/top-page.ts`
+- `src/content/home.ts`
+- `src/content/whitepapers.ts`
+- `src/content/resources/blog.ts`
+- `src/content/resources/events.ts`
+- `src/components/layout/site-header.tsx`
+- `src/components/layout/site-footer.tsx`
+- `src/components/layout/floating-conversion-cta.tsx`
+- `src/components/sections/top-page-sections.tsx`
+- `src/components/sections/home-page-sections.tsx`
+- `src/components/sections/use-case-showcase.tsx`
+- `src/components/sections/ai-dashi-faq.tsx`
+- `src/components/sections/resource-page.tsx`
+- `src/components/sections/resource-post-page.tsx`
