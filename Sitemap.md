@@ -43,3 +43,4 @@ Base URL: https://stage.querypie.ai/
 
 - [[WhitePapers]] — corp-web-japan WhitePaper URLs mapped to equivalent querypie.com/ja content when available
 - [[Events]] — corp-web-japan Event URLs mapped to equivalent querypie.com/ja content when available
+- [[Blog]] — corp-web-japan Blog URLs mapped to equivalent querypie.com/ja content when available
