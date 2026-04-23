@@ -48,18 +48,18 @@ Shared across public pages via header, footer, and floating CTA.
 
 ## Home ([`/`](https://querypie.ai/))
 
-| CTA name | Korean translation | Current link | Target link |
-| --- | --- | --- | --- |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| お問い合わせ | 문의하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 資料をダウンロード | 자료 다운로드 | [#download](#download) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) |
-| 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](/solutions/ai-crew) | [/solutions/ai-crew](https://querypie.ai/solutions/ai-crew) |
-| 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) |
-| 無料でダウンロードする | 무료로 다운로드하기 | [#contact](#contact) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) |
-| 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) |
-| 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) |
-| デモを依頼 | 데모 요청하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 導入について相談する | 도입에 대해 상담하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
+| CTA name | Korean translation | Current link | Target link | Chikako Added |
+| --- | --- | --- | --- | --- |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | OK |
+| お問い合わせ | 문의하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Chikako Added |
+| 資料をダウンロード | 자료 다운로드 | [#download](#download) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Chikako Added |
+| 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](/solutions/ai-crew) | [/solutions/ai-crew](https://querypie.ai/solutions/ai-crew) | Chikako Added |
+| 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) | Chikako Added |
+| 無料でダウンロードする | 무료로 다운로드하기 | [#contact](#contact) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Chikako Added |
+| 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Chikako Added |
+| 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | Chikako Added |
+| デモを依頼 | 데모 요청하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Chikako Added |
+| 導入について相談する | 도입에 대해 상담하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Chikako Added |
 
 Notes:
 - The generic top-page download CTAs were previously discussed to converge on whitepaper `24`.
