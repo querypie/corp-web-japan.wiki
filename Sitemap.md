@@ -6,8 +6,9 @@
 - Base URL for all links in this document: `https://stage.querypie.ai/`.
 - This document must be updated from the current code implementation, not from assumptions or design drafts.
 - Organize the document from higher-level pages to lower-level indexes.
-- Keep dedicated comparison pages separate when they already exist, such as `[[WhitePapers]]` and `[[Events]]`.
+- Keep dedicated comparison pages separate when they already exist, such as `[[WhitePapers]]`, `[[Events]]`, and `[[Blog]]`.
 - In `## Main pages`, use a path-first nested bullet list.
+- `## Main pages` must include implemented index pages such as the blog index, white-paper index, and event index when those routes exist in the site.
 - For each main page, the top-level bullet must be the URI path, and the link must be applied only to the URI path bullet text.
 - Under each URI path bullet, add nested bullets in this order:
   - `Original title:` exact Japanese page title from the implemented page metadata or visible page title
@@ -32,6 +33,9 @@ Base URL: https://stage.querypie.ai/
 - [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
   - Original title: ユースケース | AI Crew
   - Korean translation: 유스케이스 | AI Crew
+- [`/blog`](https://stage.querypie.ai/blog)
+  - Original title: ブログ | AI Staff
+  - Korean translation: 블로그 | AI Staff
 - [`/whitepaper`](https://stage.querypie.ai/whitepaper)
   - Original title: ホワイトペーパー | AI Staff
   - Korean translation: 화이트페이퍼 | AI Staff
