@@ -34,7 +34,7 @@ Base URL: https://stage.querypie.ai/
   - Original title: ユースケース | AI Crew
   - Korean translation: 유스케이스 | AI Crew
 - [`/blog`](https://stage.querypie.ai/blog)
-  - Original title: ブログ | AI Staff
+  - Original title: ブログ | *AI Staff* 
   - Korean translation: 블로그 | AI Staff
 - [`/whitepaper`](https://stage.querypie.ai/whitepaper)
   - Original title: ホワイトペーパー | AI Staff
