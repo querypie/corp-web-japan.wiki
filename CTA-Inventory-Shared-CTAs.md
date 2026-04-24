@@ -1,7 +1,7 @@
 # CTA Inventory Shared CTAs
 
 Last updated from latest `origin/main` of `querypie/corp-web-japan`.
-Source-of-truth commit: `510a5c3` (`fix: align ai-dashi CTA anchors and contact routing (#79)`).
+Source-of-truth commit: `c60d6f0` (`Refine staging CTA targets and centralize PR 81 link constants (#81)`).
 This page records the current shared CTA state only.
 
 ## Scope
@@ -58,13 +58,13 @@ Conventions:
 ## Floating conversion CTA current state
 
 `FloatingConversionCta` is a shared component with the default label `導入相談・デモ依頼`.
-Its intended role is to scroll users toward the page's bottom CTA / contact box.
+Its current role is page-specific contact routing via each page's configured CTA URL.
 
 | Page using shared floating CTA | Current link | Notes |
 | --- | --- | --- |
-| Home (`/`) | [#contact](https://stage.querypie.ai/#contact) | Scrolls to the bottom contact / final CTA box on the home page |
-| AI Crew (`/solutions/ai-crew`) | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Scrolls to the lower contact CTA box on the AI Crew page |
-| AI Dashi (`/solutions/ai-dashi`) | [#contact](https://stage.querypie.ai/solutions/ai-dashi#contact) | Scrolls to the lower contact CTA box on the AI Dashi page |
+| Home (`/`) | [/contact-us](https://stage.querypie.ai/contact-us) | Routes to the local contact-us endpoint from the home page |
+| AI Crew (`/solutions/ai-crew`) | [/contact-us?product=ai-crew](https://stage.querypie.ai/contact-us?product=ai-crew) | Routes to the local contact-us endpoint with the AI Crew product prefill |
+| AI Dashi (`/solutions/ai-dashi`) | [/contact-us?product=ai-dashi](https://stage.querypie.ai/contact-us?product=ai-dashi) | Routes to the local contact-us endpoint with the AI Dashi product prefill |
 
 ## Summary
 
@@ -73,7 +73,7 @@ Latest `main` has converged most shared header and footer CTA-like links onto lo
 Current shared CTA pattern by category:
 - Local content pages: `/`, `/solutions/ai-crew`, `/solutions/ai-dashi`, `/blog`, `/whitepapers`
 - Local redirect endpoints: `/contact-us`, `/services/*`, `/demo/*`, `/resources`, `/introduction-deck`, `/glossary`, `/manuals`, `/about-us`, `/certifications`, `/news`, `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula`
-- Shared floating CTA: implemented as an in-page scroll affordance toward each page's lower CTA / contact box (`#contact`)
+- Shared floating CTA: implemented as page-specific routing to the local `/contact-us` endpoint, with product-prefill query parameters where configured
 
 ## Source files checked
 
@@ -83,6 +83,9 @@ Current shared CTA pattern by category:
 - `src/app/page.tsx`
 - `src/app/solutions/ai-crew/page.tsx`
 - `src/app/solutions/ai-dashi/page.tsx`
+- `src/content/top-page.ts`
+- `src/content/home.ts`
+- `src/content/ai-dashi-links.ts`
 - `src/app/services/aip/route.ts`
 - `src/app/services/acp/route.ts`
 - `src/app/services/fde/route.ts`

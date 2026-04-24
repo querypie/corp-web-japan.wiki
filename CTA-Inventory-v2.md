@@ -1,7 +1,7 @@
 # CTA Inventory v2
 
 Last updated from latest `origin/main` of `querypie/corp-web-japan`.
-Source-of-truth commit: `830da75` (`fix: use #contact in resource post CTA (#80)`).
+Source-of-truth commit: `c60d6f0` (`Refine staging CTA targets and centralize PR 81 link constants (#81)`).
 Existing `CTA-Inventory` was left unchanged. This page was created as a new inventory.
 
 ## Inventory scope
@@ -27,8 +27,8 @@ Note:
 
 | Section | CTA name | Korean translation | Current link | Comments |
 | --- | --- | --- | --- | --- |
-| Hero | お問い合わせ | 문의하기 | [#contact](https://stage.querypie.ai/#contact) | Visible in the hero CTA row |
-| Hero | 資料をダウンロード | 자료 다운로드 | [#contact](https://stage.querypie.ai/#contact) | Visible in the hero CTA row |
+| Hero | お問い合わせ | 문의하기 | [/contact-us?inquiry=ai-consulting](https://stage.querypie.ai/contact-us?inquiry=ai-consulting) | Visible in the hero CTA row |
+| Hero | 資料をダウンロード | 자료 다운로드 | [/features/documentation/aip-introduction-download](https://www.querypie.com/ja/features/documentation/aip-introduction-download) | Visible in the hero CTA row |
 | Solution branch cards | 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](https://stage.querypie.ai/solutions/ai-crew) | Visible on the AI Crew solution card |
 | Solution branch cards | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](https://stage.querypie.ai/solutions/ai-dashi) | Visible on the AI Dashi solution card |
 | Roadmap solution cards | 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](https://stage.querypie.ai/solutions/ai-crew) | Visible on the AI Crew roadmap card |
@@ -44,7 +44,7 @@ Note:
 
 | Section | CTA name | Korean translation | Current link | Comments |
 | --- | --- | --- | --- | --- |
-| Hero | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Visible in the hero CTA row; Chikako comment requests Inquiry Type preselection |
+| Hero | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [/contact-us?inquiry=ai-consulting&product=ai-crew](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-crew) | Visible in the hero CTA row; current main now prefills Inquiry Type and product for AI Crew |
 | Hero | 活用事例を見る | 활용 사례 보기 | [#use-cases](https://stage.querypie.ai/solutions/ai-crew#use-cases) | Visible in the hero CTA row |
 | White Paper CTA | ホワイトペーパーを読む | 화이트페이퍼 읽기 | [/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Visible in the highlighted whitepaper CTA block |
 | Use Cases card - SEO分析 | 詳しく見る | 자세히 보기 | [/features/demo/use-cases/29/seo-analyst](https://www.querypie.com/ja/features/demo/use-cases/29/seo-analyst) | Visible on the SEO分析 card |
@@ -53,10 +53,10 @@ Note:
 | Use Cases card - 開発インサイト | 詳しく見る | 자세히 보기 | [/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.com/ja/features/demo/use-cases/16/dev-insight-ai-agent) | Visible on the 開発インサイト card |
 | Use Cases card - データ分析 | 詳しく見る | 자세히 보기 | [/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.com/ja/features/demo/use-cases/7/data-analytics-agent) | Visible on the データ分析 card |
 | Use Cases footer | すべての活用事例を見る | 모든 활용 사례 보기 | [/demo/use-cases](https://stage.querypie.ai/demo/use-cases) | Visible below the use-case cards; local redirect endpoint to `https://www.querypie.com/ja/features/demo?category=use-cases` |
-| Use Cases footer | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Visible below the use-case cards |
-| Process CTA card | 進め方を相談する | 진행 방식을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Visible in the final process card; Chikako comment requests Inquiry Type `AI導入・活用について相談` |
+| Use Cases footer | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [/contact-us?inquiry=ai-consulting&product=ai-crew](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-crew) | Visible below the use-case cards |
+| Process CTA card | 進め方を相談する | 진행 방식을 상담하기 | [/contact-us?inquiry=ai-consulting&product=ai-crew](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-crew) | Visible in the final process card; current main now prefills Inquiry Type and product for AI Crew |
 | Process CTA card | 活用事例を見る | 활용 사례 보기 | [#use-cases](https://stage.querypie.ai/solutions/ai-crew#use-cases) | Visible in the final process card |
-| Contact CTA panel | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Visible in the contact CTA panel |
+| Contact CTA panel | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [/contact-us?inquiry=ai-consulting&product=ai-crew](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-crew) | Visible in the contact CTA panel |
 | Contact CTA panel | 活用事例を見る | 활용 사례 보기 | [#use-cases](https://stage.querypie.ai/solutions/ai-crew#use-cases) | Visible in the contact CTA panel |
 | Partner CTA panel | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](https://stage.querypie.ai/solutions/ai-dashi) | Visible in the partner CTA panel below the contact CTA panel |
 
@@ -64,11 +64,11 @@ Note:
 
 | Section | CTA name | Korean translation | Current link | Comments |
 | --- | --- | --- | --- | --- |
-| Hero | 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | [#contact](https://stage.querypie.ai/solutions/ai-dashi#contact) | Visible in the hero CTA row |
-| Hero | 資料をダウンロード | 자료 다운로드 | [/whitepapers](https://stage.querypie.ai/whitepapers) | Visible in the hero CTA row |
+| Hero | 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | [/contact-us?inquiry=ai-consulting&product=ai-dashi](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-dashi) | Visible in the hero CTA row |
+| Hero | 資料をダウンロード | 자료 다운로드 | [/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | Visible in the hero CTA row |
 | White Paper section | 無料ダウンロード | 무료 다운로드 | [/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | Visible on the SaaS whitepaper card |
-| FAQ accordion answer | お問い合わせ | 문의하기 | [#contact](https://stage.querypie.ai/solutions/ai-dashi#contact) | In the FAQ accordion answer area; currently hidden because all FAQ items start collapsed by default |
-| Final CTA | 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | [#contact](https://stage.querypie.ai/solutions/ai-dashi#contact) | Visible in the final CTA section |
+| FAQ accordion answer | お問い合わせ | 문의하기 | [/contact-us?inquiry=ai-consulting&product=ai-dashi](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-dashi) | In the FAQ accordion answer area; currently hidden because all FAQ items start collapsed by default |
+| Final CTA | 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | [/contact-us?inquiry=ai-consulting&product=ai-dashi](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-dashi) | Visible in the final CTA section |
 
 ## Use Cases endpoint ([`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases))
 
@@ -180,6 +180,7 @@ Currently used for local event posts on latest `main`.
 - `src/app/services/aip/route.ts`
 - `src/app/services/fde/route.ts`
 - `src/content/top-page.ts`
+- `src/content/ai-dashi-links.ts`
 - `src/content/home.ts`
 - `src/content/whitepapers.ts`
 - `src/content/resources/blog.ts`
