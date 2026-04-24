@@ -50,16 +50,16 @@ Shared across public pages via header, footer, and floating CTA.
 
 | CTA name | Korean translation | Current link | Target link | Chikako's comments |
 | --- | --- | --- | --- | --- |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |  Floating CTA Target link is OK. |
-| お問い合わせ | 문의하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#contact](#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |  Floating CTA Target link is OK. |
+| お問い合わせ | 문의하기 | ~~[#contact](#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. |
 | 資料をダウンロード | 자료 다운로드 | [#download](#download) | ~~[/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan)~~ | [https://www.querypie.com/ja/features/documentation/aip-introduction-download](https://www.querypie.com/ja/features/documentation/aip-introduction-download) *Changed Target Link and Form selected Inquiry Type “資料ダウンロード” |
 | 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](/solutions/ai-crew) | [/solutions/ai-crew](https://querypie.ai/solutions/ai-crew) | OK |
 | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) | OK |
 | 無料でダウンロードする | 무료로 다운로드하기 | ~~[#contact](#contact)~~ | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Where is this CTA? |
 | 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | OK |
 | 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | OK |
-| デモを依頼 | 데모 요청하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | *Selected Inquiry Type “デモを依頼” |
-| 導入について相談する | 도입에 대해 상담하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | *Selected Inquiry Type “AI導入・活用について相談” |
+| デモを依頼 | 데모 요청하기 | ~~[#contact](#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | *Selected Inquiry Type “デモを依頼” |
+| 導入について相談する | 도입에 대해 상담하기 | ~~[#contact](#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | *Selected Inquiry Type “AI導入・活用について相談” |
 
 Notes:
 - The generic top-page download CTAs were previously discussed to converge on whitepaper `24`.
@@ -70,8 +70,8 @@ Notes:
 
 | CTA name | Korean translation | Current link | Target link | Chikako's comments |
 | --- | --- | --- | --- | --- |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Floating CTA Target link is OK. |
-| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. However, we would like the Inquiry Type to be already selected. |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#contact](#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Floating CTA Target link is OK. |
+| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | ~~[#contact](#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. However, we would like the Inquiry Type to be already selected. |
 | 活用事例を見る | 활용 사례 보기 | [#roles](#roles) ~~or [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases)~~ | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | Target link is OK |
 | ホワイトペーパーを読む | 화이트페이퍼 읽기 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan)  | OK |
 | 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) | OK |
@@ -80,24 +80,25 @@ Notes:
 | 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | OK |
 | 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | OK |
 | すべての活用事例を見る | 모든 활용 사례 보기 | [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | OK |
-| 進め方を相談する | 진행 방식을 상담하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | *Selected Inquiry Type “AI導入・活用について相談” |
+| 進め方を相談する | 진행 방식을 상담하기 | ~~[#contact](#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | *Selected Inquiry Type “AI導入・活用について相談” |
 | ~~ユースケース~~活用事例を見る | 유스케이스 보기 | [#roles](#roles) | [/solutions/ai-crew#roles](https://querypie.ai/solutions/ai-crew#roles) | OK | 
 | すべてのデモを見る | 모든 데모 보기 | ~~[/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases)~~ /demo/use-cases | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | Target link is OK |
 | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) | OK | 
+
 Notes:
 - `活用事例を見る` and `すべての活用事例を見る` should point to the real demo/use-cases destination rather than an in-page anchor.
 - `進め方を相談する` and other consultation CTAs should resolve to `contact-us`.
 
 ## AI Dashi ([`/solutions/ai-dashi`](https://querypie.ai/solutions/ai-dashi))
 
-| CTA name | Korean translation | Current link | Target link |
-| --- | --- | --- | --- |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#ai-dashi-cta](#ai-dashi-cta) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | [#ai-dashi-cta](#ai-dashi-cta) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 資料をダウンロード | 자료 다운로드 | [/whitepapers](/whitepapers) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) |
-| 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) |
-| お問い合わせ | 문의하기 | [/#contact](/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | [/#contact](/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
+| CTA name | Korean translation | Current link | Target link | Chikako's comments |
+| --- | --- | --- | --- | --- |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#ai-dashi-cta](#ai-dashi-cta)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Floating CTA Target link is OK. |
+| 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | ~~[#ai-dashi-cta](#ai-dashi-cta)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. |
+| 資料をダウンロード | 자료 다운로드 | [/whitepapers](/whitepapers) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | OK |
+| 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | OK |
+| お問い合わせ | 문의하기 | ~~[/#contact](/#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. |
+| 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | ~~[/#contact](/#contact)~~ /contact-us | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. |
 
 Notes:
 - The page-specific download CTA is best aligned to the AI Dashi whitepaper `30`, not the generic `/whitepapers` index.
