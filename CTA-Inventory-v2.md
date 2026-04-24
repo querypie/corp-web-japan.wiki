@@ -1,7 +1,7 @@
 # CTA Inventory v2
 
 Last updated from latest `origin/main` of `querypie/corp-web-japan`.
-Source-of-truth commit: `9b44dc7` (`fix: align ai-crew CTA routing and link targets (#77)`).
+Source-of-truth commit: `510a5c3` (`fix: align ai-dashi CTA anchors and contact routing (#79)`).
 Existing `CTA-Inventory` was left unchanged. This page was created as a new inventory.
 
 ## Inventory scope
