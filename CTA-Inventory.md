@@ -70,11 +70,11 @@ Notes:
 
 | Section | CTA name | Korean translation | Current link | Target link | Chikako's comments |
 | --- | --- | --- | --- | --- | --- |
-| Floating CTA | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/contact-us](/contact-us) | Floating CTA target link should go to the local contact-us endpoint without an inquiry prefill. |
-| Hero | 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting](/contact-us?inquiry=ai-consulting) | Target link should prefill Inquiry Type `AI導入・活用について相談`. |
+| Floating CTA | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/contact-us?product=ai-dashi](/contact-us?product=ai-dashi) | Floating CTA target link should go to the local contact-us endpoint with the AI Dashi product prefill. |
+| Hero | 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | Target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Dashi`. |
 | Hero | 資料をダウンロード | 자료 다운로드 | [/whitepapers](/whitepapers) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | OK |
 | Whitepaper card | 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | OK |
-| FAQ (dormant) | お問い合わせ | 문의하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting](/contact-us?inquiry=ai-consulting) | Dormant `ai-dashi-faq` CTA; target link should prefill Inquiry Type `AI導入・活用について相談`. |
+| FAQ (dormant) | お問い合わせ | 문의하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | Dormant `ai-dashi-faq` CTA; target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Dashi`. |
 | Final CTA | 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | Target link is OK. |
 
 Notes:
