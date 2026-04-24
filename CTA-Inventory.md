@@ -50,9 +50,9 @@ Shared across public pages via header, footer, and floating CTA.
 
 | CTA name | Korean translation | Current link | Target link | Chikako Added |
 | --- | --- | --- | --- | --- |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | OK |
-| お問い合わせ | 문의하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Chikako Added |
-| 資料をダウンロード | 자료 다운로드 | [#download](#download) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Chikako Added |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. However, we would like the Inquiry Type to be already selected. |
+| お問い合わせ | 문의하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. |
+| 資料をダウンロード | 자료 다운로드 | [#download](#download) | ~~[/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan)~~ | [https://www.querypie.com/ja/features/documentation/aip-introduction-download](https://www.querypie.com/ja/features/documentation/aip-introduction-download) *Changed Target Link |
 | 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](/solutions/ai-crew) | [/solutions/ai-crew](https://querypie.ai/solutions/ai-crew) | Chikako Added |
 | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) | Chikako Added |
 | 無料でダウンロードする | 무료로 다운로드하기 | [#contact](#contact) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Chikako Added |
