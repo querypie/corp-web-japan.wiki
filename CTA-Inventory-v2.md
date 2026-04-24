@@ -23,7 +23,7 @@ Conventions:
 
 Note:
 - `Target link` was removed from this document. Comments retain relevant Chikako guidance where useful.
-- Live check on `querypie.com/ja/company/contact-us` with `?Objective__c=...` still showed the placeholder state during this update, so inquiry-type preselection could not be confirmed from the current live page.
+- Live check on `querypie.com/ja/company/contact-us` confirmed query-based prefill support using stable keys from the corp-web-app implementation, such as `?inquiry=demo-request`, `?inquiry=ai-consulting`, and `?inquiry=download`.
 
 | CTA name | Korean translation | Current link | Comments |
 | --- | --- | --- | --- |
