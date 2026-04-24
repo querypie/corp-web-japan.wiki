@@ -19,32 +19,8 @@ Conventions:
 
 ## Shared CTAs
 
-Shared across public pages via header, footer, and floating CTA.
+Shared across public pages via header, footer, and floating CTA. Please refer to [CTA-Inventory-Shared-CTAs].
 
-| CTA name | Korean translation | Current link | Target link |
-| --- | --- | --- | --- |
-| お問い合わせ | 문의하기 | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#contact](#contact)~~ Change to '/contact' | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| AIプラットフォーム｜AIP | AI 플랫폼｜AIP | [/ja/solutions/aip](https://www.querypie.com/ja/solutions/aip) | [/ja/solutions/aip](https://www.querypie.com/ja/solutions/aip) |
-| アクセス制御プラットフォーム｜ACP | 접근 제어 플랫폼｜ACP | [/ja/solutions/acp](https://www.querypie.com/ja/solutions/acp) | [/ja/solutions/acp](https://www.querypie.com/ja/solutions/acp) |
-| AI専門家伴走支援｜FDE | AI 전문가 밀착 지원｜FDE | [/ja/solutions/aip/fde-services](https://www.querypie.com/ja/solutions/aip/fde-services) | [/ja/solutions/aip/fde-services](https://www.querypie.com/ja/solutions/aip/fde-services) |
-| 社内業務効率化｜AI Crew | 사내 업무 효율화｜AI Crew | [/solutions/ai-crew](/solutions/ai-crew) | [/solutions/ai-crew](https://querypie.ai/solutions/ai-crew) |
-| 自社サービスAI化｜AI Dashi | 자사 서비스 AI화｜AI Dashi | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) |
-| ユースケース | 유스케이스 | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
-| AIP機能 | AIP 기능 | [/ja/features/demo?category=aip-features](https://www.querypie.com/ja/features/demo?category=aip-features) | [/ja/features/demo?category=aip-features](https://www.querypie.com/ja/features/demo?category=aip-features) |
-| ACP機能 / ACP 機能 | ACP 기능 | [/ja/features/demo?category=acp-features](https://www.querypie.com/ja/features/demo?category=acp-features) | [/ja/features/demo?category=acp-features](https://www.querypie.com/ja/features/demo?category=acp-features) |
-| 紹介資料 | 소개 자료 | [/features/ja/documentation?category=introduction-deck](https://www.querypie.com/features/ja/documentation?category=introduction-deck) | [/features/ja/documentation?category=introduction-deck](https://www.querypie.com/features/ja/documentation?category=introduction-deck) |
-| 用語集 | 용어집 | [/ja/features/documentation?category=glossary](https://www.querypie.com/ja/features/documentation?category=glossary) | [/ja/features/documentation?category=glossary](https://www.querypie.com/ja/features/documentation?category=glossary) |
-| マニュアル | 매뉴얼 | [/ja/features/documentation?category=manual](https://www.querypie.com/ja/features/documentation?category=manual) | [/ja/features/documentation?category=manual](https://www.querypie.com/ja/features/documentation?category=manual) |
-| ホワイトペーパー | 화이트페이퍼 | [/whitepapers](/whitepapers) | [/whitepapers](https://querypie.ai/whitepapers) |
-| ブログ | 블로그 | [/blog](/blog) | [/blog](https://querypie.ai/blog) |
-| 私たちについて / 会社概要 | 회사 소개 | [/ja/company/about-us](https://www.querypie.com/ja/company/about-us) | [/ja/company/about-us](https://www.querypie.com/ja/company/about-us) |
-| 認証情報 / 認定・認証 | 인증 정보 / 인증 및 자격 | [/ja/company/certifications](https://www.querypie.com/ja/company/certifications) | [/ja/company/certifications](https://www.querypie.com/ja/company/certifications) |
-| ニュース | 뉴스 | [/ja/company/news](https://www.querypie.com/ja/company/news) | [/ja/company/news](https://www.querypie.com/ja/company/news) |
-| Cookie設定 | 쿠키 설정 | [/ja/cookie-preference](https://www.querypie.com/ja/cookie-preference) | [/ja/cookie-preference](https://www.querypie.com/ja/cookie-preference) |
-| 利用規約 | 이용약관 | [/ja/terms-of-service](https://www.querypie.com/ja/terms-of-service) | [/ja/terms-of-service](https://www.querypie.com/ja/terms-of-service) |
-| プライバシーポリシー | 개인정보 처리방침 | [/ja/privacy-policy](https://www.querypie.com/ja/privacy-policy) | [/ja/privacy-policy](https://www.querypie.com/ja/privacy-policy) |
-| EULA | EULA | [/ja/eula](https://www.querypie.com/ja/eula) | [/ja/eula](https://www.querypie.com/ja/eula) |
 
 ## Home ([`/`](https://querypie.ai/))
 
