@@ -65,25 +65,25 @@ Notes:
 - The generic top-page download CTAs were previously discussed to converge on whitepaper `24`.
 - The second whitepaper card CTA remains the page-specific whitepaper `30` download.
 
+
 ## AI Crew ([`/solutions/ai-crew`](https://querypie.ai/solutions/ai-crew))
 
-| CTA name | Korean translation | Current link | Target link |
-| --- | --- | --- | --- |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| 活用事例を見る | 활용 사례 보기 | [#roles](#roles) or [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
-| ホワイトペーパーを読む | 화이트페이퍼 읽기 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) |
-| 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) |
-| 詳しく見る - 見積分析 | 자세히 보기 - 견적 분석 | [/ja/features/demo/use-cases/28/quotation-analyze-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent) | [/ja/features/demo/use-cases/28/quotation-analyze-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent) |
-| 詳しく見る - 見積書作成 | 자세히 보기 - 견적서 작성 | [/ja/features/demo/use-cases/27/quotation-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent) | [/ja/features/demo/use-cases/27/quotation-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent) |
-| 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) |
-| 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) |
-| すべての活用事例を見る | 모든 활용 사례 보기 | [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
-| 進め方を相談する | 진행 방식을 상담하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
-| ユースケースを見る | 유스케이스 보기 | [#roles](#roles) | [/solutions/ai-crew#roles](https://querypie.ai/solutions/ai-crew#roles) |
-| すべてのデモを見る | 모든 데모 보기 | [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
-| 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) |
-
+| CTA name | Korean translation | Current link | Target link | Chikako's comments |
+| --- | --- | --- | --- | --- |
+| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. However, we would like the Inquiry Type to be already selected. |
+| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Target link is OK. However, we would like the Inquiry Type to be already selected. |
+| 活用事例を見る | 활용 사례 보기 | [#roles](#roles) ~~or [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases)~~ | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
+| ホワイトペーパーを読む | 화이트페이퍼 읽기 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan)  | OK |
+| 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) | OK |
+| 詳しく見る - 見積分析 | 자세히 보기 - 견적 분석 | [/ja/features/demo/use-cases/28/quotation-analyze-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent) | [/ja/features/demo/use-cases/28/quotation-analyze-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/28/quotation-analyze-ai-agent) | OK |
+| 詳しく見る - 見積書作成 | 자세히 보기 - 견적서 작성 | [/ja/features/demo/use-cases/27/quotation-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent) | [/ja/features/demo/use-cases/27/quotation-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/27/quotation-ai-agent) | OK |
+| 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | OK |
+| 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | OK |
+| すべての活用事例を見る | 모든 활용 사례 보기 | [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | OK |
+| 進め方を相談する | 진행 방식을 상담하기 | ~~[#contact](#contact)~~ /contact | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |*Selected Inquiry Type “AI導入・活用について相談” |
+| ~~ユースケース~~活用事例を見る | 유스케이스 보기 | [#roles](#roles) | [/solutions/ai-crew#roles](https://querypie.ai/solutions/ai-crew#roles) | OK | 
+| すべてのデモを見る | 모든 데모 보기 | ~~[/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases)~~ /demo/use-cases | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | Target link is OK |
+| 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) | OK | 
 Notes:
 - `活用事例を見る` and `すべての活用事例を見る` should point to the real demo/use-cases destination rather than an in-page anchor.
 - `進め方を相談する` and other consultation CTAs should resolve to `contact-us`.
