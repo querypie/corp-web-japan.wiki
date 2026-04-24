@@ -1,7 +1,7 @@
 # CTA Inventory v2
 
 Last updated from latest `origin/main` of `querypie/corp-web-japan`.
-Source-of-truth commit: `6209614` (`feat: align canonical and redirect endpoint routes (#71)`).
+Source-of-truth commit: `b1f20b7` (`fix: add legal redirect endpoints (#73)`).
 Existing `CTA-Inventory` was left unchanged. This page was created as a new inventory.
 
 ## Inventory scope
@@ -42,10 +42,10 @@ Shared across public pages via header, footer, and floating CTA.
 | 私たちについて / 会社概要 | 회사 소개 | [/about-us](https://querypie.ai/about-us) | [/about-us](https://querypie.ai/about-us) | Redirects to `https://www.querypie.com/ja/company/about-us` |
 | 認証情報 / 認定・認証 | 인증 정보 / 인증 및 자격 | [/certifications](https://querypie.ai/certifications) | [/certifications](https://querypie.ai/certifications) | Redirects to `https://www.querypie.com/ja/company/certifications` |
 | ニュース | 뉴스 | [/news](https://querypie.ai/news) | [/news](https://querypie.ai/news) | Redirects to `https://www.querypie.com/ja/company/news` |
-| Cookie設定 | 쿠키 설정 | [https://www.querypie.com/ja/cookie-preference](https://www.querypie.com/ja/cookie-preference) | [https://www.querypie.com/ja/cookie-preference](https://www.querypie.com/ja/cookie-preference) | External |
-| 利用規約 | 이용약관 | [https://www.querypie.com/ja/terms-of-service](https://www.querypie.com/ja/terms-of-service) | [https://www.querypie.com/ja/terms-of-service](https://www.querypie.com/ja/terms-of-service) | External |
-| プライバシーポリシー | 개인정보 처리방침 | [https://www.querypie.com/ja/privacy-policy](https://www.querypie.com/ja/privacy-policy) | [https://www.querypie.com/ja/privacy-policy](https://www.querypie.com/ja/privacy-policy) | External |
-| EULA | EULA | [https://www.querypie.com/ja/eula](https://www.querypie.com/ja/eula) | [https://www.querypie.com/ja/eula](https://www.querypie.com/ja/eula) | External |
+| Cookie設定 | 쿠키 설정 | [/cookie-preference](https://querypie.ai/cookie-preference) | [/cookie-preference](https://querypie.ai/cookie-preference) | Redirects to `https://www.querypie.com/ja/cookie-preference` |
+| 利用規約 | 이용약관 | [/terms-of-service](https://querypie.ai/terms-of-service) | [/terms-of-service](https://querypie.ai/terms-of-service) | Redirects to `https://www.querypie.com/ja/terms-of-service` |
+| プライバシーポリシー | 개인정보 처리방침 | [/privacy-policy](https://querypie.ai/privacy-policy) | [/privacy-policy](https://querypie.ai/privacy-policy) | Redirects to `https://www.querypie.com/ja/privacy-policy` |
+| EULA | EULA | [/eula](https://querypie.ai/eula) | [/eula](https://querypie.ai/eula) | Redirects to `https://www.querypie.com/ja/eula` |
 
 ## Home ([`/`](https://querypie.ai/))
 
@@ -177,6 +177,10 @@ Currently used for local event posts on latest `main`.
 - `src/app/manuals/route.ts`
 - `src/app/news/route.ts`
 - `src/app/resources/route.ts`
+- `src/app/cookie-preference/route.ts`
+- `src/app/terms-of-service/route.ts`
+- `src/app/privacy-policy/route.ts`
+- `src/app/eula/route.ts`
 - `src/app/services/acp/route.ts`
 - `src/app/services/aip/route.ts`
 - `src/app/services/fde/route.ts`
