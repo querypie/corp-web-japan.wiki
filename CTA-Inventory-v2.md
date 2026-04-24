@@ -27,10 +27,10 @@ Conventions:
 | --- | --- | --- | --- | --- |
 | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](https://stage.querypie.ai/#contact) | [/contact-us](https://stage.querypie.ai/contact-us) | Floating CTA remains anchor-based on latest `main` |
 | お問い合わせ | 문의하기 | [#contact](https://stage.querypie.ai/#contact) | [/contact-us](https://stage.querypie.ai/contact-us) | Hero CTA remains anchor-based |
-| 資料をダウンロード | 자료 다운로드 | [#download](https://stage.querypie.ai/#download) | [https://www.querypie.com/ja/features/documentation/aip-introduction-download](https://www.querypie.com/ja/features/documentation/aip-introduction-download) | Still anchor-based on latest `main` |
+| 資料をダウンロード | 자료 다운로드 | [#download](https://stage.querypie.ai/#download) | [/ja/features/documentation/aip-introduction-download](https://www.querypie.com/ja/features/documentation/aip-introduction-download) | Still anchor-based on latest `main` |
 | 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](https://stage.querypie.ai/solutions/ai-crew) | [/solutions/ai-crew](https://stage.querypie.ai/solutions/ai-crew) | OK |
 | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](https://stage.querypie.ai/solutions/ai-dashi) | [/solutions/ai-dashi](https://stage.querypie.ai/solutions/ai-dashi) | OK |
-| 無料でダウンロードする | 무료로 다운로드하기 | [#contact](https://stage.querypie.ai/#contact) | [https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Campaign CTA still points to contact anchor |
+| 無料でダウンロードする | 무료로 다운로드하기 | [#contact](https://stage.querypie.ai/#contact) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Campaign CTA still points to contact anchor |
 | 無料ダウンロード | 무료 다운로드 | [https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Whitepaper card CTA |
 | 無料ダウンロード | 무료 다운로드 | [https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | Whitepaper card CTA |
 | デモを依頼 | 데모 요청하기 | [#contact](https://stage.querypie.ai/#contact) | [/contact-us](https://stage.querypie.ai/contact-us) | Final CTA remains anchor-based |
@@ -70,7 +70,7 @@ Latest `main` no longer contains a dedicated local `page.tsx` for this route. Th
 
 | CTA name | Korean translation | Current link | Target link | Comments |
 | --- | --- | --- | --- | --- |
-| ユースケース / 活用事例 | 유스케이스 / 활용 사례 | [/demo/use-cases](https://stage.querypie.ai/demo/use-cases) | [/demo/use-cases](https://stage.querypie.ai/demo/use-cases) | 307-redirects to `https://www.querypie.com/ja/features/demo?category=use-cases` |
+| ユースケース / 活用事例 | 유스케이스 / 활용 사례 | [/demo/use-cases](https://stage.querypie.ai/demo/use-cases) | [/demo/use-cases](https://stage.querypie.ai/demo/use-cases) | 307-redirects to [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
 
 ## Blog ([`/blog`](https://stage.querypie.ai/blog))
 
