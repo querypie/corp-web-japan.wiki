@@ -6,9 +6,13 @@ Existing `CTA-Inventory` was left unchanged. This page was created as a new inve
 
 ## Inventory scope
 
-This page inventories user-facing CTA buttons and CTA-like primary links on the public Japan site, and distinguishes:
+This page inventories page-specific user-facing CTA buttons and CTA-like primary links on the public Japan site, and distinguishes:
 - Current link: the link currently implemented on latest `origin/main`
 - Target link: the expected user-facing CTA link after CTA cleanup
+
+Scope rules:
+- Shared CTAs are out of scope for this document. Do not inventory header, footer, or globally reused floating CTA entries here.
+- Focus only on page-specific CTAs and page-specific CTA-like primary links.
 
 Conventions:
 - Internal site routes use `https://querypie.ai` as the representative production base URL.
@@ -16,36 +20,6 @@ Conventions:
 - When `Current link` and `Target link` are identical, no CTA link change is currently required for that item.
 - `Events` is currently hidden on latest `main` unless `?unblock` is present, but its CTA-like links are listed for completeness.
 - `/demo/use-cases` is no longer a local content page on latest `main`; it is now a redirect endpoint.
-
-## Shared CTAs
-
-Shared across public pages via header, footer, and floating CTA.
-
-| CTA name | Korean translation | Current link | Target link | Notes |
-| --- | --- | --- | --- | --- |
-| お問い合わせ | 문의하기 | [/contact-us](https://querypie.ai/contact-us) | [/contact-us](https://querypie.ai/contact-us) | Redirects to `https://www.querypie.com/ja/company/contact-us` |
-| 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | `#contact` or `#ai-dashi-cta` depending on page | [/contact-us](https://querypie.ai/contact-us) | Shared floating CTA is still anchor-based on local pages |
-| AIプラットフォーム｜AIP | AI 플랫폼｜AIP | [/services/aip](https://querypie.ai/services/aip) | [/services/aip](https://querypie.ai/services/aip) | Redirects to `https://www.querypie.com/ja/solutions/aip` |
-| アクセス制御プラットフォーム｜ACP | 접근 제어 플랫폼｜ACP | [/services/acp](https://querypie.ai/services/acp) | [/services/acp](https://querypie.ai/services/acp) | Redirects to `https://www.querypie.com/ja/solutions/acp` |
-| AI専門家伴走支援｜FDE | AI 전문가 밀착 지원｜FDE | [/services/fde](https://querypie.ai/services/fde) | [/services/fde](https://querypie.ai/services/fde) | Redirects to `https://www.querypie.com/ja/solutions/aip/fde-services` |
-| 社内業務効率化｜AI Crew | 사내 업무 효율화｜AI Crew | [/solutions/ai-crew](https://querypie.ai/solutions/ai-crew) | [/solutions/ai-crew](https://querypie.ai/solutions/ai-crew) | Local page |
-| 自社サービスAI化｜AI Dashi | 자사 서비스 AI화｜AI Dashi | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) | [/solutions/ai-dashi](https://querypie.ai/solutions/ai-dashi) | Local page |
-| ユースケース / 活用事例 | 유스케이스 / 활용 사례 | [/demo/use-cases](https://querypie.ai/demo/use-cases) | [/demo/use-cases](https://querypie.ai/demo/use-cases) | Redirects to `https://www.querypie.com/ja/features/demo?category=use-cases` |
-| AIP機能 / AIP 機能 | AIP 기능 | [/demo/aip](https://querypie.ai/demo/aip) | [/demo/aip](https://querypie.ai/demo/aip) | Redirects to `https://www.querypie.com/ja/features/demo?category=aip-features` |
-| ACP機能 / ACP 機能 | ACP 기능 | [/demo/acp](https://querypie.ai/demo/acp) | [/demo/acp](https://querypie.ai/demo/acp) | Redirects to `https://www.querypie.com/ja/features/demo?category=acp-features` |
-| 全て | 전체 | [/resources](https://querypie.ai/resources) | [/resources](https://querypie.ai/resources) | Redirects to `https://www.querypie.com/ja/features/documentation?category=all` |
-| 紹介資料 | 소개 자료 | [/introduction-deck](https://querypie.ai/introduction-deck) | [/introduction-deck](https://querypie.ai/introduction-deck) | Redirects to `https://www.querypie.com/ja/features/documentation?category=introduction-deck` |
-| 用語集 | 용어집 | [/glossary](https://querypie.ai/glossary) | [/glossary](https://querypie.ai/glossary) | Redirects to `https://www.querypie.com/ja/features/documentation?category=glossary` |
-| マニュアル | 매뉴얼 | [/manuals](https://querypie.ai/manuals) | [/manuals](https://querypie.ai/manuals) | Redirects to `https://www.querypie.com/ja/features/documentation?category=manual` |
-| ホワイトペーパー | 화이트페이퍼 | [/whitepapers](https://querypie.ai/whitepapers) | [/whitepapers](https://querypie.ai/whitepapers) | Local page |
-| ブログ | 블로그 | [/blog](https://querypie.ai/blog) | [/blog](https://querypie.ai/blog) | Local page |
-| 私たちについて / 会社概要 | 회사 소개 | [/about-us](https://querypie.ai/about-us) | [/about-us](https://querypie.ai/about-us) | Redirects to `https://www.querypie.com/ja/company/about-us` |
-| 認証情報 / 認定・認証 | 인증 정보 / 인증 및 자격 | [/certifications](https://querypie.ai/certifications) | [/certifications](https://querypie.ai/certifications) | Redirects to `https://www.querypie.com/ja/company/certifications` |
-| ニュース | 뉴스 | [/news](https://querypie.ai/news) | [/news](https://querypie.ai/news) | Redirects to `https://www.querypie.com/ja/company/news` |
-| Cookie設定 | 쿠키 설정 | [/cookie-preference](https://querypie.ai/cookie-preference) | [/cookie-preference](https://querypie.ai/cookie-preference) | Redirects to `https://www.querypie.com/ja/cookie-preference` |
-| 利用規約 | 이용약관 | [/terms-of-service](https://querypie.ai/terms-of-service) | [/terms-of-service](https://querypie.ai/terms-of-service) | Redirects to `https://www.querypie.com/ja/terms-of-service` |
-| プライバシーポリシー | 개인정보 처리방침 | [/privacy-policy](https://querypie.ai/privacy-policy) | [/privacy-policy](https://querypie.ai/privacy-policy) | Redirects to `https://www.querypie.com/ja/privacy-policy` |
-| EULA | EULA | [/eula](https://querypie.ai/eula) | [/eula](https://querypie.ai/eula) | Redirects to `https://www.querypie.com/ja/eula` |
 
 ## Home ([`/`](https://querypie.ai/))
 
