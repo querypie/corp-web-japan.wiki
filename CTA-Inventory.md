@@ -114,7 +114,7 @@ Notes:
 | 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) |
 | 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) |
 | すべての活用事例を見る | 모든 활용 사례 보기 | [/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) |
-| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
+| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | ~~[#contact](#contact)~~ *Change to "/conctact-us" *Selected Inquiry Type “AI導入・活用について相談” | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
 
 ## Blog ([`/blog`](https://querypie.ai/blog))
 
@@ -172,7 +172,7 @@ Currently used for local event posts on latest `main`.
 
 | CTA name | Korean translation | Current link | Target link |
 | --- | --- | --- | --- |
-| 今すぐお問い合わせ | 지금 바로 문의하기 | [/#contact](/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
+| 今すぐお問い合わせ | 지금 바로 문의하기 | ~~[/#contact](/#contact)~~ *Change to "/contact-us" | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) |
 | Related content cards | 관련 콘텐츠 카드 | Each card uses its parsed `relatedItems[].href` value | Each card should keep its parsed `relatedItems[].href` value |
 
 ## Source files checked
