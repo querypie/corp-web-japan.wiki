@@ -62,7 +62,7 @@ Conventions:
 | --- | --- | --- |
 | Home (`/`) | [#contact](https://stage.querypie.ai/#contact) | Shared component instance is still page-anchor based |
 | AI Crew (`/solutions/ai-crew`) | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Shared component instance is still page-anchor based |
-| AI Dashi (`/solutions/ai-dashi`) | [#ai-dashi-cta](https://stage.querypie.ai/solutions/ai-dashi#ai-dashi-cta) | Shared component instance is still page-anchor based |
+| AI Dashi (`/solutions/ai-dashi`) | [#contact](https://stage.querypie.ai/solutions/ai-dashi#contact) | Shared component instance is still page-anchor based |
 
 ## Summary
 
