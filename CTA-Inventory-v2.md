@@ -23,6 +23,9 @@ Conventions:
 
 ## Home ([`/`](https://stage.querypie.ai/))
 
+Note:
+- Chikako comments requesting Inquiry Type preselection were reviewed. Current live `querypie.com/ja/company/contact-us` does not preselect `Objective__c` from simple query strings, so those requests are noted in comments rather than encoded into the target URL.
+
 | CTA name | Korean translation | Current link | Target link | Comments |
 | --- | --- | --- | --- | --- |
 | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](https://stage.querypie.ai/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Floating CTA remains anchor-based on latest `main` |
@@ -33,15 +36,15 @@ Conventions:
 | 無料でダウンロードする | 무료로 다운로드하기 | [#contact](https://stage.querypie.ai/#contact) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Campaign CTA still points to contact anchor |
 | 無料ダウンロード | 무료 다운로드 | [https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | Whitepaper card CTA |
 | 無料ダウンロード | 무료 다운로드 | [https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.ai/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | Whitepaper card CTA |
-| デモを依頼 | 데모 요청하기 | [#contact](https://stage.querypie.ai/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Final CTA remains anchor-based |
-| 導入について相談する | 도입에 대해 상담하기 | [#contact](https://stage.querypie.ai/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Final CTA remains anchor-based |
+| デモを依頼 | 데모 요청하기 | [#contact](https://stage.querypie.ai/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Final CTA remains anchor-based; Chikako comment requests Inquiry Type “デモを依頼” |
+| 導入について相談する | 도입에 대해 상담하기 | [#contact](https://stage.querypie.ai/#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Final CTA remains anchor-based; Chikako comment requests Inquiry Type “AI導入・活用について相談” |
 
 ## AI Crew ([`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew))
 
 | CTA name | Korean translation | Current link | Target link | Comments |
 | --- | --- | --- | --- | --- |
 | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Floating CTA remains anchor-based |
-| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Still anchor-based |
+| 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Still anchor-based; Chikako comment requests Inquiry Type preselection |
 | 活用事例を見る | 활용 사례 보기 | [#roles](https://stage.querypie.ai/solutions/ai-crew#roles) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | Hero secondary CTA still points to local section anchor |
 | ホワイトペーパーを読む | 화이트페이퍼 읽기 | [https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.ai/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | OK |
 | 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | [https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) | [https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.ai/ja/features/demo/use-cases/29/seo-analyst) | OK |
@@ -50,7 +53,7 @@ Conventions:
 | 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | [https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | [https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.ai/ja/features/demo/use-cases/16/dev-insight-ai-agent) | OK |
 | 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | [https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | [https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.ai/ja/features/demo/use-cases/7/data-analytics-agent) | OK |
 | すべての活用事例を見る | 모든 활용 사례 보기 | [https://www.querypie.ai/ja/features/demo?category=use-cases](https://www.querypie.ai/ja/features/demo?category=use-cases) | [/ja/features/demo?category=use-cases](https://www.querypie.com/ja/features/demo?category=use-cases) | Content points directly to external page |
-| 進め方を相談する | 진행 방식을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Still anchor-based |
+| 進め方を相談する | 진행 방식을 상담하기 | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | [/ja/company/contact-us](https://www.querypie.com/ja/company/contact-us) | Still anchor-based; Chikako comment requests Inquiry Type “AI導入・活用について相談” |
 | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](https://stage.querypie.ai/solutions/ai-dashi) | [/solutions/ai-dashi](https://stage.querypie.ai/solutions/ai-dashi) | OK |
 
 ## AI Dashi ([`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi))
