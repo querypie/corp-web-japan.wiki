@@ -1,7 +1,7 @@
 # CTA Inventory Shared CTAs
 
 Last updated from latest `origin/main` of `querypie/corp-web-japan`.
-Source-of-truth commit: `9b44dc7` (`fix: align ai-crew CTA routing and link targets (#77)`).
+Source-of-truth commit: `510a5c3` (`fix: align ai-dashi CTA anchors and contact routing (#79)`).
 This page records the current shared CTA state only.
 
 ## Scope
