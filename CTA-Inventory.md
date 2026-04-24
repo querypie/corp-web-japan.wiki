@@ -19,7 +19,7 @@ Conventions:
 
 ## Shared CTAs
 
-Shared across public pages via header, footer, and floating CTA. Please refer to [CTA-Inventory-Shared-CTAs].
+Shared across public pages via header, footer, and floating CTA. Please refer to [[CTA-Inventory-Shared-CTAs]].
 
 
 ## Home ([`/`](https://querypie.ai/))
