@@ -62,9 +62,9 @@ Its intended role is to scroll users toward the page's bottom CTA / contact box.
 
 | Page using shared floating CTA | Current link | Notes |
 | --- | --- | --- |
-| Home (`/`) | [#final-cta](https://stage.querypie.ai/#final-cta) | Scrolls to the bottom final CTA box on the home page |
+| Home (`/`) | [#contact](https://stage.querypie.ai/#contact) | Scrolls to the bottom contact / final CTA box on the home page |
 | AI Crew (`/solutions/ai-crew`) | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Scrolls to the lower contact CTA box on the AI Crew page |
-| AI Dashi (`/solutions/ai-dashi`) | [#ai-dashi-cta](https://stage.querypie.ai/solutions/ai-dashi#ai-dashi-cta) | Scrolls to the lower CTA box on the AI Dashi page |
+| AI Dashi (`/solutions/ai-dashi`) | [#contact](https://stage.querypie.ai/solutions/ai-dashi#contact) | Scrolls to the lower contact CTA box on the AI Dashi page |
 
 ## Summary
 
@@ -73,7 +73,7 @@ Latest `main` has converged most shared header and footer CTA-like links onto lo
 Current shared CTA pattern by category:
 - Local content pages: `/`, `/solutions/ai-crew`, `/solutions/ai-dashi`, `/blog`, `/whitepapers`
 - Local redirect endpoints: `/contact-us`, `/services/*`, `/demo/*`, `/resources`, `/introduction-deck`, `/glossary`, `/manuals`, `/about-us`, `/certifications`, `/news`, `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula`
-- Shared floating CTA: implemented as an in-page scroll affordance toward each page's lower CTA / contact box (`#final-cta`, `#contact`, `#ai-dashi-cta`)
+- Shared floating CTA: implemented as an in-page scroll affordance toward each page's lower CTA / contact box (`#contact`)
 
 ## Source files checked
 
