@@ -1,7 +1,7 @@
 # CTA Inventory v2
 
 Last updated from latest `origin/main` of `querypie/corp-web-japan`.
-Source-of-truth commit: `93fb118` (`fix: update top-page CTA anchors and whitepaper URLs (#76)`).
+Source-of-truth commit: `9b44dc7` (`fix: align ai-crew CTA routing and link targets (#77)`).
 Existing `CTA-Inventory` was left unchanged. This page was created as a new inventory.
 
 ## Inventory scope
@@ -168,6 +168,10 @@ Currently used for local event posts on latest `main`.
 - `src/components/layout/site-header.tsx`
 - `src/components/layout/site-footer.tsx`
 - `src/components/layout/floating-conversion-cta.tsx`
+- `src/components/sections/top-page-sections.tsx`
+- `src/components/sections/home-page-sections.tsx`
+- `src/components/sections/use-case-showcase.tsx`
+- `src/components/sections/ai-crew-floating-guide.tsx`
 - `src/components/sections/resource-page.tsx`
 - `src/components/sections/resource-post-page.tsx`
 - `src/components/sections/ai-dashi-faq.tsx`
