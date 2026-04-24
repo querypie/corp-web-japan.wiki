@@ -26,7 +26,7 @@ Shared across public pages via header, footer, and floating CTA. Please refer to
 | Section | CTA name | Korean translation | Current link | Target link | Chikako's comments |
 | --- | --- | --- | --- | --- | --- |
 | Floating CTA | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/contact-us](https://stage.querypie.ai/contact-us) | Floating CTA target link should go to the local contact-us endpoint without an inquiry prefill. |
-| Hero | お問い合わせ | 문의하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting](/contact-us?inquiry=ai-consulting) | Target link should prefill Inquiry Type `AI導入・活用について相談`. |
+| Hero | お問い合わせ | 문의하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting](https://stage.querypie.ai/contact-us?inquiry=ai-consulting) | Target link should prefill Inquiry Type `AI導入・活用について相談`. |
 | Hero | 資料をダウンロード | 자료 다운로드 | [#contact](#contact) | [/ja/features/documentation/aip-introduction-download](https://www.querypie.com/ja/features/documentation/aip-introduction-download) | Target link should go directly to the AIP introduction download page. |
 | Solution branch | 社内業務効率化の進め方を見る | 사내 업무 효율화 진행 방식을 보기 | [/solutions/ai-crew](/solutions/ai-crew) | [/solutions/ai-crew](https://stage.querypie.ai/solutions/ai-crew) | OK |
 | Solution branch | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](https://stage.querypie.ai/solutions/ai-dashi) | OK |
@@ -46,8 +46,8 @@ Notes:
 | Section | CTA name | Korean translation | Current link | Target link | Chikako's comments |
 | --- | --- | --- | --- | --- | --- |
 | Floating CTA | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/contact-us?product=ai-crew](https://stage.querypie.ai/contact-us?product=ai-crew) | Floating CTA target link should go to the local contact-us endpoint with the AI Crew product prefill. |
-| Hero | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-crew](/contact-us?inquiry=ai-consulting&product=ai-crew) | Target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Crew`. |
-| Hero | 活用事例を見る | 활용 사례 보기 | [#use-cases](#use-cases) | [/demo/use-cases](/demo/use-cases) | Target link should use the local use-cases endpoint. |
+| Hero | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-crew](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-crew) | Target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Crew`. |
+| Hero | 活用事例を見る | 활용 사례 보기 | [#use-cases](#use-cases) | [/demo/use-cases](https://stage.querypie.ai/demo/use-cases) | Target link should use the local use-cases endpoint. |
 | Whitepaper CTA | ホワイトペーパーを読む | 화이트페이퍼 읽기 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | OK |
 | Use cases | 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.com/ja/features/demo/use-cases/29/seo-analyst) | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.com/ja/features/demo/use-cases/29/seo-analyst) | OK |
 | Use cases | 詳しく見る - 見積分析 | 자세히 보기 - 견적 분석 | [/ja/features/demo/use-cases/28/quotation-analyze-ai-agent](https://www.querypie.com/ja/features/demo/use-cases/28/quotation-analyze-ai-agent) | [/ja/features/demo/use-cases/28/quotation-analyze-ai-agent](https://www.querypie.com/ja/features/demo/use-cases/28/quotation-analyze-ai-agent) | OK |
@@ -71,11 +71,11 @@ Notes:
 | Section | CTA name | Korean translation | Current link | Target link | Chikako's comments |
 | --- | --- | --- | --- | --- | --- |
 | Floating CTA | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/contact-us?product=ai-dashi](https://stage.querypie.ai/contact-us?product=ai-dashi) | Floating CTA target link should go to the local contact-us endpoint with the AI Dashi product prefill. |
-| Hero | 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | Target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Dashi`. |
+| Hero | 無料で導入相談・お見積り | 무료 도입 상담 및 견적 요청 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-dashi) | Target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Dashi`. |
 | Hero | 資料をダウンロード | 자료 다운로드 | [/whitepapers](/whitepapers) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | OK |
 | Whitepaper card | 無料ダウンロード | 무료 다운로드 | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | [/ja/features/documentation/white-paper/30/saas-end-or-evolution](https://www.querypie.com/ja/features/documentation/white-paper/30/saas-end-or-evolution) | OK |
 | FAQ (dormant) | お問い合わせ | 문의하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-dashi) | Dormant `ai-dashi-faq` CTA; target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Dashi`. |
-| Final CTA | 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | Target link is OK. |
+| Final CTA | 無料で導入相談・お見積もりをする | 무료로 도입 상담 및 견적 요청하기 | [/contact-us?inquiry=ai-consulting&product=ai-dashi](/contact-us?inquiry=ai-consulting&product=ai-dashi) | [/contact-us?inquiry=ai-consulting&product=ai-dashi](https://stage.querypie.ai/contact-us?inquiry=ai-consulting&product=ai-dashi) | Target link is OK. |
 
 Notes:
 - The page-specific download CTA is best aligned to the AI Dashi whitepaper `30`, not the generic `/whitepapers` index.
