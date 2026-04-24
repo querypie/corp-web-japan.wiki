@@ -20,7 +20,7 @@ Conventions:
 - Internal site routes use `https://stage.querypie.ai` as the representative base URL for this document.
 - When a current link is a local endpoint such as `/contact-us` or `/services/aip`, it is listed as implemented on latest `main` even if that endpoint immediately 307-redirects to `querypie.com/ja`.
 - This document records only the currently implemented shared CTA links on latest `main`.
-- For `FloatingConversionCta`, the intended behavior is to move the user to the page's lowest CTA / contact box rather than to act as a cross-page navigation link.
+- For `FloatingConversionCta`, the current behavior is page-specific routing to the local `/contact-us` endpoint, with product-prefill query parameters where configured.
 
 ## Shared CTA inventory
 
