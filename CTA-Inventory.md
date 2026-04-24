@@ -45,8 +45,8 @@ Notes:
 
 | Section | CTA name | Korean translation | Current link | Target link | Chikako's comments |
 | --- | --- | --- | --- | --- | --- |
-| Floating CTA | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/contact-us](/contact-us) | Floating CTA target link should go to the local contact-us endpoint without an inquiry prefill. |
-| Hero | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting](/contact-us?inquiry=ai-consulting) | Target link should prefill Inquiry Type `AI導入・活用について相談`. |
+| Floating CTA | 導入相談・デモ依頼 | 도입 상담 및 데모 요청 | [#contact](#contact) | [/contact-us?product=ai-crew](/contact-us?product=ai-crew) | Floating CTA target link should go to the local contact-us endpoint with the AI Crew product prefill. |
+| Hero | 業務に合うAI活用を相談する | 업무에 맞는 AI 활용을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-crew](/contact-us?inquiry=ai-consulting&product=ai-crew) | Target link should prefill Inquiry Type `AI導入・活用について相談` and product `AI Crew`. |
 | Hero | 活用事例を見る | 활용 사례 보기 | [#use-cases](#use-cases) | [/demo/use-cases](/demo/use-cases) | Target link should use the local use-cases endpoint. |
 | Whitepaper CTA | ホワイトペーパーを読む | 화이트페이퍼 읽기 | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | [/ja/features/documentation/white-paper/24/ai-tranformation-japan](https://www.querypie.com/ja/features/documentation/white-paper/24/ai-tranformation-japan) | OK |
 | Use cases | 詳しく見る - SEO分析 | 자세히 보기 - SEO 분석 | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.com/ja/features/demo/use-cases/29/seo-analyst) | [/ja/features/demo/use-cases/29/seo-analyst](https://www.querypie.com/ja/features/demo/use-cases/29/seo-analyst) | OK |
@@ -55,12 +55,12 @@ Notes:
 | Use cases | 詳しく見る - 開発インサイト | 자세히 보기 - 개발 인사이트 | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.com/ja/features/demo/use-cases/16/dev-insight-ai-agent) | [/ja/features/demo/use-cases/16/dev-insight-ai-agent](https://www.querypie.com/ja/features/demo/use-cases/16/dev-insight-ai-agent) | OK |
 | Use cases | 詳しく見る - データ分析 | 자세히 보기 - 데이터 분석 | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.com/ja/features/demo/use-cases/7/data-analytics-agent) | [/ja/features/demo/use-cases/7/data-analytics-agent](https://www.querypie.com/ja/features/demo/use-cases/7/data-analytics-agent) | OK |
 | Use cases | すべての活用事例を見る | 모든 활용 사례 보기 | [/demo/use-cases](/demo/use-cases) | [/demo/use-cases](/demo/use-cases) | OK |
-| Process | 進め方を相談する | 진행 방식을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting](/contact-us?inquiry=ai-consulting) | *Selected Inquiry Type “AI導入・活用について相談” |
+| Process | 進め方を相談する | 진행 방식을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-crew](/contact-us?inquiry=ai-consulting&product=ai-crew) | *Selected Inquiry Type “AI導入・活用について相談”; prefill product `AI Crew` |
 | Contact | 活用事例を見る | 활용 사례 보기 | [#use-cases](#use-cases) | [/demo/use-cases](/demo/use-cases) | Contact box secondary CTA should use the local use-cases endpoint. |
 | Contact | 自社サービスAI化の進め方を見る | 자사 서비스 AI화 진행 방식을 보기 | [/solutions/ai-dashi](/solutions/ai-dashi) | [/solutions/ai-dashi](/solutions/ai-dashi) | OK |
 | Floating guide (dormant) | ユースケースを見る | 유스케이스 보기 | [#use-cases](#use-cases) | [/demo/use-cases](/demo/use-cases) | Dormant `ai-crew-floating-guide` CTA |
 | Floating guide (dormant) | すべてのデモを見る | 모든 데모 보기 | [/demo/use-cases](/demo/use-cases) | [/demo/use-cases](/demo/use-cases) | Dormant `ai-crew-floating-guide` CTA |
-| Floating guide (dormant) | 進め方を相談する | 진행 방식을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting](/contact-us?inquiry=ai-consulting) | Dormant `ai-crew-floating-guide` CTA |
+| Floating guide (dormant) | 進め方を相談する | 진행 방식을 상담하기 | [#contact](#contact) | [/contact-us?inquiry=ai-consulting&product=ai-crew](/contact-us?inquiry=ai-consulting&product=ai-crew) | Dormant `ai-crew-floating-guide` CTA with AI Crew product prefill |
 
 Notes:
 - `活用事例を見る` and `すべての活用事例を見る` should point to the real demo/use-cases destination rather than an in-page anchor when leaving the page.
