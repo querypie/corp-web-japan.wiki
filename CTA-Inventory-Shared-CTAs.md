@@ -1,7 +1,7 @@
 # CTA Inventory Shared CTAs
 
 Last updated from latest `origin/main` of `querypie/corp-web-japan`.
-Source-of-truth commit: `b1f20b7` (`fix: add legal redirect endpoints (#73)`).
+Source-of-truth commit: `9b44dc7` (`fix: align ai-crew CTA routing and link targets (#77)`).
 This page records the current shared CTA state only.
 
 ## Scope
@@ -20,6 +20,7 @@ Conventions:
 - Internal site routes use `https://stage.querypie.ai` as the representative base URL for this document.
 - When a current link is a local endpoint such as `/contact-us` or `/services/aip`, it is listed as implemented on latest `main` even if that endpoint immediately 307-redirects to `querypie.com/ja`.
 - This document records only the currently implemented shared CTA links on latest `main`.
+- For `FloatingConversionCta`, the intended behavior is to move the user to the page's lowest CTA / contact box rather than to act as a cross-page navigation link.
 
 ## Shared CTA inventory
 
@@ -57,12 +58,13 @@ Conventions:
 ## Floating conversion CTA current state
 
 `FloatingConversionCta` is a shared component with the default label `導入相談・デモ依頼`.
+Its intended role is to scroll users toward the page's bottom CTA / contact box.
 
 | Page using shared floating CTA | Current link | Notes |
 | --- | --- | --- |
-| Home (`/`) | [#contact](https://stage.querypie.ai/#contact) | Shared component instance is still page-anchor based |
-| AI Crew (`/solutions/ai-crew`) | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Shared component instance is still page-anchor based |
-| AI Dashi (`/solutions/ai-dashi`) | [#contact](https://stage.querypie.ai/solutions/ai-dashi#contact) | Shared component instance is still page-anchor based |
+| Home (`/`) | [#final-cta](https://stage.querypie.ai/#final-cta) | Scrolls to the bottom final CTA box on the home page |
+| AI Crew (`/solutions/ai-crew`) | [#contact](https://stage.querypie.ai/solutions/ai-crew#contact) | Scrolls to the lower contact CTA box on the AI Crew page |
+| AI Dashi (`/solutions/ai-dashi`) | [#ai-dashi-cta](https://stage.querypie.ai/solutions/ai-dashi#ai-dashi-cta) | Scrolls to the lower CTA box on the AI Dashi page |
 
 ## Summary
 
@@ -71,7 +73,7 @@ Latest `main` has converged most shared header and footer CTA-like links onto lo
 Current shared CTA pattern by category:
 - Local content pages: `/`, `/solutions/ai-crew`, `/solutions/ai-dashi`, `/blog`, `/whitepapers`
 - Local redirect endpoints: `/contact-us`, `/services/*`, `/demo/*`, `/resources`, `/introduction-deck`, `/glossary`, `/manuals`, `/about-us`, `/certifications`, `/news`, `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula`
-- Shared floating CTA: still anchor-based per page instance, not yet normalized to `/contact-us`
+- Shared floating CTA: implemented as an in-page scroll affordance toward each page's lower CTA / contact box (`#final-cta`, `#contact`, `#ai-dashi-cta`)
 
 ## Source files checked
 
