@@ -14,7 +14,7 @@ Log source: Vercel production runtime logs for the QueryPie Vercel team
 
 ## Executive summary
 
-- `corp-web-japan` production did not show abnormal runtime logs during the checked windows.
+- `corp-web-japan` production runtime logs did not show abnormal runtime entries during the checked windows, but this does not prove that users saw no 404s.
 - The main active runtime issues are outside `corp-web-japan` itself.
 - The most severe current problem is on `querypie-docs`, where `500` errors are occurring repeatedly on attachment routes.
 - `corp-web-app` has a smaller but real `500` issue on one Korean feature/demo route.
@@ -24,7 +24,7 @@ Log source: Vercel production runtime logs for the QueryPie Vercel team
 
 | Project | 24h summary | Status |
 | --- | --- | --- |
-| `corp-web-japan` | No `404` / `5xx` issues found in the sampled production runtime logs | Good |
+| `corp-web-japan` | Runtime log query showed no `404` / `5xx`, but synthetic verification confirmed that edge/static 404s can occur without appearing in runtime logs | Needs caveat |
 | `corp-web-v2` | No `404` / `5xx` issues found in the sampled production runtime logs | Good |
 | `corp-web-japan-main-only-deploy` | No `404` / `5xx` issues found in the sampled production runtime logs | Good |
 | `querypie-ai-docs` | `37` sampled `404`s, `2` confirmed `500`s | Needs follow-up |
@@ -36,10 +36,15 @@ Log source: Vercel production runtime logs for the QueryPie Vercel team
 ### 1. corp-web-japan
 
 Result:
-- No abnormal production runtime log entries found during the checked windows.
+- Production runtime log queries did not return `404` or `500` entries during the checked windows.
+- However, a synthetic request to `https://querypie.ai/__hermes-vercel-log-test-404` returned a real `404` immediately.
+- That synthetic 404 did not appear in the project's runtime logs.
 
 Interpretation:
-- For the current check, `corp-web-japan` itself does not appear to be generating `404` or `500` runtime noise in production.
+- `corp-web-japan` does not currently show runtime-level `404`/`500` noise in the checked window.
+- But runtime logs alone undercount user-visible 404s for this project.
+- At least some 404s are served by Vercel's edge/static layer rather than by application runtime execution.
+- Evidence from response headers: `x-matched-path: /404`, `x-vercel-cache: HIT`, `server: Vercel`.
 
 ### 2. querypie-ai-docs
 
@@ -122,7 +127,7 @@ Interpretation:
 
 ## 30d cross-check
 
-- `corp-web-japan`: no abnormal entries found in the sampled check
+- `corp-web-japan`: runtime log query showed no abnormal entries, but synthetic testing proved that edge/static 404s can still occur outside runtime-log visibility
 - `corp-web-v2`: no abnormal entries found in the sampled check
 - `corp-web-japan-main-only-deploy`: no abnormal entries found in the sampled check
 - `querypie-ai-docs`: nearly the same as the 24h result, with one additional sampled `404`
@@ -135,6 +140,7 @@ Interpretation:
 - For `querypie-docs`, the `5xx` query reached the CLI sampling cap at `1000`, so the true count is at least `1000`, not exactly `1000`.
 - `404` searches produced duplicated CLI output in some projects, so the `404` numbers above are treated as sampled distinct entries, not authoritative full totals.
 - This page is therefore suitable as an operational snapshot, not a final incident metric source of truth.
+- For `corp-web-japan`, runtime-log counts must not be interpreted as full user-visible 404 counts because edge/static 404 responses may not appear there.
 
 ## Recommended next actions
 
