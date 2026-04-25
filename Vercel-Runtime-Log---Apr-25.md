@@ -106,3 +106,145 @@ This page does not claim that:
    - an external inbound link
    - or a direct nonexistent path handled by Vercel edge/static 404
 4. If a complete 404 inventory is needed, use a request/access-level log source rather than runtime logs alone
+
+
+---
+
+## Investigation and remediation update
+
+### Goal
+
+Find the root cause of why `40x` requests were not visible in Vercel Runtime Logs for `corp-web-japan`, then implement and verify a fix so that nonexistent URI requests still return `404` and also appear in runtime logs.
+
+### Root cause summary
+
+The missing-log behavior was not caused by an empty log stream.
+
+What was observed before the fix:
+- `corp-web-japan` production runtime logs already showed normal traffic such as `200`, `304`, and `307`
+- direct runtime-log filters for `404` and `5xx` returned `0`
+- a synthetic request to a nonexistent production path still returned a real `404`
+- that `404` did not appear in runtime logs
+
+The key reason was route handling location:
+- when `corp-web-japan` had no runtime route that matched an unknown page path, the request could be satisfied by Vercel's edge/static 404 handling instead of a runtime invocation
+- if no runtime function or middleware was invoked, Vercel Runtime Logs had nothing to record for that request
+
+### Evidence collected during investigation
+
+#### 1. Production really had traffic in runtime logs
+
+Runtime-log samples for the project showed active requests such as:
+- `/` -> `200`
+- `/contact-us` -> `307`
+- `/ja` -> `307`
+
+That ruled out the hypothesis that runtime logs were empty or broken globally.
+
+#### 2. A real missing path returned `404` without appearing in runtime logs
+
+Synthetic request used during investigation:
+- `https://querypie.ai/__hermes-vercel-log-test-404`
+
+Observed behavior before the fix:
+- HTTP response: `404`
+- runtime-log query immediately after: no matching runtime entry
+
+#### 3. External documentation matched the observed behavior
+
+Vercel Runtime Logs documentation says runtime logs include:
+- Vercel Function Invocation
+- Routing Middleware Invocation
+- Static Request: only a subset, with fuller static visibility requiring Log Drains
+
+Reference:
+- https://vercel.com/docs/logs/runtime
+
+Next.js routing documentation confirms that a root catch-all route can match otherwise-unmatched page paths:
+- https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes#catch-all-segments
+
+### Fix strategy
+
+Instead of relying on Vercel's edge/static 404 for unknown page paths, the fix forces unmatched page requests through the application runtime first.
+
+Implemented change:
+- added `src/app/[...missing]/page.tsx`
+- marked it `dynamic = "force-dynamic"`
+- logged the requested unmatched path with a `[runtime-404]` marker
+- then called `notFound()` so the final HTTP response remains `404`
+
+Why this works:
+- the root catch-all route is invoked for otherwise-unmatched page paths
+- that invocation runs in Vercel runtime
+- the request therefore becomes visible in Runtime Logs
+- `notFound()` still preserves the correct end-user `404` response
+
+### Code change
+
+Branch:
+- `fix/vercel-404-runtime-logs`
+
+Commit:
+- `555a7e5` — `fix: log unmatched routes before rendering 404`
+
+Pull request:
+- https://github.com/querypie/corp-web-japan/pull/95
+
+### Verification performed
+
+#### Local verification
+
+Commands run:
+- `npm test`
+- `npm run typecheck`
+- `npm run build`
+
+All passed.
+
+Local runtime behavior after the fix:
+- requesting `/__hermes-vercel-log-test-404` returned `404`
+- the server log emitted a `[runtime-404]` entry for that path
+
+#### Vercel preview verification
+
+Because this project has `"git": { "deploymentEnabled": false }` in `vercel.json`, branch pushes do not automatically create a Vercel deployment for verification.
+
+So a manual preview deployment was created with Vercel CLI after `vercel pull` and `vercel build`.
+
+Preview deployment:
+- URL: `https://corp-web-japan-m1iryng32-querypie.vercel.app`
+- Deployment ID: `dpl_EeyaP2TCcSsNzz7Fq2c1wdJbbRtY`
+
+Synthetic request against the preview:
+- `https://corp-web-japan-m1iryng32-querypie.vercel.app/__hermes-vercel-log-test-404`
+
+Verified results after the fix:
+- HTTP response: `404`
+- runtime-log query with `--status-code 404` returned a matching entry
+- logged path: `/__hermes-vercel-log-test-404`
+- source: `serverless`
+- message contained `[runtime-404]`
+
+This confirmed the requested behavior end-to-end:
+- nonexistent URI request still returns `404`
+- the request now appears in Vercel Runtime Logs
+
+### Important scope note
+
+This fix addresses page-like unmatched routes that can be captured by the App Router catch-all route.
+
+It does not guarantee identical runtime-log visibility for every possible missing resource request, such as all asset-level or platform-level misses, because those may still be handled outside page runtime execution.
+
+But it does solve the core observed problem for unmatched website page paths by making them visible in Runtime Logs.
+
+### Final conclusion
+
+Root cause:
+- unmatched page requests were falling through to Vercel edge/static 404 handling without a runtime invocation, so Runtime Logs had no record of them
+
+Fix:
+- add a dynamic root catch-all route that logs the unmatched path and then calls `notFound()`
+
+Result:
+- nonexistent page URI requests now keep the correct `404` response
+- and they are visible in Vercel Runtime Logs once routed through the new runtime catch-all
