@@ -1,6 +1,6 @@
 # Vercel Runtime Log - Apr 25 through Apr 27
 
-Date: 2026-04-27 14:30 KST
+Date: 2026-04-27 14:38 KST
 Repo wiki: `querypie/corp-web-japan`
 Reference page: [Vercel Runtime Log - Apr 25](Vercel-Runtime-Log---Apr-25)
 Product repo main snapshot used for this rewrite: `e6c038d9bad1fddf437470b85ec52559cbd53132` (`fix: redirect sitemap-backed missing paths to querypie.com (#96)`)
@@ -10,275 +10,295 @@ Vercel project: `corp-web-japan`
 
 - Checked `corp-web-japan` only
 - Environment: `production`
+- Main validation focus:
+  - Saturday Apr 25 and Sunday Apr 26 day-level aggregation
+  - whether the Saturday fixes actually changed the Sunday runtime-log profile
+  - include `307` redirect aggregation explicitly
 - Day windows covered in KST:
-  - `2026-04-25 00:00:00` to `2026-04-26 00:00:00`
-  - `2026-04-26 00:00:00` to `2026-04-27 00:00:00`
-  - `2026-04-27 00:00:00` to `2026-04-27 14:30:41`
-- Focus: `404`, `307`, and `5xx` behavior in Vercel Runtime Logs
+  - `2026-04-25 00:00:00` to `2026-04-26 00:00:00` (Saturday)
+  - `2026-04-26 00:00:00` to `2026-04-27 00:00:00` (Sunday)
+  - `2026-04-27 00:00:00` to `2026-04-27 14:38:03` (Monday partial, follow-up spot check)
+
+## Deployment timeline relevant to this validation
+
+Production-ready deployment times in KST:
+
+- `#91` `/ja`-prefixed path canonical redirect fix
+  - commit: `806fdae326e405614487f4bba2cfa5d7ef15d034`
+  - ready: `2026-04-25 11:32:09` KST (Saturday)
+- `#95` runtime 404 visibility fix
+  - commit: `0ddf2de52770c7a3a8dfd65f7eb67775c6d8e4bc`
+  - ready: `2026-04-25 20:54:30` KST (Saturday)
+- `#96` sitemap-backed missing-path redirect fix
+  - commit: `e6c038d9bad1fddf437470b85ec52559cbd53132`
+  - ready: `2026-04-25 21:33:46` KST (Saturday)
+
+Interpretation for this document:
+- Saturday Apr 25 is a mixed window because the fixes landed during that day.
+- Sunday Apr 26 is the first full-day window entirely after the final `#96` production deployment.
+- Therefore Sunday is the cleanest day-level validation window for asking whether the Saturday fixes actually took effect.
 
 ## Method and caveats
 
 - Apr 26 and Apr 27 windows were re-queried directly on 2026-04-27.
-- Direct re-query of the Apr 25 historical window now returned Vercel CLI `Response Error (400)`, so the Apr 25 sampled figures below are carried forward from the previously published Apr 26 audit page rather than freshly re-exported today.
+- Direct re-query of Apr 25 historical sub-windows and the full Apr 25 window now returned Vercel CLI `Response Error (400)`.
+- Because of that Vercel limitation, Apr 25 sampled figures below are carried forward from the already-published prior audit, while Apr 26 and Apr 27 are fresh re-queries.
 - JSON log rows were deduplicated by log `id` before counting because Vercel CLI can repeat the same rows in one window.
 - Several filtered queries plateaued at about `50` unique rows even when the requested limit was higher. Treat all counts below as sampled runtime-log evidence, not authoritative traffic totals.
 - `5xx` was checked via `--level error` and then filtered client-side to status codes starting with `5`, following the more reliable Vercel runtime-log pattern.
+- The general per-day sample and the dedicated `404` / `307` filtered queries should be read together. The general sample shows rough status mix; the filtered queries are better for path-level analysis.
 
 ## Executive summary
 
-- No sampled `5xx` runtime responses were observed in any covered window.
-- The runtime-log story remains a `404` vs `307` classification problem, not a server-error problem.
-- The strongest repeated sampled `307` path is still `/contact-us`, and Apr 27 showed a much heavier concentration there than Apr 26.
-- Apr 26 and Apr 27 sampled `404` traffic was dominated mostly by scanner or malformed-request noise such as WordPress probes, `.env` probes, and other obviously invalid paths.
-- The main non-scanner misses worth watching in the refreshed Apr 26 and Apr 27 sample are:
-  - `/privacy-policy-en/26-01-15`
-  - `/assets/images/07-blog/event-thumb-5.png`
-  - `/api/og/ja`
-  - malformed inbound paths such as `/jahttps:/www.querypie.com/...`
-- Apr 25 remains useful as the baseline showing that runtime-visible `404` and `307` behavior was already present, but that day could not be re-exported directly on Apr 27.
+- Yes, the Saturday fixes appear to have materially changed the runtime-log picture by Sunday.
+- The earlier "404 visibility gap" issue is resolved in the operational sense: Sunday still shows runtime-visible `404` rows with `[runtime-404]`.
+- The missing-path normalization work in `#96` also appears to be effective: Sunday shows a redirect-heavy runtime profile, with many content-like misses now surfacing as `307` instead of unresolved `404`.
+- No sampled `5xx` runtime responses were observed in Saturday, Sunday, or Monday partial windows.
+- The remaining unresolved problems are narrower than before and are mostly:
+  - scanner noise
+  - a few stale inbound route patterns such as `/privacy-policy-en/26-01-15`
+  - a likely real missing asset `/assets/images/07-blog/event-thumb-5.png`
+  - a likely preview/unfurl expectation `/api/og/ja`
 
-## Day-by-day sampled snapshot
+## Day-by-day aggregation
 
-| Day (KST) | General deduped sample | `404` filtered sample | `307` filtered sample | `5xx` filtered sample | Source |
-| --- | --- | --- | --- | --- | --- |
-| Apr 25 | `200: 15`, `307: 25`, `404: 10` | `27` | `50` | `0` | carried forward from the existing Apr 26 audit page |
-| Apr 26 | `200: 7`, `304: 2`, `307: 38`, `404: 3` | `46` | `50` | `0` | re-queried on Apr 27 |
-| Apr 27 (through 14:30 KST) | `200: 15`, `304: 9`, `307: 25`, `404: 1` | `50` | `50` | `0` | re-queried on Apr 27 |
+| Day | Window (KST) | General deduped sample | `404` filtered sample | `307` filtered sample | `5xx` filtered sample | Interpretation |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sat Apr 25 | `00:00`-`24:00` | `200: 15`, `307: 25`, `404: 10` | `27` | `50` | `0` | mixed day; includes both pre-fix and post-fix traffic |
+| Sun Apr 26 | `00:00`-`24:00` | `200: 7`, `304: 2`, `307: 38`, `404: 3` | `46` | `50` | `0` | first full day after `#96`; redirect-heavy and no sampled `5xx` |
+| Mon Apr 27 | `00:00`-`14:38` | `200: 15`, `304: 9`, `307: 25`, `404: 1` | `50` | `50` | `0` | follow-up spot check; Sunday pattern broadly persists |
+
+How to read this table:
+- Saturday is not a clean before/after baseline because the fixes landed during the day.
+- Sunday is the best day-level validation window.
+- Monday partial is useful as a short persistence check, not as a full-day comparison.
+
+## Saturday vs Sunday: did the fixes work?
+
+## 1. Runtime 404 visibility issue
+
+Expected behavior after `#95`:
+- unknown paths should reach runtime
+- runtime logs should contain `[runtime-404]`
+- user-visible missing routes should no longer disappear entirely from runtime logs just because they were handled at the edge/static layer
+
+Validation outcome:
+- Sunday sampled `404` rows clearly exist
+- Sunday `404` examples include `[runtime-404]` messages on `serverless` runtime entries
+- Monday partial still shows the same pattern
+
+Judgment:
+- this issue is resolved from a runtime-observability perspective
+- the question is no longer "why are 404s invisible?" but rather "which 404s are legitimate unresolved paths versus scanner noise?"
+
+## 2. Missing-path redirect normalization issue
+
+Expected behavior after `#96`:
+- content-style missing paths that match the sitemap-backed redirect rules should become `307`
+- truly unknown paths should stay `404`
+
+Validation outcome from Sunday:
+- the general Sunday sample is strongly redirect-heavy: `307: 38` vs `404: 3`
+- Sunday filtered `307` sample includes content-style paths with explicit `[runtime-missing-redirect]` messages
+- examples include:
+  - `/features/demo/use-cases/5/lg-uplus-daniel-ku`
+  - `/features/documentation/white-paper/18/uncovering-mcp-security`
+  - `/features/documentation/white-paper/2/shell-native-command-control-ssh-proxy-architecture`
+  - `/features/documentation/white-paper/30/saas-end-or-evolution`
+  - `/features/demo/acp-features/25/review-audit-logs`
+
+Judgment:
+- this issue is largely resolved
+- the Sunday runtime profile is consistent with the intended `#96` behavior: covered content-style misses now redirect; only the remaining uncovered or invalid requests stay `404`
+
+## 3. 5xx risk check
+
+Expected behavior:
+- the fixes should not introduce new runtime server-error noise
+
+Validation outcome:
+- no sampled `5xx` runtime responses were observed on Saturday, Sunday, or Monday partial
+
+Judgment:
+- no evidence of a new `5xx` regression from the Saturday fixes
+
+## Saturday and Sunday `307` aggregation
+
+### Saturday Apr 25
+
+Available sampled `307` aggregation from the previously captured Saturday audit:
+- `/contact-us`: 17
+- `/features/demo/webinars/1/cloud-certification-shortest-path`: 2
+- `/company/news`: 2
+- `/search`: 2
+- `/features/documentation/white-paper/2/shell-native-command-control-ssh-proxy-architecture`: 2
+- `/demo/aip`: 2
+- `/certifications`: 2
+- `/about-us`: 2
+- `/resources`: 2
+- `/glossary`: 2
 
 Interpretation:
-- The general sample is the fastest shape-of-traffic view for each window.
-- The filtered `404` and `307` queries are better for path-level analysis, but they are still sampled and often capped.
-- Apr 26 and Apr 27 both skewed strongly toward redirects in the general sample.
-- Even when the general sample shows very few `404` rows, the dedicated `404` query still reveals a broader sampled tail of runtime-visible misses.
+- even Saturday already showed the new mixed behavior of redirects plus unresolved 404s
+- but because the deployments happened that evening, Saturday should not be used as the sole proof that the fixes worked end-to-end
 
-## 404 analysis
+### Sunday Apr 26
 
-### Main sampled `404` paths in the refreshed Apr 26 and Apr 27 data
+Fresh sampled `307` aggregation from the Sunday re-query:
+- `/contact-us`: 9
+- `/features/documentation`: 4
+- `/introduction-deck`: 3
+- `/features/demo/acp-features/25/review-audit-logs`: 2
+- `/services/aip`: 2
+- `/services/acp`: 2
+- `/resources`: 2
+- `/demo/use-cases`: 2
+- `/demo/aip`: 2
+- `/features/demo/use-cases/5/lg-uplus-daniel-ku`: 1
+- `/features/documentation/white-paper/18/uncovering-mcp-security`: 1
+- `/features/documentation/white-paper/2/shell-native-command-control-ssh-proxy-architecture`: 1
+- `/features/documentation/white-paper/30/saas-end-or-evolution`: 1
+- `/terms-of-service`: 1
+- `/services/fde`: 1
 
-Top sampled `404` paths after dedupe in the windows re-queried on Apr 27:
-- `/wp-admin/install.php`: 12
+Interpretation:
+- Sunday still shows the expected local redirect endpoints such as `/contact-us`
+- more importantly, it also shows redirected content-style misses that now match the runtime missing-path redirect rules
+- this is exactly the shape we wanted after `#96`
+
+### Monday Apr 27 partial
+
+Fresh sampled `307` aggregation from the Monday spot check:
+- `/contact-us`: 34
+- `/demo/use-cases`: 6
+- `/ja/features/demo/use-cases/10/kubernetes-manager-agent`: 1
+- `/features/documentation/blog/21/why-we-need-ai-red-teaming`: 1
+- `/company/contact-us`: 1
+- `/services/acp`: 1
+- `/demo/aip`: 1
+- `/introduction-deck`: 1
+- `/services/fde`: 1
+- `/demo/acp`: 1
+- `/glossary`: 1
+- `/news`: 1
+
+Interpretation:
+- Monday partial confirms that redirect behavior persisted after Sunday
+- `/contact-us` remains the heaviest repeated `307`, which is expected because it is an intentional local redirect endpoint
+
+## Saturday and Sunday `404` aggregation
+
+### Saturday Apr 25
+
+Available sampled `404` aggregation from the previously captured Saturday audit:
+- `/wp-admin/install.php`: 16
+- `/.env.local`: 6
+- `/.env`: 6
+- `/.env.dev`: 4
+- `/.env.prod`: 4
+- `/features/demo/acp-features/12/grant-permissions-users-2`: 3
+- `/missing-pages`: 3
+- `/events`: 2
+- `/privacy-policy-ko`: 2
+- `/.git/HEAD`: 2
+- `/.git/config`: 2
+
+Interpretation:
+- Saturday still had a mix of clear probe traffic and some content-like misses
+- but because the day includes both pre-fix and post-fix time, it is not a clean after-fix signal
+
+### Sunday Apr 26
+
+Fresh sampled `404` aggregation from the Sunday re-query:
+- `/wp-admin/install.php`: 11
 - `/login`: 4
 - `/admin`: 4
-- `/wp-login.php`: 4
 - `/privacy-policy-en/26-01-15`: 2
 - `/register`: 2
 - `/user/login`: 2
 - `/administrator`: 2
 - `/wp-admin`: 2
-- `/`: 2
+- `/wp-login.php`: 2
 - `/assets/images/07-blog/event-thumb-5.png`: 1
-- `/api/og/ja`: 1
 - `/jahttps:/www.querypie.com/resources/discover/white-paper/15/redefining-pam-for-the-mcp-era`: 1
 - `/cyberark.com`: 1
 - `/jacyberark.com`: 1
-
-### 404 buckets
-
-#### 1. Clear scanner / probe noise
-
-Most sampled `404` rows in the refreshed Apr 26 and Apr 27 windows were obvious probe traffic:
-- `/wp-admin/install.php`
-- `/wp-login.php`
-- `/login`
-- `/admin`
-- `/register`
-- `/user/login`
-- `/administrator`
-- `.env`-style probes such as `/release/.env`, `/current/.env`, `/private/.env`, `/config/.env`, `/core/.env`, `/src/.env`, `/frontend/.env`, `/backend/.env`
-- random PHP-style paths such as `/gifclass.php`, `/flower.php`, `/file.php`
-
-These do not point to a product regression by themselves. They show that runtime `404` visibility is continuing to capture common scanner traffic.
-
-#### 2. Content-like or user-facing misses worth watching
-
-The more interesting sampled `404` rows were:
-- `/privacy-policy-en/26-01-15`
-- `/assets/images/07-blog/event-thumb-5.png`
-- `/api/og/ja`
-- `/jahttps:/www.querypie.com/resources/discover/white-paper/15/redefining-pam-for-the-mcp-era`
-
-### Notable finding: `/privacy-policy-en/26-01-15`
-
-Why this stands out:
-- latest `origin/main` has a local `/privacy-policy` redirect endpoint
-- latest `origin/main` does not have a `/privacy-policy-en/...` route family
-- footer and form links in the latest code point to `/privacy-policy`, not to `/privacy-policy-en/...`
-
-Code evidence from latest `origin/main`:
-- `src/app/privacy-policy/route.ts` redirects to `https://www.querypie.com/ja/privacy-policy`
-- `src/components/layout/site-footer.tsx` links to `/privacy-policy`
-- no `/privacy-policy-en/...` route exists in the latest main snapshot
-
-Operational interpretation:
-- this looks more like a stale inbound URL pattern than an intended local route
-- if it repeats, it is a candidate for redirect coverage or source-link cleanup
-
-### Notable finding: `/assets/images/07-blog/event-thumb-5.png`
-
-Why this stands out:
-- it appeared with `Googlebot-Image/1.0`
-- the current repository still contains references to `/assets/images/07-blog/event-thumb-5.png` in older source-post HTML content
-- the latest `origin/main` public tree does not contain a tracked `event-thumb-5.png` file
-
-Operational interpretation:
-- this is likely a real missing asset rather than pure scanner noise
-- because the request came from `Googlebot-Image`, it is worth treating as an SEO-adjacent broken asset reference
-
-### Notable finding: `/api/og/ja`
-
-Why this stands out:
-- it appeared on Apr 27 with user agent `Slack-ImgProxy`
-- latest `origin/main` has no `src/app/api/**` route for `/api/og/ja`
-
-Operational interpretation:
-- this likely comes from an external preview/unfurl expectation rather than a currently implemented endpoint
-- if unfurl previews matter for the referenced surface, the source URL pattern should be traced rather than treating this as scanner noise
-
-## 307 analysis
-
-### Main sampled `307` paths in the refreshed Apr 26 and Apr 27 data
-
-Top sampled `307` paths after dedupe in the windows re-queried on Apr 27:
-- `/contact-us`: 43
-- `/demo/use-cases`: 8
-- `/introduction-deck`: 4
-- `/features/documentation`: 4
-- `/services/acp`: 3
-- `/demo/aip`: 3
-- `/features/demo/acp-features/25/review-audit-logs`: 2
-- `/services/fde`: 2
-- `/services/aip`: 2
-- `/resources`: 2
-- `/news`: 2
-- `/glossary`: 2
-- `/demo/acp`: 2
-
-### 307 buckets
-
-#### 1. Intentional local redirect endpoints
-
-`/contact-us` remained the strongest repeated sampled `307` path, and it became much more concentrated on Apr 27.
-
-This is expected behavior, not an issue:
-- latest `origin/main` contains `src/app/contact-us/route.ts`
-- that route redirects to `https://www.querypie.com/ja/company/contact-us`
-- it preserves the incoming query string exactly
-
-So repeated `/contact-us` `307` entries should still be interpreted as healthy CTA traffic using the intended local redirect contract.
-
-Other explicit local redirect endpoints visible in the sampled `307` set include paths such as:
-- `/demo/use-cases`
-- `/demo/aip`
-- `/demo/acp`
-- `/resources`
-- `/news`
-- `/glossary`
-- `/introduction-deck`
-- `/services/acp`
-- `/services/aip`
-- `/services/fde`
-
-#### 2. Runtime missing-path redirects to `querypie.com`
-
-The refreshed Apr 26 sample still included clear runtime redirect messages for content-style missing paths such as:
-- `/features/demo/use-cases/5/lg-uplus-daniel-ku`
-- `/features/documentation/white-paper/18/uncovering-mcp-security`
-- `/features/documentation/white-paper/2/shell-native-command-control-ssh-proxy-architecture`
-- `/features/documentation/white-paper/30/saas-end-or-evolution`
-- `/features/demo/acp-features/25/review-audit-logs`
-
-In the latest `origin/main` snapshot, this behavior is implemented in `src/app/[...missing]/page.tsx`:
-- unresolved paths first try `buildQueryPieContentRedirectUrl(...)`
-- if a redirect target is found, the runtime logs `[runtime-missing-redirect]` and returns a redirect
-- otherwise the runtime logs `[runtime-404]` and returns `notFound()`
-
-Operationally, this remains the key reason the site now exposes both:
-- runtime-visible `307` for covered content-style misses
-- runtime-visible `404` for genuinely unresolved paths
-
-#### 3. Empty-message `307` rows are still normal in practice
-
-In both refreshed windows, several `307` rows had empty `message` fields even though the status was clearly `307` and the source was `serverless`.
+- `/gifclass.php`: 1
+- `/flower.php`: 1
 
 Interpretation:
-- not every `307` in Vercel Runtime Logs is surfaced with an explicit structured runtime message
-- the operationally important point is still that these requests redirected instead of falling through to `404`
+- Sunday `404` traffic is more clearly scanner-heavy than the earlier Saturday mixed window
+- the non-scanner items are narrower and more actionable than before
 
-## 5xx analysis
+### Monday Apr 27 partial
 
-### Current state
-
-No sampled `5xx` runtime responses were observed in any covered window.
-
-Interpretation:
-- there is still no sampled evidence of an active production runtime server-error issue in `corp-web-japan`
-- this document should stay centered on `404` triage and redirect classification rather than `500` investigation
-
-## What changed from the Apr 25+26 page to this Apr 25 through Apr 27 rewrite
-
-### 1. The main user-facing miss to watch changed
-
-The previous Apr 25+26 page highlighted `/privacy-policy-ko` as the clearest user-facing miss.
-
-In the refreshed Apr 26 and Apr 27 sample gathered today, `/privacy-policy-ko` did not recur. Instead, the clearer paths to watch now are:
-- `/privacy-policy-en/26-01-15`
-- `/assets/images/07-blog/event-thumb-5.png`
-- `/api/og/ja`
-
-### 2. `/contact-us` became even more dominant in `307`
-
-Apr 27 partial-day runtime logs showed a stronger `/contact-us` concentration than Apr 26.
+Fresh sampled `404` aggregation from the Monday spot check:
+- `/wp-login.php`: 2
+- `/`: 2
+- `/api/og/ja`: 1
+- `/wp-admin/install.php`: 1
+- `/release/.env`: 1
+- `/current/.env`: 1
+- `/private/.env`: 1
+- `/config/.env`: 1
+- `/core/Database/.env`: 1
+- `/core/app/.env`: 1
+- `/core/.env`: 1
+- `/src/.env`: 1
+- `/frontend/.env`: 1
+- `/server/.env`: 1
+- `/backend/.env`: 1
 
 Interpretation:
-- the local CTA redirect endpoint is actively used
-- this should continue to be separated from unresolved-path analysis
+- Monday partial continues the same pattern: scanner-dominant `404` noise plus a very small tail of concrete follow-up candidates
 
-### 3. The refreshed `404` profile is more obviously scanner-heavy
+## Remaining unresolved items after the fixes
 
-Compared with the earlier two-day writeup, the newly refreshed windows are even more dominated by:
-- WordPress probes
-- login/admin probes
-- `.env` scans
-- malformed or junk inbound paths
+These are the main candidates still worth follow-up after the Saturday deployments:
 
-That means the next document update should continue to distinguish real route/asset misses from scanner traffic rather than treating the whole `404` set as one class.
+1. `/privacy-policy-en/26-01-15`
+- latest main has `/privacy-policy` redirect logic
+- latest main does not have a `/privacy-policy-en/...` route family
+- likely stale inbound route pattern or stale external link
 
-## Practical conclusions
+2. `/assets/images/07-blog/event-thumb-5.png`
+- appears with `Googlebot-Image/1.0`
+- older source-post HTML still references that asset path
+- current public tree does not contain the file
+- likely a real missing asset / broken image reference
 
-1. Runtime `404` visibility remains stable
-- the earlier invisibility problem is still not the active operational issue
+3. `/api/og/ja`
+- appears with `Slack-ImgProxy`
+- latest main has no `src/app/api/**` route for that path
+- likely preview/unfurl expectation rather than scanner traffic
 
-2. No sampled `5xx` issue is visible through Apr 27 14:30 KST
-- the runtime-log evidence does not point to server errors as the current problem surface
+## Overall judgment
 
-3. The main work remains classification, not detection
-- decide which repeated misses should stay `404`
-- decide which should become redirects
-- separate scanner noise from real broken links or missing assets
+If the question is:
 
-4. `/contact-us` `307` traffic is expected and healthy
-- it reflects intentional use of the local redirect endpoint
-- it should not be grouped with unresolved-path failures
+"토요일 수정 배포 이후, 일요일 시점에 기존 문제가 해결되었는가?"
 
-5. The current watch list is narrower and more concrete than before
-- `/privacy-policy-en/26-01-15` looks like a stale inbound route family
-- `/assets/images/07-blog/event-thumb-5.png` looks like a real missing asset reference
-- `/api/og/ja` looks like an external unfurl or preview expectation without a matching current endpoint
+The best evidence-based answer is:
+
+- Yes, largely yes.
+- `#95` solved the runtime 404 visibility problem well enough that Sunday and Monday still show runtime-visible `404` entries.
+- `#96` also appears effective: Sunday is the first full day after deployment, and its runtime logs are redirect-heavy, with content-style misses often showing up as `307` instead of unresolved `404`.
+- No sampled `5xx` regression was introduced.
+- What remains is not the original broad failure mode, but a narrower cleanup list of stale inbound paths, missing assets, and preview/unfurl-only endpoints.
 
 ## Recommended next actions
 
-1. Track `/privacy-policy-en/26-01-15` specifically
-- if it keeps recurring, decide whether it should be redirected or whether the upstream/source link should be corrected
+1. Keep using Sunday Apr 26 as the main after-fix validation day
+- it is the first full day after the final Saturday deployment
+- it is cleaner evidence than the mixed Saturday window
 
-2. Check the broken asset path `/assets/images/07-blog/event-thumb-5.png`
-- confirm where it is still referenced publicly
-- decide whether to restore the asset or remove the stale reference
+2. Separate operational follow-up into two buckets
+- ignore scanner noise for product triage
+- focus on concrete remaining misses such as `/privacy-policy-en/26-01-15`, `/assets/images/07-blog/event-thumb-5.png`, and `/api/og/ja`
 
-3. Trace the source of `/api/og/ja`
-- if Slack or another preview surface still expects that endpoint, identify the source URL pattern and decide whether to support or eliminate it
+3. Treat `/contact-us` separately from missing-path triage
+- its `307` volume is expected healthy redirect traffic
+- it should not be grouped with unresolved path failures
 
-4. Keep separating bot noise from real misses
-- WordPress probes and `.env` scans do not justify the same response as product-facing route or asset issues
-
-5. Continue using runtime logs as the first operational view
-- for `corp-web-japan`, runtime logs now clearly expose both unresolved `404` traffic and redirect-normalized missing paths
+4. Continue spot-checking Monday-or-later windows for persistence
+- the current Monday partial sample suggests the Sunday pattern is holding
