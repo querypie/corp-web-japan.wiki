@@ -24,99 +24,98 @@ Reference site: https://www.querypie.com/ja
 - [`/`](https://stage.querypie.ai/)
   - Title: `信頼できるAIが、現場を動かす｜QueryPie AI`
   - Role: top page
-  - Primary IA groups exposed from the current header/footer:
-    - Services
-      - [`/services/aip`](https://stage.querypie.ai/services/aip)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/solutions/aip`
-      - [`/services/acp`](https://stage.querypie.ai/services/acp)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/solutions/acp`
-      - [`/services/fde`](https://stage.querypie.ai/services/fde)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/solutions/aip/fde-services`
-    - Solutions
-      - [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
-        - Type: public local page
-        - Title: `作業を減らし、成果を増やす。| AI Crew | QueryPie AI`
-      - [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
-        - Type: public local page
-        - Title: `自社サービスをAI搭載SaaSへ最短で進化させる | AI Dashi | QueryPie AI`
-    - Demo
-      - [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/features/demo?category=use-cases`
-        - Related local detail family:
-          - `/use-cases/:id`
-          - `/use-cases/:id/:slug`
-      - [`/demo/aip`](https://stage.querypie.ai/demo/aip)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/features/demo?category=aip-features`
-        - Related local detail family:
-          - `/demo/aip/:id`
-          - `/demo/aip/:id/:slug`
-      - [`/demo/acp`](https://stage.querypie.ai/demo/acp)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/features/demo?category=acp-features`
-        - Related local detail family:
-          - `/demo/acp/:id`
-          - `/demo/acp/:id/:slug`
-    - Resources
-      - [`/resources`](https://stage.querypie.ai/resources)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/features/documentation?category=all`
-      - [`/introduction-deck`](https://stage.querypie.ai/introduction-deck)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/features/documentation?category=introduction-deck`
-      - [`/glossary`](https://stage.querypie.ai/glossary)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/features/documentation?category=glossary`
-      - [`/manuals`](https://stage.querypie.ai/manuals)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/features/documentation?category=manual`
-      - [`/whitepapers`](https://stage.querypie.ai/whitepapers)
-        - Type: public local page
-        - Title: `ホワイトペーパー | QueryPie AI`
-        - Related local detail family:
-          - `/whitepapers/:id`
-          - `/whitepapers/:id/:slug`
-      - [`/blog`](https://stage.querypie.ai/blog)
-        - Type: public local page
-        - Title: `ブログ | QueryPie AI`
-        - Related local detail family:
-          - `/blog/:id`
-          - `/blog/:id/:slug`
-    - Company
-      - [`/about-us`](https://stage.querypie.ai/about-us)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/company/about-us`
-      - [`/certifications`](https://stage.querypie.ai/certifications)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/company/certifications`
-      - [`/news`](https://stage.querypie.ai/news)
-        - Type: public redirect-backed list entrypoint
-        - Current destination: `https://www.querypie.com/ja/company/news`
-        - Related local detail family:
-          - `/news/:id`
-          - `/news/:id/:slug`
-      - [`/contact-us`](https://stage.querypie.ai/contact-us)
-        - Type: public local page
-        - Title: `お問い合わせ | QueryPie AI`
-        - Related submit endpoint:
-          - `/contact-us/submit` (form backend endpoint, not a content page)
-    - Legal
-      - [`/cookie-preference`](https://stage.querypie.ai/cookie-preference)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/cookie-preference`
-      - [`/terms-of-service`](https://stage.querypie.ai/terms-of-service)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/terms-of-service`
-      - [`/privacy-policy`](https://stage.querypie.ai/privacy-policy)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/privacy-policy`
-      - [`/eula`](https://stage.querypie.ai/eula)
-        - Type: public redirect-backed entrypoint
-        - Current destination: `https://www.querypie.com/ja/eula`
+- Services
+  - [`/services/aip`](https://stage.querypie.ai/services/aip)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/solutions/aip`
+  - [`/services/acp`](https://stage.querypie.ai/services/acp)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/solutions/acp`
+  - [`/services/fde`](https://stage.querypie.ai/services/fde)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/solutions/aip/fde-services`
+- Solutions
+  - [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
+    - Type: public local page
+    - Title: `作業を減らし、成果を増やす。| AI Crew | QueryPie AI`
+  - [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
+    - Type: public local page
+    - Title: `自社サービスをAI搭載SaaSへ最短で進化させる | AI Dashi | QueryPie AI`
+- Demo
+  - [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/features/demo?category=use-cases`
+    - Related local detail family:
+      - `/use-cases/:id`
+      - `/use-cases/:id/:slug`
+  - [`/demo/aip`](https://stage.querypie.ai/demo/aip)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/features/demo?category=aip-features`
+    - Related local detail family:
+      - `/demo/aip/:id`
+      - `/demo/aip/:id/:slug`
+  - [`/demo/acp`](https://stage.querypie.ai/demo/acp)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/features/demo?category=acp-features`
+    - Related local detail family:
+      - `/demo/acp/:id`
+      - `/demo/acp/:id/:slug`
+- Resources
+  - [`/resources`](https://stage.querypie.ai/resources)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/features/documentation?category=all`
+  - [`/introduction-deck`](https://stage.querypie.ai/introduction-deck)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/features/documentation?category=introduction-deck`
+  - [`/glossary`](https://stage.querypie.ai/glossary)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/features/documentation?category=glossary`
+  - [`/manuals`](https://stage.querypie.ai/manuals)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/features/documentation?category=manual`
+  - [`/whitepapers`](https://stage.querypie.ai/whitepapers)
+    - Type: public local page
+    - Title: `ホワイトペーパー | QueryPie AI`
+    - Related local detail family:
+      - `/whitepapers/:id`
+      - `/whitepapers/:id/:slug`
+  - [`/blog`](https://stage.querypie.ai/blog)
+    - Type: public local page
+    - Title: `ブログ | QueryPie AI`
+    - Related local detail family:
+      - `/blog/:id`
+      - `/blog/:id/:slug`
+- Company
+  - [`/about-us`](https://stage.querypie.ai/about-us)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/company/about-us`
+  - [`/certifications`](https://stage.querypie.ai/certifications)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/company/certifications`
+  - [`/news`](https://stage.querypie.ai/news)
+    - Type: public redirect-backed list entrypoint
+    - Current destination: `https://www.querypie.com/ja/company/news`
+    - Related local detail family:
+      - `/news/:id`
+      - `/news/:id/:slug`
+  - [`/contact-us`](https://stage.querypie.ai/contact-us)
+    - Type: public local page
+    - Title: `お問い合わせ | QueryPie AI`
+    - Related submit endpoint:
+      - `/contact-us/submit` (form backend endpoint, not a content page)
+- Legal
+  - [`/cookie-preference`](https://stage.querypie.ai/cookie-preference)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/cookie-preference`
+  - [`/terms-of-service`](https://stage.querypie.ai/terms-of-service)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/terms-of-service`
+  - [`/privacy-policy`](https://stage.querypie.ai/privacy-policy)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/privacy-policy`
+  - [`/eula`](https://stage.querypie.ai/eula)
+    - Type: public redirect-backed entrypoint
+    - Current destination: `https://www.querypie.com/ja/eula`
 
 ## Local public content-detail families outside the visible top-level IA
 
