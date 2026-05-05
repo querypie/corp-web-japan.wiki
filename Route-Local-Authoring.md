@@ -17,7 +17,7 @@ This page audits which `src/app/**/page.tsx` routes in `corp-web-japan` are stat
 This audit is based on the latest product `origin/main` implementation, not on older planning docs alone.
 
 Base URL: https://stage.querypie.ai/
-Latest main SHA: `ec6dc22b4da2a94e5ed9da6737a30d8b68d5b4fb`
+Latest main SHA: `0e1ff00f0f3a7411a69d3c5a5c085a8a0c6ed5f2`
 Reference site: https://www.querypie.com/ja
 
 ## Definition
@@ -50,7 +50,6 @@ Excluded from this refactor class:
 
 ### Primary refactor targets
 
-- `/solutions/ai-dashi`
 - `/t/services/aip`
 - `/t/services/acp`
 - `/t/services/fde`
@@ -65,6 +64,7 @@ Excluded from this refactor class:
 
 - `/`
 - `/solutions/ai-crew`
+- `/solutions/ai-dashi`
 
 ### Non-target routes for this refactor class
 
@@ -89,7 +89,7 @@ Excluded from this refactor class:
 | --- | --- | --- | --- |
 | [`/`](https://stage.querypie.ai/) | reference implementation | not a current target | `page.tsx` already owns the main page narrative and section order directly; this is the repo's current direction baseline |
 | [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew) | aligned enough for now | secondary cleanup target | `page.tsx` now owns the section order and the visible marketing copy across the page; remaining work is small cleanup such as residual shared constants and optional primitive-level tightening, not a broad route-localization pass |
-| [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi) | mostly route-local already, but still blob-heavy | primary target | the route owns much of the page already, but several large authored blocks and top-level content structures still read more implementation-shaped than the current ideal |
+| [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi) | aligned enough for now | not a current target | latest main now keeps the route-owned section order and visible copy while the extracted `ai-dashi-*` section files mainly own structure and styling; any further work here would be narrow cleanup only |
 | [`/t/about-us`](https://stage.querypie.ai/t/about-us) | route-local but data-heavy | secondary target | the route is already the main implementation surface, but large top-level data arrays still own a lot of authored content |
 | [`/t/certifications`](https://stage.querypie.ai/t/certifications) | route-local but helper/data-heavy | secondary target | largely route-local already, but still uses large top-level card data and local helper components |
 | [`/t/services/aip`](https://stage.querypie.ai/t/services/aip) | route-local but blob-shaped | secondary target | large top-level arrays still hold the real visible marketing copy |
@@ -158,16 +158,17 @@ Current section order in `src/app/solutions/ai-crew/page.tsx`:
 
 If this work is executed incrementally, the most practical order is:
 
-1. `/solutions/ai-dashi`
-2. `/t/services/aip`
-3. `/t/services/acp`
-4. `/t/services/fde`
-5. `/t/about-us`
-6. `/t/certifications`
-7. `/solutions/ai-crew` (cleanup only, if still worth doing)
+1. `/t/services/aip`
+2. `/t/services/acp`
+3. `/t/services/fde`
+4. `/t/about-us`
+5. `/t/certifications`
+6. `/solutions/ai-crew` (cleanup only, if still worth doing)
+7. `/solutions/ai-dashi` (cleanup only, if still worth doing)
 
 ## Notes
 
-- Latest main no longer supports treating `/solutions/ai-crew` as the primary broad route-local authoring target. The route has already absorbed the visible section narrative and section order into `page.tsx` through the merged AI Crew refactor sequence.
-- The main remaining product-repo mismatch is that some convention docs on `main` still describe `ai-crew` as the old anti-pattern example. This wiki page is intentionally updated to reflect the latest implementation reality rather than preserving that stale classification.
+- Latest main no longer supports treating `/solutions/ai-dashi` as a primary broad route-local authoring target. PRs #239 and #241 moved the page further into the repository's current route-authored composition pattern.
+- Latest main also no longer supports treating `/solutions/ai-crew` as the primary broad route-local authoring target. That route has already absorbed the visible section narrative and section order into `page.tsx` through the merged AI Crew refactor sequence.
+- The main remaining product-repo mismatch is that some convention docs on `main` still described `ai-dashi` and earlier `ai-crew` states too conservatively. This wiki page is intentionally updated to reflect the latest implementation reality rather than preserving those stale classifications.
 - This page is intentionally focused on the static-page refactor class only. Publication/detail/list route conventions are documented elsewhere.
