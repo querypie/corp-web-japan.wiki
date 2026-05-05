@@ -12,6 +12,7 @@ It is intended to help with:
 
 - [[Sitemap]] — site structure and current main pages on the latest implementation
 - [[Links]] — implemented interactive links and navigation destinations
+- [[Route-Local-Authoring]] — static marketing page audit and route-local authoring refactor targets
 - [[Blog]] — blog implementation status and current local blog index coverage
 - [[WhitePapers]] — whitepaper mapping and whitepaper-related comparison notes
 - [[Events]] — events mapping and event-related comparison notes
@@ -24,6 +25,7 @@ It is intended to help with:
 
 - Start with [[Sitemap]] when you need the top-level page structure.
 - Use [[Links]] when you need the actual destination behavior of shared navigation and page-level CTAs.
+- Use [[Route-Local-Authoring]] when you need the static marketing page inventory, the preferred short name for this refactor class, or the current `/solutions/ai-crew` cleanup map.
 - Use [[Blog]], [[WhitePapers]], and [[Events]] when you need content-type-specific implementation or comparison notes.
 
 ## Notes
