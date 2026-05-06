@@ -13,8 +13,8 @@
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-05 시점 latest `origin/main`
-- 기준 SHA: `47399e816dd2a6a6de8badc26b831a0baa4f66ea`
+- 기준 snapshot: 2026-05-06 시점 latest `origin/main`
+- 기준 SHA: `7f232ea46cd8a368e27de44dcde5815684ee322b`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -22,7 +22,7 @@
 
 ## 요약
 
-2026-05-05 기준 latest `main`에서 이 사이트는 더 이상 단순 redirect shell만으로 구성되어 있지는 않습니다.
+2026-05-06 기준 latest `main`에서 이 사이트는 더 이상 단순 redirect shell만으로 구성되어 있지는 않습니다.
 공개 사이트의 의미 있는 일부 범위는 이미 local ownership으로 전환되었지만, 다수의 top-level public entrypoint가 여전히 `querypie.com/ja` 로 redirect되므로 전체 replacement 준비가 끝난 상태는 아닙니다.
 
 한눈에 보는 readiness:
@@ -41,7 +41,17 @@
   - resource entrypoints: 4
   - company entrypoints: 2
   - legal entrypoints: 4
-- 이미 `/t/*` 아래에 준비된 preview/local-only migration entrypoint: 13개
+- 이미 `/t/*` 아래에 준비된 preview/local-only migration entrypoint: 10개
+  - `/t/about-us`
+  - `/t/certifications`
+  - `/t/glossary`
+  - `/t/introduction-deck`
+  - `/t/manuals`
+  - `/t/resources`
+  - `/t/events`
+  - `/t/services/aip`
+  - `/t/services/acp`
+  - `/t/services/fde`
 - 이미 구현된 local detail-route family: 7개
   - `/blog/:id/:slug`
   - `/whitepapers/:id/:slug`
@@ -58,7 +68,7 @@
 
 ## Dashboard
 
-| 영역 | 2026-05-05 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
+| 영역 | 2026-05-06 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
 | --- | --- | --- | --- | --- | --- |
 | Top page | local public page | `/` | ready | 현재 상태 유지 | Done |
 | Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | 현재 상태 유지 | Done |
@@ -139,11 +149,12 @@
   - [`/glossary`](https://stage.querypie.ai/glossary)
   - [`/manuals`](https://stage.querypie.ai/manuals)
     - 모두 public에서는 redirect 유지
-    - preview/local 대응 route 존재
+    - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` 대응 route 존재
     - 기준 시점 local corpus:
       - introduction deck: MDX 2개
       - glossary: MDX 1개
       - manuals: MDX 1개
+      - source root: `src/content/documentation/*`
 
 ### 여전히 외부 의존성이 큰 범위
 
@@ -232,7 +243,7 @@ flowchart LR
 
 ## 실무적 해석
 
-질문이 "2026-05-05 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
+질문이 "2026-05-06 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
 
 답은 다음과 같습니다.
 - 전체 replacement 기준으로는 아직 아님
@@ -242,6 +253,36 @@ flowchart LR
 즉,
 - content layer는 많이 진척되었고
 - route rollout layer가 남은 핵심 과제입니다.
+
+## 참고한 최신 main 근거 파일
+
+- `src/app/page.tsx`
+- `src/app/solutions/ai-crew/page.tsx`
+- `src/app/solutions/ai-dashi/page.tsx`
+- `src/app/blog/page.tsx`
+- `src/app/whitepapers/page.tsx`
+- `src/app/news/page.tsx`
+- `src/app/contact-us/page.tsx`
+- `src/app/demo/use-cases/route.ts`
+- `src/app/demo/aip/route.ts`
+- `src/app/demo/acp/route.ts`
+- `src/app/events/page.tsx`
+- `src/app/services/*/route.ts`
+- `src/app/about-us/route.ts`
+- `src/app/certifications/route.ts`
+- `src/app/resources/route.ts`
+- `src/app/introduction-deck/route.ts`
+- `src/app/glossary/route.ts`
+- `src/app/manuals/route.ts`
+- `src/app/t/**/page.tsx`
+- `src/content/blog/*.mdx`
+- `src/content/whitepapers/*.mdx`
+- `src/content/news/*.mdx`
+- `src/content/use-cases/*.mdx`
+- `src/content/demo/aip/*.mdx`
+- `src/content/demo/acp/*.mdx`
+- `src/content/events/*.mdx`
+- `src/content/documentation/{introduction-deck,glossary,manuals}/*.mdx`
 
 ## Related pages
 
