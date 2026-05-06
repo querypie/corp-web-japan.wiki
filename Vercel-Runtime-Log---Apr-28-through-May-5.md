@@ -168,10 +168,18 @@ Bounded sampled May 5 `307` aggregation from a `--status-code 307 --limit 1000` 
 - `(/ko/features/demo, 307)`: 1
 - `(/whitepapers/15/cyberark.com, 307)`: 1
 
+Additional lower-bound evidence from direct request-log API pagination:
+- a direct `statusCode=307` request-log crawl advanced through page `120`
+- each page returned `50` rows
+- `hasMoreRows` was still `true` at that point
+- therefore the accessible May 5 window contains at least `6,050` `307` rows
+- the crawl was intentionally stopped before completion, so no exact full-day `307` total is claimed here
+
 Interpretation:
 - in the accessible May 5 window, `307` remains the dominant non-`200` class
 - the highest repeated sampled `307` paths are navigation / redirect-normalization style paths rather than runtime failures
 - there is still no sampled evidence here of `5xx` server-side instability
+- operationally, May 5 `307` volume is not just greater than `404`; it is orders of magnitude larger in the direct request-log pagination view
 
 ### C. Sampled May 5 `5xx` status
 
