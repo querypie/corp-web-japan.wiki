@@ -245,6 +245,9 @@ In other words:
 
 ## Related pages
 
+- [Website-Migration-Plan](Website-Migration-Plan)
+- [Website-Migration-Plan-ko](Website-Migration-Plan-ko)
+- [Website-Migration-Plan-ja](Website-Migration-Plan-ja)
 - [Sitemap](Sitemap)
 - [Route-Local-Authoring](Route-Local-Authoring)
 - [Blog](Blog)
