@@ -13,8 +13,8 @@
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-07 22:41:07 KST 시점 latest `origin/main`
-- 기준 SHA: `dce8049acc571baf6a727b9ffa0ede588f7895ed`
+- 기준 snapshot: 2026-05-08 01:05:49 KST 시점 latest `origin/main`
+- 기준 SHA: `0d098245cc273e873bd9015e2ad150c7e14162b9`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
