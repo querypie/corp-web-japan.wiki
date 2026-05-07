@@ -13,8 +13,8 @@
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-07 16:35:20 KST 시점 latest `origin/main`
-- 기준 SHA: `84725af81416957d014427cc2b13a619da1c22ae`
+- 기준 snapshot: 2026-05-07 17:54:35 KST 시점 latest `origin/main`
+- 기준 SHA: `fc34a7e5b9f4de85c7613db61b0665b106c0d651`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -24,7 +24,7 @@
 
 2026-05-07 16:35 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
 `/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page로 승격되었고, 각 detail route도 public canonical 경로로 노출됩니다.
-반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed이며, `/events` 는 local 구현과 corpus가 존재하지만 public list는 아직 query-gated 상태입니다.
+반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed이며, `/events` 는 local 구현과 corpus가 존재하지만 public list는 아직 query-gated 상태입니다. 추가로 latest main에서는 local news detail page가 sitemap/indexable surface로 승격되었습니다.
 
 한눈에 보는 readiness:
 
@@ -78,6 +78,9 @@
   - `/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page가 되었습니다.
   - 각 family의 detail route도 `/introduction-deck/:id/:slug`, `/glossary/:id/:slug`, `/manuals/:id/:slug` 형태의 public canonical 경로로 승격되었습니다.
   - `src/app/sitemap.ts`에도 resource list/detail route가 반영되었습니다.
+- News detail indexing rollout
+  - redirect 대상이 아닌 local news detail route가 sitemap에 포함되기 시작했습니다.
+  - `src/app/news/[id]/[slug]/page.tsx` metadata도 `robots.index = true`, `robots.follow = true`로 바뀌었습니다.
 - Preview-only resource routes 축소
   - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` 는 latest main에서 더 이상 존재하지 않습니다.
   - preview-only `/t/*` 잔여 범위는 company / services / events 중심으로 줄었습니다.
@@ -97,7 +100,7 @@
 | Contact | local public page + local submit flow | `/contact-us`, `/contact-us/submit` | ready | 현재 상태 유지 | Done |
 | Blog | local public list + local detail family | MDX 29개, hidden 3개, redirect record 3개 | mostly ready | redirect/shadow 성격 record를 장기적으로 유지할지 검토 | P1 |
 | Whitepapers | local public list + local detail family | MDX 30개, hidden 1개, redirect record 1개, gated 2개 | mostly ready | 남은 redirect/shadow와 gating 정책 유지 범위만 정리 | P1 |
-| News | local public list + local detail family | MDX 14개, latest main 기준 redirect record 0개 | ready | 현재 상태 유지 | Done |
+| News | local public list + local detail family | MDX 14개, latest main 기준 redirect record 0개, local detail sitemap 포함 | ready | 현재 상태 유지 | Done |
 | Resources hub | local public list | `/resources` local public | mostly ready | 리소스 IA/카드 정책 세부 조정만 검토 | P1 |
 | Introduction deck | local public list + local detail family | MDX 2개, `/introduction-deck` public canonical | mostly ready | 현재 상태 유지 | Done |
 | Glossary | local public list + local detail family | MDX 1개, `/glossary` public canonical | mostly ready | 현재 상태 유지 | Done |
@@ -138,6 +141,7 @@
   - local detail family: `/news/:id/:slug`
   - 기준 시점 MDX 14개
   - latest main 기준 redirect record 없음
+  - latest main 기준 non-redirect local detail route가 sitemap에 포함됨
 - [`/resources`](https://stage.querypie.ai/resources)
   - local public list
   - resources hub가 public canonical route로 승격됨
@@ -227,7 +231,9 @@
    - hidden 1개, redirect record 1개, gated 2개 유지 범위 검토
 4. Resource/publication card policy cleanup
    - resources / manuals / introduction deck / glossary 가 public로 올라온 만큼 card policy와 related linking의 일관성 점검 가능
-5. ACP / Use-case redirect-shadow cleanup
+5. News detail indexing policy follow-up
+   - local news detail을 sitemap/indexable surface로 승격한 current policy를 장기적으로 유지할지 점검
+6. ACP / Use-case redirect-shadow cleanup
    - current route structure는 충분히 public-ready에 가깝지만, 필요 시 record 정리 가능
 
 ### P2 — 선택적이거나 별도 scope 결정이 필요한 항목
@@ -260,6 +266,7 @@ flowchart LR
     P12[Blog cleanup<br/>hidden 3 / redirect 3]
     P13[Whitepaper cleanup<br/>hidden 1 / redirect 1 / gated 2]
     P14[Resource/publication policy cleanup]
+    P15[News detail indexing policy]
   end
 
   subgraph P2[P2 / optional or scope decision]
@@ -290,6 +297,7 @@ flowchart LR
 - `src/app/blog/page.tsx`
 - `src/app/whitepapers/page.tsx`
 - `src/app/news/page.tsx`
+- `src/app/news/[id]/[slug]/page.tsx`
 - `src/app/resources/page.tsx`
 - `src/app/introduction-deck/page.tsx`
 - `src/app/glossary/page.tsx`
