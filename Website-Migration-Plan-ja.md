@@ -13,8 +13,8 @@
 ## 基準時点
 
 - 目標: 現在の日本サイト `https://www.querypie.com/ja` を `corp-web-japan` に置き換える
-- 基準 snapshot: 2026-05-07 13:13:01 KST 時点の latest `origin/main`
-- 基準 SHA: `11d0548bfc1632938e17ef1b58f048ae5db75c97`
+- 基準 snapshot: 2026-05-07 16:35:20 KST 時点の latest `origin/main`
+- 基準 SHA: `84725af81416957d014427cc2b13a619da1c22ae`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -22,41 +22,39 @@
 
 ## 要約
 
-2026-05-07 時点の latest `main` では、このサイトはもはや「demo list はすべて外部 redirect」という状態ではありません。
-`/demo/use-cases`, `/demo/aip`, `/demo/acp` はすべて local public list として上がっており、`sitemap.ts` にも含まれています。
-一方で、services / company / resources / legal 系の top-level entrypoint は依然として redirect-backed のままです。
-`/events` は local 実装と corpus を持っていますが、public list はまだ query-gated です。
+2026-05-07 16:35 KST 時点の latest `main` では、このサイトはもはや resources 系が preview / redirect 中心の状態ではありません。
+`/resources`, `/introduction-deck`, `/glossary`, `/manuals` はすべて public canonical page に昇格しており、各 detail route も public canonical path で公開されています。
+一方で、services / company / legal 系の top-level entrypoint は依然として redirect-backed のままで、`/events` は local 実装と corpus を持ちながら public list はまだ query-gated です。
 
 readiness の要点:
 
-- `corp-web-japan` がすでに local で所有している public entrypoint: 10
+- `corp-web-japan` がすでに local で所有している public entrypoint: 14
   - `/`
   - `/solutions/ai-crew`
   - `/solutions/ai-dashi`
   - `/blog`
   - `/whitepapers`
   - `/news`
+  - `/resources`
+  - `/introduction-deck`
+  - `/glossary`
+  - `/manuals`
   - `/contact-us`
   - `/demo/use-cases`
   - `/demo/aip`
   - `/demo/acp`
-- 依然として `querypie.com/ja` に依存する public redirect-backed entrypoint: 13
+- 依然として `querypie.com/ja` に依存する public redirect-backed entrypoint: 9
   - services: 3
-  - resource entrypoints: 4
   - company entrypoints: 2
   - legal entrypoints: 4
-- すでに `/t/*` 配下で用意されている preview/local-only migration entrypoint: 10
+- すでに `/t/*` 配下で用意されている preview/local-only migration entrypoint: 6
   - `/t/about-us`
   - `/t/certifications`
-  - `/t/glossary`
-  - `/t/introduction-deck`
-  - `/t/manuals`
-  - `/t/resources`
   - `/t/events`
   - `/t/services/aip`
   - `/t/services/acp`
   - `/t/services/fde`
-- すでに実装済みの local detail-route family: 7
+- すでに実装済みの local/public detail-route family: 10
   - `/blog/:id/:slug`
   - `/whitepapers/:id/:slug`
   - `/news/:id/:slug`
@@ -64,35 +62,35 @@ readiness の要点:
   - `/demo/aip/:id/:slug`
   - `/demo/acp/:id/:slug`
   - `/events/:id/:slug`
+  - `/introduction-deck/:id/:slug`
+  - `/glossary/:id/:slug`
+  - `/manuals/:id/:slug`
 
 結論:
-- 最大の状態変化は、demo list 3種がすでに public local ownership に移ったことです。
-- したがって、現在の最大 blocker は demo list ではなく、services / company / resources / events list rollout です。
-- publications 側では blog / whitepapers / news がすべて local public list を持っており、news ももはや redirect-record 中心の状態ではありません。
-- replacement を最も速く前進させる方法は、`/t/*` 配下で準備済みの services / company / resource preview を public canonical route に昇格し、`/events` の launch gate を外すことです。
+- 以前の文書時点で主要 blocker だった resource hub rollout は、latest main ではすでにかなり解消されています。
+- 現在の最大 blocker は services / company / events list rollout です。
+- publications 側では blog / whitepapers / news がすべて local public list を持ち、resources 4種も public canonical route に上がっています。
+- replacement を最も速く前進させる方法は、`/t/*` 配下に残る services / company preview を public canonical route に昇格し、`/events` の launch gate を外すことです。
 
 ## 今回の latest main で前回基準から変わった点
 
-- `/demo/use-cases`, `/demo/aip`, `/demo/acp`
-  - もはや external redirect route ではなく、local public page です。
-  - `src/app/sitemap.ts` にも含まれています。
-- Whitepapers corpus
-  - MDX 28件 -> 30件
-  - 現在の visible list は local ですが、`redirectUrl` 1件、`hidden` 1件、`gated` 2件が残っています。
-- News corpus
-  - 件数は 14件のままですが、以前の文書と異なり latest main では `redirectUrl` record がありません。
-  - local list + local detail family として扱うのが正しい状態です。
-- Events corpus
-  - MDX 22件 -> 26件
-  - local detail family と sitemap detail entry は存在しますが、`/events` list はまだ `unblock` query なしでは `notFound()` になります。
-- Resource preview corpus
-  - 文書/リソースの source root は `src/content/documentation/*` 中心の説明から外れ、
-    `src/content/introduction-deck`, `src/content/glossary`, `src/content/manuals` に分かれました。
-  - manuals corpus も 1件 -> 7件に増えました。
+- Resource public rollout
+  - `/resources`, `/introduction-deck`, `/glossary`, `/manuals` はすべて public canonical page になりました。
+  - 各 family の detail route も `/introduction-deck/:id/:slug`, `/glossary/:id/:slug`, `/manuals/:id/:slug` という public canonical path に昇格しました。
+  - `src/app/sitemap.ts` にも resource list/detail route が反映されています。
+- Preview-only resource routes の縮小
+  - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` は latest main では存在しません。
+  - preview-only `/t/*` の残りは company / services / events 中心まで縮小しました。
+- Events 状態はまだ同じ
+  - MDX corpus は 26 件で、local detail family と sitemap detail entry は存在します。
+  - ただし `/events` list はまだ `unblock` query なしでは `notFound()` になります。
+- Content file naming normalization
+  - blog / news / whitepapers / use-cases / demos / events の MDX ファイル名は numeric-only から `id-slug` ベースへ正規化されました。
+  - これは ownership 範囲が変わったというより、content storage の整理です。
 
 ## Dashboard
 
-| 領域 | 2026-05-07 時点の public 状態 | 基準根拠 | Replacement readiness | 次の action | 優先順位 |
+| 領域 | 2026-05-07 16:35 KST 時点の public 状態 | 基準根拠 | Replacement readiness | 次の action | 優先順位 |
 | --- | --- | --- | --- | --- | --- |
 | Top page | local public page | `/` | ready | 現状維持 | Done |
 | Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | 現状維持 | Done |
@@ -100,13 +98,16 @@ readiness の要点:
 | Blog | local public list + local detail family | MDX 29件, hidden 3件, redirect record 3件 | mostly ready | redirect/shadow 性格の record を長期的に維持するか検討 | P1 |
 | Whitepapers | local public list + local detail family | MDX 30件, hidden 1件, redirect record 1件, gated 2件 | mostly ready | 残る redirect/shadow と gating policy の維持範囲だけ整理 | P1 |
 | News | local public list + local detail family | MDX 14件, latest main 基準 redirect record 0件 | ready | 現状維持 | Done |
+| Resources hub | local public list | `/resources` local public | mostly ready | リソース IA / card policy の細部だけ見直し可能 | P1 |
+| Introduction deck | local public list + local detail family | MDX 2件, `/introduction-deck` public canonical | mostly ready | 現状維持 | Done |
+| Glossary | local public list + local detail family | MDX 1件, `/glossary` public canonical | mostly ready | 現状維持 | Done |
+| Manuals | local public list + local detail family | MDX 7件, `/manuals` public canonical | mostly ready | corpus 品質 / card policy の細部だけ見直し可能 | P1 |
 | Use cases | local public list + local detail family | MDX 29件, `/demo/use-cases` local public, detail は `/use-cases/:id/:slug` | mostly ready | corpus 補強が必要かどうかだけ別途判断 | P1 |
 | AIP demos | local public list + local detail family | MDX 1件, `/demo/aip` local public | partial | route rollout は完了し、corpus 拡張が残る | P1 |
 | ACP demos | local public list + local detail family | MDX 26件, `/demo/acp` local public | mostly ready | current shape 維持、必要なら redirect/shadow を整理 | P1 |
 | Events | local detail family は存在, public list は launch-gated | MDX 26件, `/events` は `unblock` なしで `notFound()` | partial | launch gate を外して実際の public list を rollout | P0 |
 | Services | public routes はまだ redirect, preview pages は存在 | `/services/aip`, `/services/acp`, `/services/fde` redirect; `/t/services/*` 存在 | partial | preview pages を public routes に昇格 | P0 |
 | Company | public routes はまだ redirect, preview pages は存在 | `/about-us`, `/certifications` redirect; `/t/about-us`, `/t/certifications` 存在 | partial | preview pages を public routes に昇格 | P0 |
-| Resource hubs | public routes はまだ redirect, preview/local content は存在 | `/resources`, `/introduction-deck`, `/glossary`, `/manuals` redirect; `/t/*` 対応あり | partial | 最終 public IA を決めて local list/detail を rollout | P0 |
 | Legal | redirect-only | `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` | not started locally | replacement scope に local legal pages を含めるか判断 | P2 |
 
 ## Family ごとの詳細
@@ -137,6 +138,21 @@ readiness の要点:
   - local detail family: `/news/:id/:slug`
   - 基準時点 MDX 14件
   - latest main 基準 redirect record なし
+- [`/resources`](https://stage.querypie.ai/resources)
+  - local public list
+  - resources hub が public canonical route に昇格
+- [`/introduction-deck`](https://stage.querypie.ai/introduction-deck)
+  - local public list
+  - local detail family: `/introduction-deck/:id/:slug`
+  - 基準時点 local MDX 2件
+- [`/glossary`](https://stage.querypie.ai/glossary)
+  - local public list
+  - local detail family: `/glossary/:id/:slug`
+  - 基準時点 local MDX 1件
+- [`/manuals`](https://stage.querypie.ai/manuals)
+  - local public list
+  - local detail family: `/manuals/:id/:slug`
+  - 基準時点 local MDX 7件
 - [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
   - local public list
   - local detail family: `/use-cases/:id/:slug`
@@ -170,21 +186,6 @@ readiness の要点:
   - [`/certifications`](https://stage.querypie.ai/certifications)
     - いずれも public では redirect のまま
     - `/t/about-us`, `/t/certifications` 配下に local preview pages が存在
-- Resource hubs
-  - [`/resources`](https://stage.querypie.ai/resources)
-  - [`/introduction-deck`](https://stage.querypie.ai/introduction-deck)
-  - [`/glossary`](https://stage.querypie.ai/glossary)
-  - [`/manuals`](https://stage.querypie.ai/manuals)
-    - いずれも public では redirect のまま
-    - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` 対応 route が存在
-    - 基準時点 local corpus:
-      - introduction deck: MDX 2件
-      - glossary: MDX 1件
-      - manuals: MDX 7件
-    - source root:
-      - `src/content/introduction-deck/*`
-      - `src/content/glossary/*`
-      - `src/content/manuals/*`
 
 ### 依然として外部依存が大きい範囲
 
@@ -200,8 +201,8 @@ readiness の要点:
 
 ### P0 — まだ残っている public entrypoint blocker
 
-以前の文書と異なり、demo list rollout は latest main ですでに完了しています。
-現在、replacement を直接妨げている優先領域は次の 4 つです。
+以前の文書と異なり、demo list rollout だけでなく resource public rollout も latest main でかなり完了しました。
+現在、replacement を直接妨げている優先領域は次の 3 つです。
 
 1. Services public rollout
    - `/t/services/aip` -> `/services/aip`
@@ -213,9 +214,6 @@ readiness の要点:
 3. Events public rollout
    - `/events` の temporary launch gate を外す
    - 既存 event corpus 26件を基盤に、実際の local public list を提供する
-4. Resource public rollout
-   - `/resources`, `/introduction-deck`, `/glossary`, `/manuals` の最終 public IA を決める
-   - redirect-backed entrypoint を local list/detail flow に置き換える
 
 ### P1 — すでに local 化された family の ownership をさらに深める
 
@@ -227,7 +225,9 @@ readiness の要点:
    - hidden 3件, redirect record 3件の維持必要性を検討
 3. Whitepaper cleanup
    - hidden 1件, redirect record 1件, gated 2件の維持範囲を検討
-4. ACP / Use-case redirect-shadow cleanup
+4. Resource / publication card policy cleanup
+   - resources / manuals / introduction deck / glossary が public 化されたので、card policy と related linking の一貫性を点検可能
+5. ACP / Use-case redirect-shadow cleanup
    - current route structure は十分 public-ready に近いが、必要なら record を整理可能
 
 ### P2 — 任意、または別途 scope 判断が必要な項目
@@ -245,20 +245,21 @@ flowchart LR
     D2[Solutions<br/>/solutions/ai-crew<br/>/solutions/ai-dashi]
     D3[Contact<br/>/contact-us]
     D4[Publications<br/>/blog<br/>/whitepapers<br/>/news]
-    D5[Demo lists<br/>/demo/use-cases<br/>/demo/aip<br/>/demo/acp]
+    D5[Resources<br/>/resources<br/>/introduction-deck<br/>/glossary<br/>/manuals]
+    D6[Demo lists<br/>/demo/use-cases<br/>/demo/aip<br/>/demo/acp]
   end
 
   subgraph P0[P0 / remaining public rollout blockers]
     P01[Services public rollout<br/>/services/aip<br/>/services/acp<br/>/services/fde]
     P02[Company public rollout<br/>/about-us<br/>/certifications]
     P03[Events public rollout<br/>/events launch gate removal]
-    P04[Resource hub rollout<br/>/resources<br/>/introduction-deck<br/>/glossary<br/>/manuals]
   end
 
   subgraph P1[P1 / deepen local ownership]
     P11[AIP demo corpus expansion<br/>currently 1 local MDX]
     P12[Blog cleanup<br/>hidden 3 / redirect 3]
     P13[Whitepaper cleanup<br/>hidden 1 / redirect 1 / gated 2]
+    P14[Resource / publication policy cleanup]
   end
 
   subgraph P2[P2 / optional or scope decision]
@@ -268,17 +269,17 @@ flowchart LR
 
 ## 実務上の解釈
 
-質問が「2026-05-07 時点で `corp-web-japan` はすでに `querypie.com/ja` を置き換えられるか？」であれば、
+質問が「2026-05-07 16:35 KST 時点で `corp-web-japan` はすでに `querypie.com/ja` を置き換えられるか？」であれば、
 
 答えは次のとおりです。
-- demo / publication / contact / top / solutions の観点ではかなり近づいている
+- demo / publication / resources / contact / top / solutions の観点では以前よりさらに近づいている
 - ただし全面的な replacement としてはまだ不十分
-- 現在の最大 blocker は demo list ではなく、services / company / resource hubs / events list rollout
+- 現在の最大 blocker は services / company / events list rollout
 
 つまり、
-- content layer は以前の文書時点よりさらに進み
-- public route rollout layer も demo 領域で一段前進し
-- 残る核心課題は preview を public canonical route に昇格することです。
+- content layer は継続的に進み
+- public route rollout layer も resource 領域でさらに一段進み
+- 残る核心課題は company / services preview を public canonical route に昇格し、events list を実際に公開することです。
 
 ## latest main で参照した根拠ファイル
 
@@ -289,6 +290,10 @@ flowchart LR
 - `src/app/blog/page.tsx`
 - `src/app/whitepapers/page.tsx`
 - `src/app/news/page.tsx`
+- `src/app/resources/page.tsx`
+- `src/app/introduction-deck/page.tsx`
+- `src/app/glossary/page.tsx`
+- `src/app/manuals/page.tsx`
 - `src/app/contact-us/page.tsx`
 - `src/app/contact-us/submit/route.ts`
 - `src/app/demo/use-cases/page.tsx`
@@ -303,14 +308,11 @@ flowchart LR
 - `src/app/events/page.tsx`
 - `src/app/events/[id]/page.tsx`
 - `src/app/events/[id]/[slug]/page.tsx`
+- `src/app/resources/discover/white-paper/route.ts`
+- `src/app/resources/discover/whitepapers/route.ts`
 - `src/app/services/*/route.ts`
 - `src/app/about-us/route.ts`
 - `src/app/certifications/route.ts`
-- `src/app/resources/route.ts`
-- `src/app/introduction-deck/route.ts`
-- `src/app/glossary/route.ts`
-- `src/app/manuals/route.ts`
-- `src/app/t/**/page.tsx`
 - `src/app/sitemap.ts`
 - `src/lib/publications/blog-publication-records.ts`
 - `src/lib/publications/whitepaper-publication-records.ts`
@@ -318,6 +320,11 @@ flowchart LR
 - `src/lib/publications/use-case-publication-records.ts`
 - `src/lib/publications/aip-demo-publication-records.ts`
 - `src/lib/publications/acp-demo-publication-records.ts`
+- `src/lib/publications/event-publication-records.ts`
+- `src/lib/resources/introduction-deck-publications.ts`
+- `src/lib/resources/glossary-publications.ts`
+- `src/lib/resources/manual-publications.ts`
+- `src/lib/resources/resource-preview-items.ts`
 - `src/content/blog/*.mdx`
 - `src/content/whitepapers/*.mdx`
 - `src/content/news/*.mdx`

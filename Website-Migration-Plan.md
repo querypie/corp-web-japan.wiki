@@ -13,8 +13,8 @@ It is intentionally optimized for quick status reading:
 ## Baseline
 
 - Goal: replace the current Japan website at `https://www.querypie.com/ja` with `corp-web-japan`
-- Baseline snapshot: latest `origin/main` at 2026-05-07 13:13:01 KST
-- Baseline SHA: `11d0548bfc1632938e17ef1b58f048ae5db75c97`
+- Baseline snapshot: latest `origin/main` at 2026-05-07 16:35:20 KST
+- Baseline SHA: `84725af81416957d014427cc2b13a619da1c22ae`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -22,41 +22,39 @@ This page is based on repository implementation at that baseline SHA, not on old
 
 ## Executive summary
 
-As of 2026-05-07 latest `main`, the site is no longer in a state where all demo lists are external redirects.
-`/demo/use-cases`, `/demo/aip`, and `/demo/acp` are all now local public list pages, and they are included in `sitemap.ts`.
-By contrast, the top-level services / company / resources / legal entrypoints are still redirect-backed.
-`/events` has local implementation and corpus, but its public list is still query-gated.
+As of 2026-05-07 16:35 KST on latest `main`, the site is no longer in a state where the resource families are mostly preview or redirect backed.
+`/resources`, `/introduction-deck`, `/glossary`, and `/manuals` have all been promoted to public canonical pages, and their detail routes are now exposed on public canonical paths as well.
+By contrast, the top-level services / company / legal entrypoints are still redirect-backed, and `/events` still has local implementation plus corpus while its public list remains query-gated.
 
 Current readiness at a glance:
 
-- Public local entrypoints already owned by `corp-web-japan`: 10
+- Public local entrypoints already owned by `corp-web-japan`: 14
   - `/`
   - `/solutions/ai-crew`
   - `/solutions/ai-dashi`
   - `/blog`
   - `/whitepapers`
   - `/news`
+  - `/resources`
+  - `/introduction-deck`
+  - `/glossary`
+  - `/manuals`
   - `/contact-us`
   - `/demo/use-cases`
   - `/demo/aip`
   - `/demo/acp`
-- Public redirect-backed entrypoints still dependent on `querypie.com/ja`: 13
+- Public redirect-backed entrypoints still dependent on `querypie.com/ja`: 9
   - services: 3
-  - resource entrypoints: 4
   - company entrypoints: 2
   - legal entrypoints: 4
-- Preview/local-only migration entrypoints already available under `/t/*`: 10
+- Preview/local-only migration entrypoints still remaining under `/t/*`: 6
   - `/t/about-us`
   - `/t/certifications`
-  - `/t/glossary`
-  - `/t/introduction-deck`
-  - `/t/manuals`
-  - `/t/resources`
   - `/t/events`
   - `/t/services/aip`
   - `/t/services/acp`
   - `/t/services/fde`
-- Local detail-route families already implemented: 7
+- Local/public detail-route families already implemented: 10
   - `/blog/:id/:slug`
   - `/whitepapers/:id/:slug`
   - `/news/:id/:slug`
@@ -64,35 +62,35 @@ Current readiness at a glance:
   - `/demo/aip/:id/:slug`
   - `/demo/acp/:id/:slug`
   - `/events/:id/:slug`
+  - `/introduction-deck/:id/:slug`
+  - `/glossary/:id/:slug`
+  - `/manuals/:id/:slug`
 
 Bottom line:
-- The biggest status change is that the three demo list families have already moved into public local ownership.
-- That means the main blocker is no longer demo lists; it is now services / company / resources / events list rollout.
-- On the publications side, blog / whitepapers / news all have local public lists, and news is no longer primarily a redirect-record surface.
-- The fastest path to replacement is promoting the already-prepared `/t/*` services / company / resource previews into public canonical routes and removing the `/events` launch gate.
+- The resource-hub rollout that was still a major blocker in the earlier version of this document has already been substantially resolved on latest `main`.
+- The main remaining blockers are now services / company / events list rollout.
+- On the publications side, blog / whitepapers / news all have local public lists, and the four resource families are now also on public canonical routes.
+- The fastest path to full replacement is promoting the remaining `/t/*` company and services previews into public canonical routes and removing the `/events` launch gate.
 
 ## What changed since the previous baseline
 
-- `/demo/use-cases`, `/demo/aip`, `/demo/acp`
-  - These are no longer external redirect routes; they are local public pages.
-  - All three are now included in `src/app/sitemap.ts`.
-- Whitepapers corpus
-  - MDX count changed from 28 -> 30.
-  - The visible list is local, but 1 `redirectUrl`, 1 `hidden`, and 2 `gated` records still remain.
-- News corpus
-  - The count is still 14, but unlike the older document, latest `main` no longer has any `redirectUrl` records.
-  - The accurate description is now local list + local detail family.
-- Events corpus
-  - MDX count changed from 22 -> 26.
-  - Local detail routes and sitemap detail entries exist, but the `/events` list still returns `notFound()` without the `unblock` query.
-- Resource preview corpus
-  - The source-root model moved away from `src/content/documentation/*` and is now split across
-    `src/content/introduction-deck`, `src/content/glossary`, and `src/content/manuals`.
-  - The manuals corpus also grew from 1 -> 7.
+- Resource public rollout
+  - `/resources`, `/introduction-deck`, `/glossary`, and `/manuals` are now public canonical pages.
+  - Their detail routes have also been promoted to public canonical paths at `/introduction-deck/:id/:slug`, `/glossary/:id/:slug`, and `/manuals/:id/:slug`.
+  - `src/app/sitemap.ts` now includes both the resource list and resource detail routes.
+- Preview-only resource routes were removed
+  - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, and `/t/manuals` no longer exist on latest `main`.
+  - The remaining preview-only `/t/*` surface is now centered on company / services / events.
+- Events status is still unchanged
+  - The MDX corpus is 26 items, and the local detail family plus sitemap detail entries exist.
+  - But the `/events` list still returns `notFound()` without the `unblock` query.
+- Content file naming normalization
+  - Blog / news / whitepapers / use-cases / demos / events MDX filenames have been normalized from numeric-only names to `id-slug` style names.
+  - This is primarily a content-storage cleanup, not a change in ownership scope.
 
 ## Dashboard
 
-| Area | Public status on 2026-05-07 | Baseline evidence | Replacement readiness | Next action | Priority |
+| Area | Public status on 2026-05-07 16:35 KST | Baseline evidence | Replacement readiness | Next action | Priority |
 | --- | --- | --- | --- | --- | --- |
 | Top page | local public page | `/` | ready | keep as baseline | Done |
 | Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | keep as baseline | Done |
@@ -100,13 +98,16 @@ Bottom line:
 | Blog | local public list + local detail family | 29 MDX records, 3 hidden, 3 redirect records | mostly ready | review whether redirect/shadow-style records should remain long-term | P1 |
 | Whitepapers | local public list + local detail family | 30 MDX records, 1 hidden, 1 redirect record, 2 gated | mostly ready | narrow the long-term scope of remaining redirect/shadow and gating policy | P1 |
 | News | local public list + local detail family | 14 MDX records, 0 redirect records on latest main | ready | keep as baseline | Done |
+| Resources hub | local public list | `/resources` is local public | mostly ready | only refine IA / card policy details if needed | P1 |
+| Introduction deck | local public list + local detail family | 2 MDX records, `/introduction-deck` is public canonical | mostly ready | keep as baseline | Done |
+| Glossary | local public list + local detail family | 1 MDX record, `/glossary` is public canonical | mostly ready | keep as baseline | Done |
+| Manuals | local public list + local detail family | 7 MDX records, `/manuals` is public canonical | mostly ready | refine corpus quality / card policy details if needed | P1 |
 | Use cases | local public list + local detail family | 29 MDX records, `/demo/use-cases` is local public, detail is `/use-cases/:id/:slug` | mostly ready | decide only whether more corpus expansion is needed | P1 |
 | AIP demos | local public list + local detail family | 1 MDX record, `/demo/aip` is local public | partial | route rollout is done; corpus expansion remains | P1 |
 | ACP demos | local public list + local detail family | 26 MDX records, `/demo/acp` is local public | mostly ready | keep current shape, clean up redirect/shadow only if needed | P1 |
-| Events | local detail family exists, public list is launch-gated | 26 MDX records, `/events` returns `notFound()` unless `unblock` is present | partial | remove launch gate and ship the real public list | P0 |
+| Events | local detail family exists, public list is launch-gated | 26 MDX records, `/events` returns `notFound()` unless `unblock` is present | partial | remove the launch gate and ship the real public list | P0 |
 | Services | public routes still redirect, preview pages exist | `/services/aip`, `/services/acp`, `/services/fde` redirect; `/t/services/*` exists | partial | promote preview pages to public routes | P0 |
 | Company | public routes still redirect, preview pages exist | `/about-us`, `/certifications` redirect; `/t/about-us`, `/t/certifications` exist | partial | promote preview pages to public routes | P0 |
-| Resource hubs | public routes still redirect, preview/local content exists | `/resources`, `/introduction-deck`, `/glossary`, `/manuals` redirect; `/t/*` equivalents exist | partial | decide final public IA and roll out local lists/details | P0 |
 | Legal | redirect-only | `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` | not started locally | decide whether replacement scope includes local legal pages | P2 |
 
 ## Family-by-family detail
@@ -137,6 +138,21 @@ Bottom line:
   - local detail family exists at `/news/:id/:slug`
   - 14 MDX records at baseline
   - latest `main` has no redirect records here
+- [`/resources`](https://stage.querypie.ai/resources)
+  - local public list
+  - the resources hub has been promoted to a public canonical route
+- [`/introduction-deck`](https://stage.querypie.ai/introduction-deck)
+  - local public list
+  - local detail family exists at `/introduction-deck/:id/:slug`
+  - 2 local MDX records at baseline
+- [`/glossary`](https://stage.querypie.ai/glossary)
+  - local public list
+  - local detail family exists at `/glossary/:id/:slug`
+  - 1 local MDX record at baseline
+- [`/manuals`](https://stage.querypie.ai/manuals)
+  - local public list
+  - local detail family exists at `/manuals/:id/:slug`
+  - 7 local MDX records at baseline
 - [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
   - local public list
   - local detail family exists at `/use-cases/:id/:slug`
@@ -170,21 +186,6 @@ Bottom line:
   - [`/certifications`](https://stage.querypie.ai/certifications)
     - both still redirect publicly
     - local preview pages already exist under `/t/about-us` and `/t/certifications`
-- Resource hubs
-  - [`/resources`](https://stage.querypie.ai/resources)
-  - [`/introduction-deck`](https://stage.querypie.ai/introduction-deck)
-  - [`/glossary`](https://stage.querypie.ai/glossary)
-  - [`/manuals`](https://stage.querypie.ai/manuals)
-    - all still redirect publicly
-    - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` local equivalents already exist
-    - baseline local corpus:
-      - introduction deck: 2 MDX records
-      - glossary: 1 MDX record
-      - manuals: 7 MDX records
-    - source roots:
-      - `src/content/introduction-deck/*`
-      - `src/content/glossary/*`
-      - `src/content/manuals/*`
 
 ### Still mostly external dependency
 
@@ -200,8 +201,8 @@ Bottom line:
 
 ### P0 — remaining blockers at the public entrypoint layer
 
-Unlike the previous version of this document, demo list rollout is already done on latest `main`.
-The remaining P0 work is now these four groups:
+Unlike the earlier version of this document, not only demo list rollout but also resource public rollout is already substantially complete on latest `main`.
+The remaining P0 work is now these three groups:
 
 1. Services public rollout
    - promote `/t/services/aip` -> `/services/aip`
@@ -213,9 +214,6 @@ The remaining P0 work is now these four groups:
 3. Events public rollout
    - remove the temporary launch gate on `/events`
    - ship the real local public list based on the existing 26-item event corpus
-4. Resource public rollout
-   - decide final public IA for `/resources`, `/introduction-deck`, `/glossary`, `/manuals`
-   - replace redirect-backed entrypoints with local list/detail flows
 
 ### P1 — deepen local ownership inside already-local families
 
@@ -227,7 +225,9 @@ These no longer block the public shell directly, but they still matter for long-
    - review whether 3 hidden and 3 redirect records should remain
 3. Whitepaper cleanup
    - review the long-term scope of 1 hidden, 1 redirect record, and 2 gated items
-4. ACP / use-case redirect-shadow cleanup
+4. Resource / publication card policy cleanup
+   - now that resources / manuals / introduction deck / glossary are public, card policy and related linking consistency can be reviewed together
+5. ACP / use-case redirect-shadow cleanup
    - the current route structure is already close to public-ready, but record cleanup may still be desirable
 
 ### P2 — optional or explicit-scope items
@@ -245,20 +245,21 @@ flowchart LR
     D2[Solutions<br/>/solutions/ai-crew<br/>/solutions/ai-dashi]
     D3[Contact<br/>/contact-us]
     D4[Publications<br/>/blog<br/>/whitepapers<br/>/news]
-    D5[Demo lists<br/>/demo/use-cases<br/>/demo/aip<br/>/demo/acp]
+    D5[Resources<br/>/resources<br/>/introduction-deck<br/>/glossary<br/>/manuals]
+    D6[Demo lists<br/>/demo/use-cases<br/>/demo/aip<br/>/demo/acp]
   end
 
   subgraph P0[P0 / remaining public rollout blockers]
     P01[Services public rollout<br/>/services/aip<br/>/services/acp<br/>/services/fde]
     P02[Company public rollout<br/>/about-us<br/>/certifications]
     P03[Events public rollout<br/>/events launch gate removal]
-    P04[Resource hub rollout<br/>/resources<br/>/introduction-deck<br/>/glossary<br/>/manuals]
   end
 
   subgraph P1[P1 / deepen local ownership]
     P11[AIP demo corpus expansion<br/>currently 1 local MDX]
     P12[Blog cleanup<br/>hidden 3 / redirect 3]
     P13[Whitepaper cleanup<br/>hidden 1 / redirect 1 / gated 2]
+    P14[Resource / publication policy cleanup]
   end
 
   subgraph P2[P2 / optional or scope decision]
@@ -268,17 +269,17 @@ flowchart LR
 
 ## Practical interpretation
 
-If the question is, "Can `corp-web-japan` already replace `querypie.com/ja` as of 2026-05-07?"
+If the question is, "Can `corp-web-japan` already replace `querypie.com/ja` as of 2026-05-07 16:35 KST?"
 
 The answer is:
-- it is getting quite close for demos / publications / contact / top page / solutions
+- it is now even closer than before across demos / publications / resources / contact / top page / solutions
 - it is still not ready as a full replacement
-- the main blockers are no longer demo lists, but services / company / resource hubs / events list rollout
+- the main blockers are now services / company / events list rollout
 
 In other words:
-- the content layer has advanced even further than the older document described
-- the public route rollout layer has also taken a clear step forward in the demo area
-- the core remaining work is promoting preview surfaces into public canonical routes
+- the content layer has continued to advance
+- the public route rollout layer has taken another clear step forward in the resource area
+- the core remaining work is promoting company / services previews into public canonical routes and opening the real events list
 
 ## Evidence files checked on latest main
 
@@ -289,6 +290,10 @@ In other words:
 - `src/app/blog/page.tsx`
 - `src/app/whitepapers/page.tsx`
 - `src/app/news/page.tsx`
+- `src/app/resources/page.tsx`
+- `src/app/introduction-deck/page.tsx`
+- `src/app/glossary/page.tsx`
+- `src/app/manuals/page.tsx`
 - `src/app/contact-us/page.tsx`
 - `src/app/contact-us/submit/route.ts`
 - `src/app/demo/use-cases/page.tsx`
@@ -303,14 +308,11 @@ In other words:
 - `src/app/events/page.tsx`
 - `src/app/events/[id]/page.tsx`
 - `src/app/events/[id]/[slug]/page.tsx`
+- `src/app/resources/discover/white-paper/route.ts`
+- `src/app/resources/discover/whitepapers/route.ts`
 - `src/app/services/*/route.ts`
 - `src/app/about-us/route.ts`
 - `src/app/certifications/route.ts`
-- `src/app/resources/route.ts`
-- `src/app/introduction-deck/route.ts`
-- `src/app/glossary/route.ts`
-- `src/app/manuals/route.ts`
-- `src/app/t/**/page.tsx`
 - `src/app/sitemap.ts`
 - `src/lib/publications/blog-publication-records.ts`
 - `src/lib/publications/whitepaper-publication-records.ts`
@@ -318,6 +320,11 @@ In other words:
 - `src/lib/publications/use-case-publication-records.ts`
 - `src/lib/publications/aip-demo-publication-records.ts`
 - `src/lib/publications/acp-demo-publication-records.ts`
+- `src/lib/publications/event-publication-records.ts`
+- `src/lib/resources/introduction-deck-publications.ts`
+- `src/lib/resources/glossary-publications.ts`
+- `src/lib/resources/manual-publications.ts`
+- `src/lib/resources/resource-preview-items.ts`
 - `src/content/blog/*.mdx`
 - `src/content/whitepapers/*.mdx`
 - `src/content/news/*.mdx`
