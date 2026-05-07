@@ -13,8 +13,8 @@
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-07 20:14:34 KST 시점 latest `origin/main`
-- 기준 SHA: `a6f803977282c89a766e4642343e1459d86f0add`
+- 기준 snapshot: 2026-05-07 22:41:07 KST 시점 latest `origin/main`
+- 기준 SHA: `dce8049acc571baf6a727b9ffa0ede588f7895ed`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -22,13 +22,13 @@
 
 ## 요약
 
-2026-05-07 17:54 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
+2026-05-07 22:41 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
 `/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page로 승격되었고, 각 detail route도 public canonical 경로로 노출됩니다.
-반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed이며, `/events` 는 local 구현과 corpus가 존재하지만 public list는 아직 query-gated 상태입니다. 추가로 latest main에서는 local news detail page가 sitemap/indexable surface로 승격되었습니다.
+추가로 `/events` list도 latest main에서 canonical public route로 승격되었습니다. 반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed입니다. 또한 local news detail page는 sitemap/indexable surface로 승격되었습니다.
 
 한눈에 보는 readiness:
 
-- `corp-web-japan`이 이미 local로 소유한 public entrypoint: 14개
+- `corp-web-japan`이 이미 local로 소유한 public entrypoint: 15개
   - `/`
   - `/solutions/ai-crew`
   - `/solutions/ai-dashi`
@@ -36,6 +36,7 @@
   - `/whitepapers`
   - `/news`
   - `/resources`
+  - `/events`
   - `/introduction-deck`
   - `/glossary`
   - `/manuals`
@@ -47,10 +48,9 @@
   - services: 3
   - company entrypoints: 2
   - legal entrypoints: 4
-- 이미 `/t/*` 아래에 준비된 preview/local-only migration entrypoint: 6개
+- 이미 `/t/*` 아래에 준비된 preview/local-only migration entrypoint: 5개
   - `/t/about-us`
   - `/t/certifications`
-  - `/t/events`
   - `/t/services/aip`
   - `/t/services/acp`
   - `/t/services/fde`
@@ -68,9 +68,9 @@
 
 핵심 결론:
 - 이전 문서 기준의 핵심 blocker였던 resource hub rollout은 이미 latest main에서 상당 부분 해소되었습니다.
-- 현재 가장 큰 blocker는 services / company / events list rollout입니다.
+- 현재 가장 큰 blocker는 services / company rollout입니다.
 - publications 쪽은 blog / whitepapers / news가 모두 local public list를 가지고 있고, resources 4종도 public canonical route로 올라왔습니다.
-- replacement를 가장 빠르게 진전시키는 방법은 `/t/*` 아래에 남아 있는 services / company preview를 public canonical route로 승격하고, `/events` launch gate를 제거하는 것입니다.
+- replacement를 가장 빠르게 진전시키는 방법은 `/t/*` 아래에 남아 있는 services / company preview를 public canonical route로 승격하는 것입니다.
 
 ## 이번 latest main에서 이전 기준 대비 달라진 점
 
@@ -81,19 +81,20 @@
 - News detail indexing rollout
   - redirect 대상이 아닌 local news detail route가 sitemap에 포함되기 시작했습니다.
   - `src/app/news/[id]/[slug]/page.tsx` metadata도 `robots.index = true`, `robots.follow = true`로 바뀌었습니다.
+- Events public rollout
+  - `/events` list가 canonical public route로 승격되었습니다.
+  - `src/app/events/page.tsx` 는 더 이상 `unblock` gate를 사용하지 않으며 upcoming/past event 구성으로 public list를 제공합니다.
+  - preview-only `/t/events` route는 latest main에서 제거되었습니다.
 - Preview-only resource routes 축소
   - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` 는 latest main에서 더 이상 존재하지 않습니다.
-  - preview-only `/t/*` 잔여 범위는 company / services / events 중심으로 줄었습니다.
-- Events 상태는 아직 그대로
-  - MDX corpus는 26개이며 local detail family와 sitemap detail entry는 존재합니다.
-  - 하지만 `/events` list는 아직 `unblock` query 없이는 `notFound()` 입니다.
+  - preview-only `/t/*` 잔여 범위는 company / services 중심으로 줄었습니다.
 - Content file naming normalization
   - blog / news / whitepapers / use-cases / demos / events MDX 파일명이 numeric-only에서 `id-slug` 기반으로 정규화되었습니다.
   - 이는 ownership 범위를 바꾸는 변화라기보다 content storage 정리 성격의 변화입니다.
 
 ## Dashboard
 
-| 영역 | 2026-05-07 17:54 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
+| 영역 | 2026-05-07 22:41 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
 | --- | --- | --- | --- | --- | --- |
 | Top page | local public page | `/` | ready | 현재 상태 유지 | Done |
 | Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | 현재 상태 유지 | Done |
@@ -108,7 +109,7 @@
 | Use cases | local public list + local detail family | MDX 29개, `/demo/use-cases` local public, detail은 `/use-cases/:id/:slug` | migrated | 현재 상태 유지 | Done |
 | AIP demos | local public list + local detail family | `/demo/aip` local public, detail은 `/demo/aip/:id/:slug` | migrated | 현재 상태 유지 | Done |
 | ACP demos | local public list + local detail family | MDX 26개, `/demo/acp` local public | migrated | 현재 상태 유지 | Done |
-| Events | local detail family 존재, public list는 launch-gated | MDX 26개, `/events` 는 `unblock` 없으면 `notFound()` | partial | launch gate 제거 후 실제 public list rollout | P0 |
+| Events | local public list + local detail family | MDX 26개, `/events` public canonical | migrated | 현재 상태 유지 | Done |
 | Services | public routes는 아직 redirect, preview pages 존재 | `/services/aip`, `/services/acp`, `/services/fde` redirect; `/t/services/*` 존재 | not yet migrated | preview pages를 public routes로 승격 | P0 |
 | Company | public routes는 아직 redirect, preview pages 존재 | `/about-us`, `/certifications` redirect; `/t/about-us`, `/t/certifications` 존재 | not yet migrated | preview pages를 public routes로 승격 | P0 |
 | Legal | redirect-only | `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` | scope decision needed | replacement 범위에 local legal pages 포함 여부 결정 | P2 |
@@ -157,6 +158,11 @@
   - local public list
   - local detail family: `/manuals/:id/:slug`
   - 기준 시점 local MDX 7개
+- [`/events`](https://stage.querypie.ai/events)
+  - local public list
+  - local detail family: `/events/:id/:slug`
+  - 기준 시점 local MDX 26개
+  - canonical public route로 승격되었고 upcoming / past event 구성을 제공
 - [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
   - local public list
   - local detail family: `/use-cases/:id/:slug`
@@ -172,13 +178,6 @@
 
 ### 일부 migration되었지만 public replacement 관점에서 아직 남은 범위
 
-- Events
-  - [`/events`](https://stage.querypie.ai/events)
-    - route는 존재하지만 현재 구현은 launch-gated 상태
-    - `searchParams.unblock` 이 없으면 `notFound()`
-    - local detail family: `/events/:id/:slug`
-    - 기준 시점 local MDX 26개
-    - `sitemap.ts` 에는 detail route만 포함되고 list route는 제외됨
 - Services
   - [`/services/aip`](https://stage.querypie.ai/services/aip)
   - [`/services/acp`](https://stage.querypie.ai/services/acp)
@@ -205,8 +204,8 @@
 
 ### P0 — 아직 남아 있는 public migration blocker
 
-이전 문서와 달리 demo list rollout뿐 아니라 resource public rollout도 latest main에서 이미 상당 부분 끝났습니다.
-현재 기존 querypie.com/ja public surface를 corp-web-japan이 온전히 대체하지 못한 축은 아래 세 묶음입니다.
+이전 문서와 달리 demo list rollout, resource public rollout, events public rollout도 latest main에서 이미 상당 부분 끝났습니다.
+현재 기존 querypie.com/ja public surface를 corp-web-japan이 온전히 대체하지 못한 축은 아래 두 묶음입니다.
 
 1. Services public rollout
    - `/t/services/aip` -> `/services/aip`
@@ -215,9 +214,6 @@
 2. Company public rollout
    - `/t/about-us` -> `/about-us`
    - `/t/certifications` -> `/certifications`
-3. Events public rollout
-   - `/events` 의 temporary launch gate 제거
-   - 기존 event corpus 26개를 기반으로 실제 local public list 제공
 
 ### P2 — 선택적이거나 별도 scope 결정이 필요한 항목
 
@@ -242,7 +238,6 @@ flowchart LR
   subgraph P0[P0 / remaining public migration blockers]
     P01[Services public rollout<br/>/services/aip<br/>/services/acp<br/>/services/fde]
     P02[Company public rollout<br/>/about-us<br/>/certifications]
-    P03[Events public rollout<br/>/events launch gate removal]
   end
 
   subgraph P2[P2 / optional or scope decision]
@@ -252,17 +247,17 @@ flowchart LR
 
 ## 실무적 해석
 
-질문이 "2026-05-07 17:54 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
+질문이 "2026-05-07 22:41 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
 
 답은 다음과 같습니다.
-- demo / publication / resources / contact / top / solutions 기준으로는 이전보다 더 가까워졌음
+- demo / publication / resources / events / contact / top / solutions 기준으로는 이전보다 더 가까워졌음
 - 하지만 전체 replacement 기준으로는 아직 아님
-- 현재 가장 큰 blocker는 services / company / events list rollout임
+- 현재 가장 큰 blocker는 services / company rollout임
 
 즉,
 - content layer는 계속 진척되었고
-- public route rollout layer도 resource 영역에서 추가로 한 단계 전진했으며
-- 남은 핵심 과제는 company / services preview를 public canonical route로 승격하고 events list를 실제 공개하는 것입니다.
+- public route rollout layer도 resource 영역과 events list 영역에서 추가로 전진했으며
+- 남은 핵심 과제는 company / services preview를 public canonical route로 승격하는 것입니다.
 
 ## 참고한 latest main 근거 파일
 
