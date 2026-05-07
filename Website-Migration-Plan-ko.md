@@ -6,7 +6,7 @@
 
 빠르게 현황을 파악할 수 있도록 다음을 중심으로 정리합니다.
 - 현재 `corp-web-japan`이 이미 local public surface로 소유한 범위
-- public entrypoint는 local이지만 corpus/launch policy가 아직 transitional인 범위
+- public surface는 존재하지만 아직 기존 사이트를 완전히 대체하지 못한 범위
 - 여전히 `querypie.com/ja` 의존성이 남아 있는 범위
 - latest `origin/main` 기준으로 다음 우선순위를 어디에 둬야 하는지
 
@@ -22,7 +22,7 @@
 
 ## 요약
 
-2026-05-07 16:35 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
+2026-05-07 17:54 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
 `/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page로 승격되었고, 각 detail route도 public canonical 경로로 노출됩니다.
 반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed이며, `/events` 는 local 구현과 corpus가 존재하지만 public list는 아직 query-gated 상태입니다. 추가로 latest main에서는 local news detail page가 sitemap/indexable surface로 승격되었습니다.
 
@@ -93,25 +93,25 @@
 
 ## Dashboard
 
-| 영역 | 2026-05-07 16:35 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
+| 영역 | 2026-05-07 17:54 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
 | --- | --- | --- | --- | --- | --- |
 | Top page | local public page | `/` | ready | 현재 상태 유지 | Done |
 | Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | 현재 상태 유지 | Done |
 | Contact | local public page + local submit flow | `/contact-us`, `/contact-us/submit` | ready | 현재 상태 유지 | Done |
-| Blog | local public list + local detail family | MDX 29개, hidden 3개, redirect record 3개 | mostly ready | redirect/shadow 성격 record를 장기적으로 유지할지 검토 | P1 |
-| Whitepapers | local public list + local detail family | MDX 30개, hidden 1개, redirect record 1개, gated 2개 | mostly ready | 남은 redirect/shadow와 gating 정책 유지 범위만 정리 | P1 |
-| News | local public list + local detail family | MDX 14개, latest main 기준 redirect record 0개, local detail sitemap 포함 | ready | 현재 상태 유지 | Done |
-| Resources hub | local public list | `/resources` local public | mostly ready | 리소스 IA/카드 정책 세부 조정만 검토 | P1 |
-| Introduction deck | local public list + local detail family | MDX 2개, `/introduction-deck` public canonical | mostly ready | 현재 상태 유지 | Done |
-| Glossary | local public list + local detail family | MDX 1개, `/glossary` public canonical | mostly ready | 현재 상태 유지 | Done |
-| Manuals | local public list + local detail family | MDX 7개, `/manuals` public canonical | mostly ready | corpus 품질/카드 정책 세부 조정만 검토 | P1 |
-| Use cases | local public list + local detail family | MDX 29개, `/demo/use-cases` local public, detail은 `/use-cases/:id/:slug` | mostly ready | corpus 보강 필요 여부만 별도 판단 | P1 |
-| AIP demos | local public list + local detail family | MDX 1개, `/demo/aip` local public | partial | route rollout은 끝났고 corpus 확대가 남음 | P1 |
-| ACP demos | local public list + local detail family | MDX 26개, `/demo/acp` local public | mostly ready | current shape 유지, 필요 시 redirect/shadow 정리 | P1 |
+| Blog | local public list + local detail family | MDX 29개, hidden/redirect policy 포함 | migrated | 현재 상태 유지 | Done |
+| Whitepapers | local public list + local detail family | MDX 30개, hidden/redirect/gated policy 포함 | migrated | 현재 상태 유지 | Done |
+| News | local public list + local detail family | MDX 14개, latest main 기준 redirect record 0개, local detail sitemap 포함 | migrated | 현재 상태 유지 | Done |
+| Resources hub | local public list | `/resources` local public | migrated | 현재 상태 유지 | Done |
+| Introduction deck | local public list + local detail family | MDX 2개, `/introduction-deck` public canonical | migrated | 현재 상태 유지 | Done |
+| Glossary | local public list + local detail family | MDX 1개, `/glossary` public canonical | migrated | 현재 상태 유지 | Done |
+| Manuals | local public list + local detail family | MDX 7개, `/manuals` public canonical | migrated | 현재 상태 유지 | Done |
+| Use cases | local public list + local detail family | MDX 29개, `/demo/use-cases` local public, detail은 `/use-cases/:id/:slug` | migrated | 현재 상태 유지 | Done |
+| AIP demos | local public list + local detail family | `/demo/aip` local public, detail은 `/demo/aip/:id/:slug` | migrated | 현재 상태 유지 | Done |
+| ACP demos | local public list + local detail family | MDX 26개, `/demo/acp` local public | migrated | 현재 상태 유지 | Done |
 | Events | local detail family 존재, public list는 launch-gated | MDX 26개, `/events` 는 `unblock` 없으면 `notFound()` | partial | launch gate 제거 후 실제 public list rollout | P0 |
-| Services | public routes는 아직 redirect, preview pages 존재 | `/services/aip`, `/services/acp`, `/services/fde` redirect; `/t/services/*` 존재 | partial | preview pages를 public routes로 승격 | P0 |
-| Company | public routes는 아직 redirect, preview pages 존재 | `/about-us`, `/certifications` redirect; `/t/about-us`, `/t/certifications` 존재 | partial | preview pages를 public routes로 승격 | P0 |
-| Legal | redirect-only | `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` | not started locally | replacement 범위에 local legal pages 포함 여부 결정 | P2 |
+| Services | public routes는 아직 redirect, preview pages 존재 | `/services/aip`, `/services/acp`, `/services/fde` redirect; `/t/services/*` 존재 | not yet migrated | preview pages를 public routes로 승격 | P0 |
+| Company | public routes는 아직 redirect, preview pages 존재 | `/about-us`, `/certifications` redirect; `/t/about-us`, `/t/certifications` 존재 | not yet migrated | preview pages를 public routes로 승격 | P0 |
+| Legal | redirect-only | `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` | scope decision needed | replacement 범위에 local legal pages 포함 여부 결정 | P2 |
 
 ## Family별 상세 상태
 
@@ -203,10 +203,10 @@
 
 ## 권장 migration 순서
 
-### P0 — 아직 남아 있는 public entrypoint blocker
+### P0 — 아직 남아 있는 public migration blocker
 
 이전 문서와 달리 demo list rollout뿐 아니라 resource public rollout도 latest main에서 이미 상당 부분 끝났습니다.
-현재 replacement를 직접 막는 우선순위는 아래 세 묶음입니다.
+현재 기존 querypie.com/ja public surface를 corp-web-japan이 온전히 대체하지 못한 축은 아래 세 묶음입니다.
 
 1. Services public rollout
    - `/t/services/aip` -> `/services/aip`
@@ -219,26 +219,10 @@
    - `/events` 의 temporary launch gate 제거
    - 기존 event corpus 26개를 기반으로 실제 local public list 제공
 
-### P1 — 이미 local인 family 내부의 ownership 심화
-
-현재 public shell replacement를 직접 막지는 않지만, 장기적으로 local ownership completeness를 높이는 작업입니다.
-
-1. AIP demo corpus expansion
-   - public route는 이미 local로 전환되었지만 corpus는 1개뿐입니다.
-2. Blog cleanup
-   - hidden 3개, redirect record 3개 유지 필요성 검토
-3. Whitepaper cleanup
-   - hidden 1개, redirect record 1개, gated 2개 유지 범위 검토
-4. Resource/publication card policy cleanup
-   - resources / manuals / introduction deck / glossary 가 public로 올라온 만큼 card policy와 related linking의 일관성 점검 가능
-5. News detail indexing policy follow-up
-   - local news detail을 sitemap/indexable surface로 승격한 current policy를 장기적으로 유지할지 점검
-6. ACP / Use-case redirect-shadow cleanup
-   - current route structure는 충분히 public-ready에 가깝지만, 필요 시 record 정리 가능
-
 ### P2 — 선택적이거나 별도 scope 결정이 필요한 항목
 
 1. Legal page localization
+   - `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` 를 local page로까지 대체해야 하는지 scope 판단 필요
 2. Compatibility 및 long-tail redirect 정리
 3. Public migration 완료 후 sitemap/indexing policy 마무리
 
@@ -255,18 +239,10 @@ flowchart LR
     D6[Demo lists<br/>/demo/use-cases<br/>/demo/aip<br/>/demo/acp]
   end
 
-  subgraph P0[P0 / remaining public rollout blockers]
+  subgraph P0[P0 / remaining public migration blockers]
     P01[Services public rollout<br/>/services/aip<br/>/services/acp<br/>/services/fde]
     P02[Company public rollout<br/>/about-us<br/>/certifications]
     P03[Events public rollout<br/>/events launch gate removal]
-  end
-
-  subgraph P1[P1 / deepen local ownership]
-    P11[AIP demo corpus expansion<br/>currently 1 local MDX]
-    P12[Blog cleanup<br/>hidden 3 / redirect 3]
-    P13[Whitepaper cleanup<br/>hidden 1 / redirect 1 / gated 2]
-    P14[Resource/publication policy cleanup]
-    P15[News detail indexing policy]
   end
 
   subgraph P2[P2 / optional or scope decision]
@@ -276,7 +252,7 @@ flowchart LR
 
 ## 실무적 해석
 
-질문이 "2026-05-07 16:35 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
+질문이 "2026-05-07 17:54 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
 
 답은 다음과 같습니다.
 - demo / publication / resources / contact / top / solutions 기준으로는 이전보다 더 가까워졌음
