@@ -1,13 +1,15 @@
 # Vercel Runtime Log - May 7
 
 Date: 2026-05-07 13:15:01 KST
+Last updated: 2026-05-07 22:49:09 KST
 Repo wiki: `querypie/corp-web-japan`
 Reference pages:
 - [Vercel Runtime Log - Apr 25](Vercel-Runtime-Log---Apr-25)
 - [Vercel Runtime Log - Apr 25 through Apr 27](Vercel-Runtime-Log---Apr-25-and-Apr-27)
 - [Vercel Runtime Log - Apr 28 through May 5](Vercel-Runtime-Log---Apr-28-through-May-5)
 - [Vercel Runtime Log - May 6](Vercel-Runtime-Log---May-6)
-Product repo main snapshot used for this audit: `11d0548bfc1632938e17ef1b58f048ae5db75c97` (`refactor: share standard repository helper with event records (#277)`)
+Initial product repo main snapshot used for this audit: `11d0548bfc1632938e17ef1b58f048ae5db75c97` (`refactor: share standard repository helper with event records (#277)`)
+Latest product repo main snapshot used for follow-up verification: `dce8049acc57` (`refactor: /t/about-us route-local authoring 구조 정리 (#305)`)
 Vercel project: `corp-web-japan`
 
 ## Scope
@@ -49,6 +51,41 @@ Vercel project: `corp-web-japan`
   1. one narrow but real redirect bug causing `500`
   2. a large amount of probe-style `404` noise
   3. otherwise normal redirect traffic
+
+## Follow-up status on latest main and current live behavior
+
+This section was added after re-checking the exact May 7 `500` paths against the latest `origin/main`, current route history, recent production logs, and live production/stage HTTP behavior.
+
+### A. Code follow-up
+
+The legacy whitepaper detail redirect route on latest `origin/main` is now:
+- `src/app/resources/discover/whitepapers/[id]/[slug]/route.ts`
+- current behavior constructs an absolute redirect target with `new URL(destinationPath, request.url)` before `NextResponse.redirect(...)`
+
+Relevant route history:
+- `5b36be8` `fix: redirect legacy whitepaper resource paths (#258)` introduced the legacy resource redirect family
+- `a6b45df` `fix: use absolute URLs in legacy whitepaper detail redirects (#275)` fixed the detail-route relative-URL failure mode that matched the May 7 `500` signature
+- `f81216c` `fix: use absolute URLs for legacy whitepaper root redirects (#286)` later aligned the root whitepaper redirect path as well
+
+### B. Live production and stage verification
+
+Re-checked exact paths mentioned in the May 7 `500` findings:
+- [production] `/resources/discover/white-paper/18/uncovering-mcp-security` -> final `https://querypie.ai/whitepapers/18/uncovering-mcp-security` -> `200`
+- [production] `/resources/discover/whitepapers/16/next-step-mcp-pam` -> final `https://querypie.ai/whitepapers/16/next-step-mcp-pam` -> `200`
+- [stage] `/resources/discover/white-paper/18/uncovering-mcp-security` -> final `https://stage.querypie.ai/whitepapers/18/uncovering-mcp-security` -> `200`
+- [stage] `/resources/discover/whitepapers/16/next-step-mcp-pam` -> final `https://stage.querypie.ai/whitepapers/16/next-step-mcp-pam` -> `200`
+
+### C. Recent production log re-check
+
+A 30-day production log search for the two exact paths shows:
+- historical May 7 `500` entries still exist on deployment `dpl_3GfSdcEqHUnvLvKeD7RNMf9mpTeG`
+- newer production deployments return `307` for the same inbound paths instead of `500`
+- recent examples for both paths were visible on deployments `dpl_6EcxkEZhz5bJeEjNnZbHsvf3gQU2` and `dpl_9YKf731VJqNS7N9p26duCEjFYyFF`
+
+Current judgment:
+- the May 7 redirect bug was real and is still valid as a historical incident record
+- the exact whitepaper redirect failure described on this page now appears fixed in code and in both current production/stage behavior
+- this page should therefore be read as a May 7 incident snapshot with a confirmed later resolution, not as an active unresolved production bug
 
 ## Status checks
 
@@ -185,36 +222,38 @@ How to read this set:
 
 ## Practical conclusions
 
-1. May 7 includes a real runtime `500` issue
+1. May 7 included a real runtime `500` issue at the time
 - unlike May 6, direct status queries found `2` `500` rows
-- both point to malformed relative redirect URLs for stale whitepaper/resource inbound paths
-- this looks like one fixable redirect bug, not general application instability
+- both pointed to malformed relative redirect URLs for stale whitepaper/resource inbound paths
+- follow-up verification now indicates that this specific redirect bug has since been fixed and is no longer reproducing on current production/stage
 
-2. The visible May 7 `404` story is probe-heavy
+2. The visible May 7 `404` story was probe-heavy
 - the sampled top set is dominated by config/API/env/secret discovery paths
-- this is operationally very different from May 6, where stale asset and content-path misses were much more visible
-- most of the current sampled 404 set looks more like internet scanning noise than user-facing content regressions
+- this was operationally very different from May 6, where stale asset and content-path misses were much more visible
+- most of the sampled 404 set still looks more like internet scanning noise than user-facing content regressions
 
-3. The visible May 7 `307` story still looks normal
+3. The visible May 7 `307` story still looked normal
 - sampled rows mostly hit intentional redirect surfaces and legacy path normalization
 - crawler and bot traffic appears to make up a meaningful share of the visible sample
 
 4. Exact same-day `404` and `307` totals are still blocked by sampling behavior
 - raising `--limit` does not expose more than the first `50` unique rows for these status-filtered queries
 - this page should therefore be treated as a bounded operational snapshot, not an exact metric report
+- the later fix status for the May 7 whitepaper `500` issue does not change that sampling limitation
 
 ## Recommended next actions
 
-1. Fix the malformed redirect path handling that produced the two `500` rows
-- `/resources/discover/white-paper/18/uncovering-mcp-security`
-- `/resources/discover/whitepapers/16/next-step-mcp-pam`
-- validate the redirect target construction for stale inbound whitepaper/resource URLs
-- specifically confirm that the runtime redirect path uses an absolute URL where the current middleware/runtime path requires one
+1. Treat the two May 7 whitepaper `500` rows as a resolved historical incident unless the same signature reappears
+- historical incident paths:
+  - `/resources/discover/white-paper/18/uncovering-mcp-security`
+  - `/resources/discover/whitepapers/16/next-step-mcp-pam`
+- latest code, recent production logs, and current production/stage HTTP checks all indicate that these now redirect normally
+- if the signature reappears, re-check the legacy whitepaper redirect route family first
 
 2. Keep the May 7 `404` probe cluster low-priority unless a related security or observability task appears
 - `/.env*`, `/config*.json`, `/swagger.json`, `/openapi.json`, `/api/*`, `/.git/config`, `/.ssh/*`, `/wp-admin/install.php`
-- current evidence suggests generic scanning rather than a new broken public route family
+- current evidence still suggests generic scanning rather than a new broken public route family
 
 3. Continue monitoring whether the May 6 asset/content-miss cluster persists on later days
-- the May 7 top sample does not show the same asset-heavy pattern
-- if the stale whitepaper `/resources/discover/...` family keeps appearing, that family matters more because it is now visible in both `404` and `500` contexts across May 6 and May 7
+- the May 7 top sample did not show the same asset-heavy pattern
+- if stale whitepaper `/resources/discover/...` paths recur, distinguish clean `307` redirects from any renewed `500` signature
