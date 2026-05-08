@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 7
 
 Date: 2026-05-07 13:15:01 KST
-Last updated: 2026-05-07 22:49:09 KST
+Last updated: 2026-05-08 13:21:35 KST
 Repo wiki: `querypie/corp-web-japan`
 Reference pages:
 - [Vercel Runtime Log - Apr 25](Vercel-Runtime-Log---Apr-25)
@@ -9,32 +9,59 @@ Reference pages:
 - [Vercel Runtime Log - Apr 28 through May 5](Vercel-Runtime-Log---Apr-28-through-May-5)
 - [Vercel Runtime Log - May 6](Vercel-Runtime-Log---May-6)
 Initial product repo main snapshot used for this audit: `11d0548bfc1632938e17ef1b58f048ae5db75c97` (`refactor: share standard repository helper with event records (#277)`)
-Latest product repo main snapshot used for follow-up verification: `dce8049acc57` (`refactor: /t/about-us route-local authoring 구조 정리 (#305)`)
+Latest product repo main snapshot used for follow-up verification: `630cb96852c13c5d9f9d1e10c75a8946024121dc` (`feat: add cookie preference preview page (#333)`)
 Vercel project: `corp-web-japan`
 
 ## Scope
 
-- Checked `corp-web-japan` only
-- Environment: `production`
-- Requested window in KST:
-  - `2026-05-07 00:00:00` to `2026-05-07 13:15:01`
-- Focus: non-`200` responses grouped by `(uri, http code)`
-- This is a partial-day operational snapshot, not a full-day report
+This page now has two evidence layers:
+- the original directly observed May 7 production runtime-log window
+- a 2026-05-08 revalidation attempt using the current Vercel token, current CLI behavior, current direct API behavior, latest `origin/main`, and current production/stage HTTP checks
 
-## Method and current sampling limitation
+Original directly observed May 7 window in KST:
+- `2026-05-07 00:00:00` to `2026-05-07 13:15:01`
 
-- This audit used `vercel logs --json` only
-- Queries run for the exact May 7 KST partial-day window:
-  - general bounded sample: `--limit 200`
-  - direct status checks: `404`, `307`, `500`, `502`, `503`, `504`
-  - fallback error query: `--level error`
-- Practical limitation observed again on May 7:
-  - direct `404` and `307` queries return repeated rows after the first 50 unique log IDs
-  - increasing `--limit` from `50` to `100`, `200`, and `500` increases raw JSON line count but still yields only the same first `50` unique rows after dedupe
-- Therefore this page distinguishes:
-  1. bounded sampled evidence that is safe to describe
-  2. direct `500` / `502` / `503` / `504` checks
-  3. sampled `404` / `307` top-path patterns, not exact traffic totals
+Requested but not fully recomputable today:
+- `2026-05-07 00:00:00` to `2026-05-08 00:00:00`
+
+Focus:
+- non-`200` responses grouped by `(uri, http code)`
+- current fix/resolution status for the historically observed May 7 `500` signature
+
+Data integrity rule used for this rewrite:
+- do not extrapolate the original partial-day rows to a full May 7 daily total
+- keep all exact counts on this page tied to the original directly observed `00:00:00` to `13:15:01` KST window unless a later requery can recompute the whole day exactly
+
+## Method and current retrieval limitation
+
+### A. Original observed dataset preserved on this page
+
+The count tables and sampled path sets below still come from the original May 7 audit window:
+- general bounded sample
+- direct status checks for `404`, `307`, `500`, `502`, `503`, `504`
+- fallback error query
+
+Original observed sampling limitation within that audit:
+- direct `404` and `307` queries returned repeated rows after the first `50` unique log IDs
+- increasing the historical query limit increased raw JSON line count but still yielded only the same first `50` unique rows after dedupe
+
+Therefore the original page already distinguished:
+1. bounded sampled evidence that is safe to describe
+2. direct `500` / `502` / `503` / `504` checks
+3. sampled `404` / `307` top-path patterns, not exact traffic totals
+
+### B. 2026-05-08 full-day recomputation attempt
+
+Revalidation on `2026-05-08` used the user-provided Vercel token for `querypie@chequer.io` and confirmed access to the `corp-web-japan` project.
+
+However, exact full-day recomputation for May 7 is currently blocked from this environment for two separate reasons:
+- the current Vercel CLI available here (`48.2.9`) exposes `vercel logs url|deploymentId` tailing behavior and does not provide the older project-scoped historical `--since/--until` query shape used in the original audit
+- direct calls to `https://vercel.com/api/logs/request-logs` for `corp-web-japan` returned `HTTP 400 {"name":"ExceedsBillingLimitError"}` even for a 1-minute historical window inside May 7 KST
+
+Practical interpretation:
+- today, I can revalidate access, current code, current production/stage behavior, and the historical incident interpretation
+- today, I cannot truthfully recompute an exact `2026-05-07 00:00:00` to `2026-05-08 00:00:00` KST whole-day request-log aggregate from Vercel
+- to keep the page internally consistent, all exact counts remain anchored to the original directly observed partial-day window instead of mixing in unverifiable inferred full-day totals
 
 ## Executive summary
 
@@ -54,7 +81,7 @@ Vercel project: `corp-web-japan`
 
 ## Follow-up status on latest main and current live behavior
 
-This section was added after re-checking the exact May 7 `500` paths against the latest `origin/main`, current route history, recent production logs, and live production/stage HTTP behavior.
+This section was updated after re-checking the exact May 7 `500` paths against the latest `origin/main` and current production/stage HTTP behavior, while separately recording that fresh historical request-log recomputation is blocked today.
 
 ### A. Code follow-up
 
@@ -75,17 +102,19 @@ Re-checked exact paths mentioned in the May 7 `500` findings:
 - [stage] `/resources/discover/white-paper/18/uncovering-mcp-security` -> final `https://stage.querypie.ai/whitepapers/18/uncovering-mcp-security` -> `200`
 - [stage] `/resources/discover/whitepapers/16/next-step-mcp-pam` -> final `https://stage.querypie.ai/whitepapers/16/next-step-mcp-pam` -> `200`
 
-### C. Recent production log re-check
+### C. Current revalidation boundary
 
-A 30-day production log search for the two exact paths shows:
-- historical May 7 `500` entries still exist on deployment `dpl_3GfSdcEqHUnvLvKeD7RNMf9mpTeG`
-- newer production deployments return `307` for the same inbound paths instead of `500`
-- recent examples for both paths were visible on deployments `dpl_6EcxkEZhz5bJeEjNnZbHsvf3gQU2` and `dpl_9YKf731VJqNS7N9p26duCEjFYyFF`
+Because `request-logs` now returns `ExceedsBillingLimitError` even for very small historical windows, I did not re-run a truthful 30-day production request-log search for these paths today.
+
+What was directly revalidated today instead:
+- latest `origin/main` still uses an absolute redirect target in `src/app/resources/discover/whitepapers/[id]/[slug]/route.ts`
+- current production returns `307` and then `200` for both historically affected inbound paths
+- current stage returns `307` and then `200` for both historically affected inbound paths
 
 Current judgment:
-- the May 7 redirect bug was real and is still valid as a historical incident record
-- the exact whitepaper redirect failure described on this page now appears fixed in code and in both current production/stage behavior
-- this page should therefore be read as a May 7 incident snapshot with a confirmed later resolution, not as an active unresolved production bug
+- the May 7 redirect bug was real and remains valid as a historical incident record
+- the exact whitepaper redirect failure described on this page now appears fixed in current code and in both current production/stage HTTP behavior
+- because the full historical request-log recomputation is blocked today, this page should be read as a preserved May 7 incident snapshot with a later code/runtime resolution check, not as a freshly recomputed full-day metrics report
 
 ## Status checks
 
@@ -236,10 +265,11 @@ How to read this set:
 - sampled rows mostly hit intentional redirect surfaces and legacy path normalization
 - crawler and bot traffic appears to make up a meaningful share of the visible sample
 
-4. Exact same-day `404` and `307` totals are still blocked by sampling behavior
-- raising `--limit` does not expose more than the first `50` unique rows for these status-filtered queries
-- this page should therefore be treated as a bounded operational snapshot, not an exact metric report
-- the later fix status for the May 7 whitepaper `500` issue does not change that sampling limitation
+4. Exact whole-day May 7 totals are still unavailable
+- the preserved original audit already had `404` / `307` sampling limits after the first `50` unique rows
+- a new exact `00:00:00` to `24:00:00` KST recomputation is additionally blocked today by Vercel `request-logs` returning `ExceedsBillingLimitError`
+- this page should therefore be treated as a bounded incident snapshot with preserved original counts, not as an exact full-day metrics report
+- the later fix-status verification for the May 7 whitepaper `500` issue does not remove that measurement boundary
 
 ## Recommended next actions
 
@@ -247,7 +277,7 @@ How to read this set:
 - historical incident paths:
   - `/resources/discover/white-paper/18/uncovering-mcp-security`
   - `/resources/discover/whitepapers/16/next-step-mcp-pam`
-- latest code, recent production logs, and current production/stage HTTP checks all indicate that these now redirect normally
+- latest code and current production/stage HTTP checks all indicate that these now redirect normally
 - if the signature reappears, re-check the legacy whitepaper redirect route family first
 
 2. Keep the May 7 `404` probe cluster low-priority unless a related security or observability task appears
