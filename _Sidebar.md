@@ -1,8 +1,9 @@
 - [Home](Home)
-- Content
-  - [Blog](Blog)
+- MDX
   - [WhitePapers](WhitePapers)
+  - [Blog](Blog)
   - [Events](Events)
+- Content
   - [Links](Links)
   - [Sitemap](Sitemap)
 - CTA Inventory
