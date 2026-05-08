@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 8
 
 Date: 2026-05-08 14:09:37 KST
-Last updated: 2026-05-08 14:09:37 KST
+Last updated: 2026-05-08 18:48:41 KST
 Repo wiki: `querypie/corp-web-japan`
 Reference pages:
 - [Vercel Runtime Log - Apr 25](Vercel-Runtime-Log---Apr-25)
@@ -9,7 +9,8 @@ Reference pages:
 - [Vercel Runtime Log - Apr 28 through May 5](Vercel-Runtime-Log---Apr-28-through-May-5)
 - [Vercel Runtime Log - May 6](Vercel-Runtime-Log---May-6)
 - [Vercel Runtime Log - May 7](Vercel-Runtime-Log---May-7)
-Product repo main snapshot used for this audit: `3b416bdda2db19378edc935f2e93f85fa66ba83e` (`feat: add AIP FDE preview solution route (#330)`)
+Product repo main snapshot used for the original audit: `3b416bdda2db19378edc935f2e93f85fa66ba83e` (`feat: add AIP FDE preview solution route (#330)`)
+Latest product repo main snapshot used for this update: `679fdd18ae8d013ff2f738c93df6fa3cf38b6587` (`fix: restore legacy State MDX component for whitepaper rendering (#339)`)
 Vercel project: `corp-web-japan`
 
 ## Scope
@@ -20,7 +21,8 @@ Vercel project: `corp-web-japan`
   - `2026-05-08 00:00:00` to `2026-05-08 14:08:40`
 - Focus:
   - non-`200` responses grouped by `(uri, http code)`
-  - whether any production `5xx` issue is active on May 8
+  - whether any production `5xx` issue was active in the May 8 clean sample
+  - whether the earlier whitepaper `500` is still live after the latest main-branch fix
 
 Important data-integrity rule for this page:
 - the clean sample stops at `2026-05-08 14:08:40 KST` so that my own later manual verification requests do not distort the production counts
@@ -76,14 +78,16 @@ This makes the May 8 production `404` and `500` findings stronger than the broad
 
 ## Executive summary
 
-1. May 8 has a real production `500` issue
+1. The May 8 clean sample captured a real production `500`, but the issue is now resolved on the latest main branch and on live production/stage
 - clean production sample: `1` direct `500` row
 - path: `/whitepapers/10/querypie-devsecops-pipeline`
 - runtime error signature:
   - `Error: Expected component 'State' to be defined: you likely forgot to import, pass, or provide it.`
-- the production `500` is not just historical noise
+- at the time of the original audit, the production `500` was not just historical noise
   - after the clean cutoff, live manual production verification reproduced the same `500`
   - live manual stage verification also reproduced the same `500`
+- later on May 8, latest `origin/main` added commit `679fdd18ae8d013ff2f738c93df6fa3cf38b6587` (`fix: restore legacy State MDX component for whitepaper rendering (#339)`)
+- with that latest-main state, live follow-up checks now return `200` on both production and stage for the same path
 
 2. The May 8 production `404` picture is mixed
 - exact clean production `404` rows visible through direct filter: `26`
@@ -155,26 +159,39 @@ Source-level correlation:
 - that MDX file contains multiple `<State ...>` tags
 - repo search during this audit found those MDX usages but did not find a matching `State` component definition being provided through the current rendering path
 
-Operational interpretation:
-- this is an actionable application/content integration problem, not scanner noise
-- the failure is on a public whitepaper detail route
-- because the same `500` reproduces on both current production and current stage, this should be treated as an active issue on May 8
+Operational interpretation at the time of the original audit:
+- this was an actionable application/content integration problem, not scanner noise
+- the failure was on a public whitepaper detail route
+- because the same `500` reproduced on both then-current production and then-current stage, it should be treated as an active issue in the original May 8 snapshot
 
-### B. Live recheck after the clean cutoff
+Follow-up resolution update:
+- latest `origin/main` now includes commit `679fdd18ae8d013ff2f738c93df6fa3cf38b6587` (`fix: restore legacy State MDX component for whitepaper rendering (#339)`)
+- that commit restores the legacy `State` MDX component in `src/lib/publications/mdx/components.tsx`
+- the commit message also records a regression test for the whitepaper 10 MDX usage
+
+### B. Live recheck after the clean cutoff and later resolution update
 
 These checks were run after the clean sample cutoff, so they are not included in the production counts above.
 
-Live HTTP verification:
+Original live HTTP verification during the audit:
 - [production] `/whitepapers/10/querypie-devsecops-pipeline` -> `500`
 - [stage] `/whitepapers/10/querypie-devsecops-pipeline` -> `500`
 
-Raw production request-log result after those checks:
+Raw production request-log result after those original checks:
 - direct `500` query then showed `6` rows for the same path in the current-day window
 - at least one of those later rows was created by my manual production verification
 
-Interpretation:
+Interpretation of the original audit-time recheck:
 - the clean-sample count is still the right baseline for this page
-- the later raw rows confirm that the bug is still reproducible now, not just a past event earlier in the day
+- the later raw rows confirmed that the bug was still reproducible at that time, not just a past event earlier in the day
+
+Later follow-up verification after latest main moved to commit `679fdd18ae8d013ff2f738c93df6fa3cf38b6587`:
+- [production] `/whitepapers/10/querypie-devsecops-pipeline` -> `200`
+- [stage] `/whitepapers/10/querypie-devsecops-pipeline` -> `200`
+
+Interpretation of the latest follow-up:
+- the original May 8 runtime log finding remains historically valid
+- the specific whitepaper `500` no longer reproduces on the current production/stage surfaces checked in this update
 
 ### C. Direct `404` findings
 
@@ -240,14 +257,15 @@ Top visible `307` paths:
 
 How to read this set:
 - the visible `307` traffic is consistent with expected redirect handling and legacy-path normalization
-- the top-set does not show a broad redirect failure pattern similar to the active whitepaper `500`
+- the top-set does not show a broad redirect failure pattern similar to the earlier whitepaper `500`
 
 ## Practical conclusions
 
-1. May 8 has one clearly active production `500` issue
+1. The May 8 clean sample captured one clearly real production `500`, but that specific issue is now resolved
 - path: `/whitepapers/10/querypie-devsecops-pipeline`
-- root-cause signature: missing MDX component `State`
-- live production and stage checks both still reproduce the error
+- original root-cause signature: missing MDX component `State`
+- latest `origin/main` commit `679fdd18ae8d013ff2f738c93df6fa3cf38b6587` restores the missing component
+- live production and stage follow-up checks in this update both return `200`
 
 2. The May 8 production `404` set is not purely scanner noise
 - much of it is still probes and exploit traffic
@@ -264,10 +282,11 @@ How to read this set:
 
 ## Recommended next actions
 
-1. Treat `/whitepapers/10/querypie-devsecops-pipeline` as an active bug
-- inspect the whitepaper rendering path for missing MDX component provisioning
-- specifically verify how `<State>` is expected to be supplied for whitepaper MDX pages
-- check whether this file should be rewritten to avoid `State`, or whether the missing component should be registered in the current MDX component map
+1. Keep the whitepaper 10 `500` as a resolved May 8 incident record, not as an open bug on the current main branch
+- the original failure and runtime-log evidence are still useful historical context
+- the latest main-branch fix is commit `679fdd18ae8d013ff2f738c93df6fa3cf38b6587`
+- current follow-up verification in this update shows `200` on both production and stage for `/whitepapers/10/querypie-devsecops-pipeline`
+- the practical next step is monitoring for recurrence rather than reopening root-cause analysis
 
 2. Separate May 8 `404` follow-up into two buckets
 - low-priority scanner noise:
