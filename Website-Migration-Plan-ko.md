@@ -13,8 +13,8 @@
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-08 01:05:49 KST 시점 latest `origin/main`
-- 기준 SHA: `0d098245cc273e873bd9015e2ad150c7e14162b9`
+- 기준 snapshot: 2026-05-09 22:46:46 KST 시점 latest `origin/main`
+- 기준 SHA: `631930085c1c0c6b3af0d686165b46162df6b719`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -22,7 +22,7 @@
 
 ## 요약
 
-2026-05-07 22:41 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
+2026-05-09 22:46 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
 `/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page로 승격되었고, 각 detail route도 public canonical 경로로 노출됩니다.
 추가로 `/events` list도 latest main에서 canonical public route로 승격되었습니다. 반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed입니다. 또한 local news detail page는 sitemap/indexable surface로 승격되었습니다.
 
@@ -48,9 +48,10 @@
   - services: 3
   - company entrypoints: 2
   - legal entrypoints: 4
-- 이미 `/t/*` 아래에 준비된 preview/local-only migration entrypoint: 5개
+- 이미 `/t/*` 아래에 준비된 preview/local-only migration entrypoint: 6개
   - `/t/about-us`
   - `/t/certifications`
+  - `/t/cookie-preference`
   - `/t/services/aip`
   - `/t/services/acp`
   - `/t/services/fde`
@@ -85,6 +86,9 @@
   - `/events` list가 canonical public route로 승격되었습니다.
   - `src/app/events/page.tsx` 는 더 이상 `unblock` gate를 사용하지 않으며 upcoming/past event 구성으로 public list를 제공합니다.
   - preview-only `/t/events` route는 latest main에서 제거되었습니다.
+- Additional preview-only migration surfaces
+  - latest main에는 `/t/cookie-preference` preview route와 일부 AIP solution/service 하위 preview route가 추가되었습니다.
+  - 이는 migration completeness 자체를 바꾸지는 않지만, 남은 preview surface inventory에는 반영해야 합니다.
 - Preview-only resource routes 축소
   - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` 는 latest main에서 더 이상 존재하지 않습니다.
   - preview-only `/t/*` 잔여 범위는 company / services 중심으로 줄었습니다.
@@ -94,7 +98,7 @@
 
 ## Dashboard
 
-| 영역 | 2026-05-07 22:41 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
+| 영역 | 2026-05-09 22:46 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
 | --- | --- | --- | --- | --- | --- |
 | Top page | local public page | `/` | ready | 현재 상태 유지 | Done |
 | Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | 현재 상태 유지 | Done |
@@ -247,7 +251,7 @@ flowchart LR
 
 ## 실무적 해석
 
-질문이 "2026-05-07 22:41 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
+질문이 "2026-05-09 22:46 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
 
 답은 다음과 같습니다.
 - demo / publication / resources / events / contact / top / solutions 기준으로는 이전보다 더 가까워졌음
