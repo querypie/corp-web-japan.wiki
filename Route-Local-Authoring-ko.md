@@ -4,15 +4,17 @@
 
 이 문서는 `corp-web-japan`에서 말하는 `route-local authoring`의 의미를 다시 정리하고,
 `../corp-web-app` + `../corp-web-contents`가 현재 또는 과거에 제공해 온 일본 사이트용 웹페이지 가운데
-`corp-web-japan`으로 이관해야 하는 대상을 최신 기준으로 다시 도출하기 위한 기준 문서입니다.
+아직 `route-local authoring` 방식으로 이관해야 하는 비-MDX 페이지 범위를 최신 기준으로 다시 도출하기 위한 기준 문서입니다.
 
-이 문서의 기본 전제는 다음과 같습니다.
+이번 문서의 가장 중요한 범위 규칙은 다음과 같습니다.
 
-- 최종 목표는 `../corp-web-app`, `../corp-web-contents`가 제공하던 일본 웹사이트용 공개 페이지를 `corp-web-japan` 로컬 경로로 대체하는 것입니다.
-- 다만 모든 페이지가 같은 방식으로 이관되는 것은 아닙니다.
-- 정적 회사/서비스/정책 페이지는 보통 `route-local authoring` 패턴으로 옮깁니다.
-- 블로그/화이트페이퍼/뉴스/이벤트/데모/리소스 계열은 MDX 기반 리스트/디테일 구조로 옮깁니다.
-- API, sitemap, docs/wiki proxy, 내부 실험 페이지는 이 문서의 “웹페이지 이관 대상”에서 제외합니다.
+- blog, whitepaper, webinar 등 이미 동일한 MDX 문서 이관 패턴으로 처리되는 콘텐츠 계열은 이 문서의 대상에서 제외합니다.
+- news, use-cases, AIP demo, ACP demo, introduction deck, glossary, manuals처럼 이미 로컬 콘텐츠 레코드/MDX 구조로 관리되는 계열도 이 문서의 대상에서 제외합니다.
+- 이 문서는 “문서형 콘텐츠 이관”이 아니라, 아직 정적 페이지/서비스 페이지/정책 페이지로 남아 있는 비-MDX 웹페이지 이관 범위를 정리하는 문서입니다.
+
+즉, 이 문서의 질문은 다음 하나입니다.
+
+- `corp-web-japan`에서 아직 별도 정적 공개 페이지로 마무리해야 하는 일본 사이트용 비-MDX 페이지는 무엇인가?
 
 ## 기준 스냅샷
 
@@ -31,8 +33,8 @@
 - `src/components/sections/**`는 UI 구조, 스타일, 인터랙션, 클라이언트 동작을 담당한다.
 - 페이지별 거대한 copy registry, helper orchestrator, 데이터 blob 레이어는 점진적으로 줄인다.
 
-즉, 이 패턴은 “정적 페이지를 로컬 라우트 안에서 읽히게 만들기”에 관한 규칙입니다.
-블로그/화이트페이퍼/뉴스/이벤트/데모 같은 발행물 계열 전체를 이 패턴 하나로 설명하려고 하면 범위가 너무 넓어집니다.
+즉, 이 패턴은 “비-MDX 정적 페이지를 로컬 라우트 안에서 읽히게 만들기”에 관한 규칙입니다.
+발행물/리소스/데모 같은 문서형 콘텐츠 이관은 별도 MDX 체계로 이미 다뤄지고 있으므로, 여기서는 다루지 않습니다.
 
 ## 소스 도출 원칙
 
@@ -45,39 +47,23 @@
 3. `corp-web-japan`
    - 현재 이관 완료 여부, preview-only 여부, redirect-only 여부를 확인하는 타깃 소스
 
-## 전체 분류 요약
+## 명시적 제외 범위
 
-### A. route-local authoring의 직접 대상
+다음은 “이미 별도 MDX 문서 이관 체계로 관리되는 범위”로 간주하여 이 문서에서 제외합니다.
 
-다음 계열은 최종적으로 `corp-web-japan` 안의 공개 `page.tsx` 또는 그에 준하는 로컬 페이지로 대체되어야 하는 정적/회사/서비스/정책 페이지입니다.
-
-- 홈
-- 회사 소개
-- 인증/인증서
-- 쿠키 설정
-- 서비스 랜딩 (`AIP`, `ACP`, `FDE`)
-- AIP/ACP 하위 솔루션 상세 페이지
-- 약관/정책 페이지
-- 그 외 `corp-web-app`에만 남아 있는 공개성 페이지 (`plans`, `pricing`, `key-values` 등)
-
-### B. MDX/리소스 이관 대상
-
-다음 계열은 최종적으로 로컬 콘텐츠 시스템으로 이관되어야 하지만, 구현 방식은 route-local 정적 페이지보다는 “리스트 + 디테일 + 콘텐츠 레코드”에 가깝습니다.
-
-- 블로그
-- 화이트페이퍼
-- 뉴스
-- 이벤트
+- blog
+- whitepapers
+- webinars / events 문서형 콘텐츠
+- news
 - use-cases
 - AIP demo
 - ACP demo
 - introduction deck
 - glossary
 - manuals
+- resources hub
 
-### C. 비대상 또는 별도 판단 대상
-
-다음은 “공개 웹페이지 전체 이관” 문맥과 별도로 취급해야 합니다.
+또한 다음은 애초에 본 문서의 공개 웹페이지 이관 대상이 아닙니다.
 
 - `corp-web-app`의 API 라우트
 - `corp-web-app`의 sitemap, docs, wiki proxy, public file proxy
@@ -85,9 +71,34 @@
 - `corp-web-contents/pages/internal/**`
 - 운영/백오피스/임시 실험용 경로
 
-## 1. 정적/회사/서비스/정책 페이지 인벤토리
+## 전체 분류 요약
 
-이 표는 `route-local authoring`의 직접 관리 대상이 되는 페이지군을 정리한 것입니다.
+### A. route-local authoring의 직접 대상
+
+다음 계열은 최종적으로 `corp-web-japan` 안의 공개 `page.tsx` 또는 그에 준하는 로컬 페이지로 대체되어야 하는 비-MDX 정적/회사/서비스/정책 페이지입니다.
+
+- 홈
+- 회사 소개
+- 인증/인증서
+- 쿠키 설정
+- 문의
+- 서비스 랜딩 (`AIP`, `ACP`, `FDE`)
+- AIP/ACP 하위 솔루션 상세 페이지
+- 약관/정책 페이지
+- 그 외 `corp-web-app`에만 남아 있는 공개성 페이지 (`plans`, `pricing`, `key-values` 등)
+
+### B. 별도 scope decision이 필요한 공개 페이지
+
+다음은 소스에는 존재하지만, 정말로 `corp-web-japan`의 공개 로컬 페이지로 끝까지 대체할지 먼저 판단이 필요한 범위입니다.
+
+- versioned privacy policy 계열
+- terms-of-service 계열
+- `corp-web-app` 전용 공개 페이지 (`plans`, `key-values`, `pricing`)
+
+## 1. 비-MDX 정적/회사/서비스/정책 페이지 인벤토리
+
+이 표는 이번 문서에서 실제로 추적할 대상만 정리한 것입니다.
+즉, 이미 MDX 문서 이관 체계로 처리되는 가족은 의도적으로 넣지 않았습니다.
 
 | 소스 페이지군 | 소스 근거 | 현재 `corp-web-japan` 대응 | 현재 상태 | 최종 목표 / 메모 |
 | --- | --- | --- | --- | --- |
@@ -96,7 +107,6 @@
 | 인증 `/ja/company/certifications` | `corp-web-contents/pages/company/certifications` | preview [`/t/certifications`](https://stage.querypie.ai/t/certifications), public [`/certifications`](https://stage.querypie.ai/certifications) -> upstream redirect | partial | `/certifications` 공개 로컬화 필요 |
 | 쿠키 설정 `/ja/cookie-preference` | `corp-web-contents/pages/cookie-preference`, `corp-web-app` 동작 계약 | preview [`/t/cookie-preference`](https://stage.querypie.ai/t/cookie-preference), public [`/cookie-preference`](https://stage.querypie.ai/cookie-preference) -> upstream redirect | partial | 로컬 공개 승격 + app 동작 계약 유지 필요 |
 | 문의 `/ja/company/contact-us` | `corp-web-contents/pages/company/contact-us`, `corp-web-app/src/app/ja/company/contact-us/page.tsx` | [`/contact-us`](https://stage.querypie.ai/contact-us) | migrated | 이미 로컬 공개 페이지 + submit flow 보유 |
-| 뉴스 허브 `/ja/company/news` | `corp-web-contents/pages/company/news` | [`/news`](https://stage.querypie.ai/news) | migrated | 뉴스는 정적 페이지라기보다 MDX 발행물 허브로 이관 완료 |
 | AIP 서비스 메인 `/ja/solutions/aip` | `corp-web-contents/pages/solutions/aip` | preview [`/t/services/aip`](https://stage.querypie.ai/t/services/aip), public [`/services/aip`](https://stage.querypie.ai/services/aip) -> upstream redirect | partial | `/services/aip` 공개 로컬화 필요 |
 | ACP 서비스 메인 `/ja/solutions/acp` | `corp-web-contents/pages/solutions/acp` | preview [`/t/services/acp`](https://stage.querypie.ai/t/services/acp), public [`/services/acp`](https://stage.querypie.ai/services/acp) -> upstream redirect | partial | `/services/acp` 공개 로컬화 필요 |
 | FDE 서비스 `/ja/solutions/aip/fde-services` | `corp-web-contents/pages/solutions/aip/fde-services` | preview [`/t/services/fde`](https://stage.querypie.ai/t/services/fde), public [`/services/fde`](https://stage.querypie.ai/services/fde) -> upstream redirect | partial | `/services/fde` 공개 로컬화 필요 |
@@ -115,28 +125,9 @@
 | `corp-web-app` 전용 `/ja/key-values` | `corp-web-app/src/app/ja/key-values/page.tsx` | 대응 로컬 페이지 없음 | scope decision needed | 일본 사이트 범위에 포함할지 먼저 판단 필요 |
 | `corp-web-app` 전용 `/pricing` | `corp-web-app/src/app/pricing/page.tsx`, `corp-web-japan/src/app/pricing/calculator/page.tsx` | [`/pricing/calculator`](https://stage.querypie.ai/pricing/calculator) only | scope decision needed | 어떤 공개 가격/계산기 UX를 목표로 할지 별도 결정 필요 |
 
-## 2. 발행물 / 리소스 / 데모 이관 인벤토리
+## 2. route-local authoring 관점의 현재 우선순위
 
-이 표는 소스 콘텐츠 군과 현재 `corp-web-japan` 대응 상태를 요약한 것입니다.
-이들은 “모두 이관 대상”이지만, 구현의 중심은 route-local 정적 페이지가 아니라 MDX/레코드/리스트/디테일 구조입니다.
-
-| 콘텐츠 군 | `corp-web-contents` 기준 | 현재 `corp-web-japan` 대응 | 현재 상태 | 메모 |
-| --- | --- | --- | --- | --- |
-| 블로그 | `features/documentation/blog` 29개 | [`/blog`](https://stage.querypie.ai/blog) + [`/blog/:id/:slug`](https://stage.querypie.ai/blog) | migrated | 로컬 MDX 기반 |
-| 화이트페이퍼 | `features/documentation/white-paper` 30개 + download 3개 | [`/whitepapers`](https://stage.querypie.ai/whitepapers) + detail/download routes | migrated | 로컬 detail / gated download 구조 보유 |
-| 뉴스 | `company/news` 허브 + 로컬 MDX corpus | [`/news`](https://stage.querypie.ai/news) + detail | migrated | 외부 기사 direct open이 아니라 로컬 detail 우선 |
-| 이벤트 | `features/demo/webinars` 27개 | [`/events`](https://stage.querypie.ai/events) + detail | partial | detail/corpus는 존재하지만 list 공개 정책은 아직 gated 성격이 남아 있음 |
-| use-cases | `features/demo/use-cases` 29개 | [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases) + detail | migrated | 로컬 MDX 기반 |
-| AIP demo | `features/demo/aip-features` 1개 | [`/demo/aip`](https://stage.querypie.ai/demo/aip) + detail | migrated | 현재 corpus는 1개 |
-| ACP demo | `features/demo/acp-features` 26개 | [`/demo/acp`](https://stage.querypie.ai/demo/acp) + detail | migrated | 로컬 MDX 기반 |
-| introduction deck | `features/documentation` 계열에서 분리된 리소스 | [`/introduction-deck`](https://stage.querypie.ai/introduction-deck) + detail | migrated | 로컬 리소스 계열 |
-| glossary | `features/documentation/glossary-items` | [`/glossary`](https://stage.querypie.ai/glossary) + detail | migrated | 로컬 리소스 계열 |
-| manuals | 설치/문서 계열 일부 대체 | [`/manuals`](https://stage.querypie.ai/manuals) + detail | migrated | 로컬 리소스 계열 |
-| resources hub | 여러 리소스 군 집계 | [`/resources`](https://stage.querypie.ai/resources) | migrated | 로컬 허브 |
-
-## 3. route-local authoring 관점의 현재 우선순위
-
-정적/서비스/정책 페이지만 놓고 보면, 현재 가장 직접적인 작업 순서는 다음과 같습니다.
+이번 문서 범위만 놓고 보면, 현재 가장 직접적인 작업 순서는 다음과 같습니다.
 
 1. [`/t/services/aip`](https://stage.querypie.ai/t/services/aip) -> `/services/aip` 공개 승격
 2. [`/t/services/acp`](https://stage.querypie.ai/t/services/acp) -> `/services/acp` 공개 승격
@@ -149,43 +140,36 @@
 9. AIP/ACP integrations 및 ACP 하위 보안 페이지군 공개 로컬 페이지 신설
 10. EULA / privacy-policy / terms-of-service 로컬 법률 페이지 전략 확정
 
-## 4. 현재 route-local authoring의 좋은 기준점
+## 3. 현재 route-local authoring의 좋은 기준점
 
 다음 페이지들은 이미 `corp-web-japan` 안에서 비교적 좋은 기준점 역할을 합니다.
 
 - [`/`](https://stage.querypie.ai/)
 - [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
 - [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
+- [`/contact-us`](https://stage.querypie.ai/contact-us)
 
 이들은 “페이지에서 섹션 순서와 카피를 읽을 수 있어야 한다”는 원칙을 설명하는 레퍼런스로 쓰기에 적합합니다.
 반대로 preview-only 정적 페이지들은 아직 “소스는 이미 로컬로 옮겼지만 public canonical 승격이 남은 상태”로 보는 편이 정확합니다.
 
-## 5. 비대상 / 별도 추적 대상
+## 4. 이 문서에서 의도적으로 다루지 않는 것
 
-다음은 이번 문서의 “웹사이트 페이지 이관 목표”에서는 분리해서 보는 것이 맞습니다.
+다음 항목은 “중요하지 않다”는 뜻이 아니라, 이미 별도 이관 축으로 관리되고 있으므로 이 문서에서 제외한다는 뜻입니다.
 
-### `corp-web-app` 쪽 비대상
+- blog / whitepapers / news detail/list
+- webinar/event 문서형 게시물
+- use-cases
+- AIP demo / ACP demo
+- introduction deck / glossary / manuals / resources
 
-- `src/app/api/**`
-- `src/app/docs/**`
-- `src/app/wiki/**`
-- `src/app/public/[...pathname]/route.ts`
-- `src/app/*sitemap*`
-- `src/app/en/internal/**`
-
-### `corp-web-contents` 쪽 비대상
-
-- `pages/internal/**`
-- 운영/실험용 가이드성 문서
-- 루트 없는 내부 MDX 작성 가이드
+필요하면 이들은 publication/MDX migration 문서에서 별도로 관리해야 합니다.
 
 ## 핵심 결론
 
 요약하면 다음과 같습니다.
 
-1. `corp-web-contents`와 `corp-web-app`이 제공하던 일본 사이트용 공개 페이지군은 이미 `corp-web-japan`에서 상당 부분 흡수되었습니다.
-2. 발행물/리소스/데모 계열은 대체로 로컬화가 많이 진행되었습니다.
-3. 반면 정적 회사/서비스/정책 페이지는 아직 preview-only 또는 upstream redirect 상태가 많습니다.
-4. 따라서 현재 `Route-Local Authoring`의 핵심 남은 범위는 “새 static-page refactor 후보를 더 찾는 것”보다,
-   이미 preview 또는 redirect로 존재하는 정적 페이지군을 공개 로컬 canonical 페이지로 마무리하는 것입니다.
-5. 특히 `/about-us`, `/certifications`, `/cookie-preference`, `/services/aip`, `/services/acp`, `/services/fde`와 AIP/ACP 하위 솔루션 페이지군이 우선 정리 대상입니다.
+1. 동일한 MDX 형식으로 이미 이관되는 문서형 콘텐츠 계열은 이 문서의 대상이 아닙니다.
+2. 따라서 `Route-Local Authoring` 문서가 추적해야 할 실제 남은 범위는 비-MDX 정적/서비스/정책 페이지입니다.
+3. 이 기준으로 보면 현재 핵심 남은 범위는 company / services / legal / 일부 solution subpage 계열입니다.
+4. 특히 `/about-us`, `/certifications`, `/cookie-preference`, `/services/aip`, `/services/acp`, `/services/fde`와 AIP/ACP 하위 솔루션 페이지군이 우선 정리 대상입니다.
+5. 즉, 이 문서는 더 이상 blog, whitepaper, webinar 같은 문서형 이관 범위를 설명하는 페이지가 아니라, 그 밖에 남아 있는 비-MDX 공개 페이지 이관 범위를 정리하는 페이지여야 합니다.
