@@ -12,6 +12,7 @@
   - [CTA Inventory Shared CTAs](CTA-Inventory-Shared-CTAs)
 - Migration / Authoring
   - [Route Local Authoring](Route-Local-Authoring)
+  - [Route Local Authoring ko](Route-Local-Authoring-ko)
   - [Website Migration Plan](Website-Migration-Plan)
   - [Website Migration Plan ko](Website-Migration-Plan-ko)
   - [Website Migration Plan ja](Website-Migration-Plan-ja)
