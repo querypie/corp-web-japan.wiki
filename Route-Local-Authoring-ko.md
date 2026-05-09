@@ -8,8 +8,7 @@
 
 이번 문서의 가장 중요한 범위 규칙은 다음과 같습니다.
 
-- blog, whitepaper, webinar 등 이미 동일한 MDX 문서 이관 패턴으로 처리되는 콘텐츠 계열은 이 문서의 대상에서 제외합니다.
-- news, use-cases, AIP demo, ACP demo, introduction deck, glossary, manuals처럼 이미 로컬 콘텐츠 레코드/MDX 구조로 관리되는 계열도 이 문서의 대상에서 제외합니다.
+- blog, whitepaper, webinar, news, use-cases, AIP demo, ACP demo, introduction deck, glossary, manuals 등 이미 동일한 MDX 문서 이관 패턴 또는 로컬 콘텐츠 레코드/MDX 구조로 관리되는 콘텐츠 계열은 이 문서의 대상에서 제외합니다.
 - 이 문서는 “문서형 콘텐츠 이관”이 아니라, 아직 정적 페이지/서비스 페이지/정책 페이지로 남아 있는 비-MDX 웹페이지 이관 범위를 정리하는 문서입니다.
 
 즉, 이 문서의 질문은 다음 하나입니다.
