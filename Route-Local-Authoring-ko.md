@@ -32,7 +32,7 @@
 
 ## 기준 스냅샷
 
-- `corp-web-japan` latest `origin/main`: `60bda6485cfd6d9a47e0a4c3d3257c1f2d26c1ce`
+- `corp-web-japan` latest `origin/main`: `6fbe6601f3448e17fa7f274a8acd5be9f5c2391d`
 - `corp-web-app` latest `origin/main`: `969331880acb79a5282124e86c8c841a1ffdb357`
 - `corp-web-contents` latest `origin/main`: `5d426a02e86cbc55f99dcfb7e8710789898c5340`
 - 기준 확인 URL: [https://stage.querypie.ai/](https://stage.querypie.ai/)
@@ -81,6 +81,9 @@ publication/list/detail 체계는 별도 문서와 별도 skill/loader 체계로
 - [`/t/certifications`](https://stage.querypie.ai/t/certifications)
 - [`/t/cookie-preference`](https://stage.querypie.ai/t/cookie-preference)
 - [`/t/privacy-policy`](https://stage.querypie.ai/t/privacy-policy)
+- [`/t/eula`](https://stage.querypie.ai/t/eula)
+- [`/t/terms-of-service`](https://stage.querypie.ai/t/terms-of-service)
+- [`/t/plans`](https://stage.querypie.ai/t/plans)
 - [`/t/services/aip`](https://stage.querypie.ai/t/services/aip)
 - [`/t/services/acp`](https://stage.querypie.ai/t/services/acp)
 - [`/t/services/fde`](https://stage.querypie.ai/t/services/fde)
@@ -89,21 +92,17 @@ publication/list/detail 체계는 별도 문서와 별도 skill/loader 체계로
 - [`/t/solutions/aip/mcp-gateway`](https://stage.querypie.ai/t/solutions/aip/mcp-gateway)
 - [`/t/solutions/aip/fde-services`](https://stage.querypie.ai/t/solutions/aip/fde-services)
 
-위 페이지들은 이미 로컬 `page.tsx` 구현이 존재하지만, 대응 public 경로는 아직 upstream redirect인 경우가 대부분입니다.
+위 페이지들은 이미 로컬 `page.tsx` 구현이 존재하지만, 대응 public 경로는 아직 upstream redirect이거나 공개 canonical 미정 상태입니다.
 
-### 최신 main에서 달라진 점
+### 최신 main에서 새로 반영해야 하는 점
 
-이전 문서 기준으로는 다음 항목들이 과소평가되거나 잘못 분류되어 있었습니다.
+직전 문서 이후 latest main에서 다음 변화가 있었습니다.
 
-- privacy-policy는 더 이상 "scope decision only"가 아닙니다.
-  - latest main에는 [`/t/privacy-policy`](https://stage.querypie.ai/t/privacy-policy)와 versioned preview인 [`/t/privacy-policy/:slug`](https://stage.querypie.ai/t/privacy-policy/2026-01-15)이 있으며,
-    로컬 `src/content/privacy-policy/*.mdx` 17개 버전을 이미 보유합니다.
-- AIP integrations는 더 이상 "redirect only"가 아닙니다.
-  - latest main에는 [`/t/services/aip/integrations`](https://stage.querypie.ai/t/services/aip/integrations) preview 구현이 이미 있습니다.
-- FDE는 preview 구현이 2개입니다.
-  - [`/t/services/fde`](https://stage.querypie.ai/t/services/fde)
-  - [`/t/solutions/aip/fde-services`](https://stage.querypie.ai/t/solutions/aip/fde-services)
-  - public 승격 전에 어떤 canonical 구조를 최종 채택할지 정리해야 합니다.
+- `privacy-policy`는 기존처럼 preview + versioned local content를 유지하며, 관련 local content/loader가 계속 정리되었습니다.
+- [`/t/eula`](https://stage.querypie.ai/t/eula) preview가 새로 생겼습니다.
+- [`/t/terms-of-service`](https://stage.querypie.ai/t/terms-of-service) preview가 새로 생겼습니다.
+- [`/t/plans`](https://stage.querypie.ai/t/plans) preview가 새로 생겼습니다.
+- 따라서 `eula`, `terms-of-service`, `plans`는 더 이상 단순 "not yet migrated" 또는 "scope decision only"만으로 적는 것이 부정확합니다.
 
 ## 명시적 제외 범위
 
@@ -150,12 +149,12 @@ publication/list/detail 체계는 별도 문서와 별도 skill/loader 체계로
 | ACP 하위 `/ja/solutions/acp/system-access-controller` | `corp-web-contents/pages/solutions/acp/system-access-controller` | public [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller) -> upstream redirect | not yet migrated | 첫 로컬 page 구현 필요 |
 | ACP 하위 `/ja/solutions/acp/web-access-controller` | `corp-web-contents/pages/solutions/acp/web-access-controller` | public [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller) -> upstream redirect | not yet migrated | 첫 로컬 page 구현 필요 |
 | ACP 하위 `/ja/solutions/acp/integrations` | `corp-web-contents/pages/solutions/acp/integrations` | 대응 로컬 preview/public page 없음 | not yet migrated | route 설계부터 필요 |
-| EULA `/ja/eula` | `corp-web-contents/pages/eula` | [`/eula`](https://stage.querypie.ai/eula) -> upstream redirect | not yet migrated | 로컬 법률 페이지 구현 필요 |
-| 개인정보처리방침 `/ja/privacy-policy` 계열 | `corp-web-contents/pages/privacy-policy-*`, local `src/content/privacy-policy/*.mdx` | preview [`/t/privacy-policy`](https://stage.querypie.ai/t/privacy-policy) + versioned preview routes, public [`/privacy-policy`](https://stage.querypie.ai/privacy-policy) -> upstream redirect | partial | content migration은 상당 부분 완료, 남은 과제는 public rollout |
-| 이용약관 `/ja/terms-of-service` 계열 | `corp-web-contents/pages/terms-of-service-ja` 및 타 locale 버전 | [`/terms-of-service`](https://stage.querypie.ai/terms-of-service) -> upstream redirect | not yet migrated | 로컬 문서 모델/공개 전략부터 필요 |
-| `corp-web-app` 전용 `/ja/plans` | `corp-web-app/src/app/ja/plans/page.tsx` | 대응 로컬 page 없음 | scope decision needed | 일본 사이트 범위에 실제 포함할지 먼저 결정 |
+| EULA `/ja/eula` | `corp-web-contents/pages/eula` | preview [`/t/eula`](https://stage.querypie.ai/t/eula), public [`/eula`](https://stage.querypie.ai/eula) -> upstream redirect | partial | preview를 기반으로 `/eula` 공개 로컬화 |
+| 개인정보처리방침 `/ja/privacy-policy` 계열 | `corp-web-contents/pages/privacy-policy-*`, local `src/content/privacy-policy/*.mdx` | preview [`/t/privacy-policy`](https://stage.querypie.ai/t/privacy-policy) + versioned preview routes, public [`/privacy-policy`](https://stage.querypie.ai/privacy-policy) -> upstream redirect | partial | content migration은 진행 중이며, 남은 핵심 과제는 public rollout |
+| 이용약관 `/ja/terms-of-service` 계열 | `corp-web-contents/pages/terms-of-service-ja` 및 타 locale 버전 | preview [`/t/terms-of-service`](https://stage.querypie.ai/t/terms-of-service), public [`/terms-of-service`](https://stage.querypie.ai/terms-of-service) -> upstream redirect | partial | preview를 기반으로 공개 canonical 승격 |
+| `corp-web-app` 전용 `/ja/plans` | `corp-web-app/src/app/ja/plans/page.tsx` | preview [`/t/plans`](https://stage.querypie.ai/t/plans), public canonical 없음 | partial | 일본 사이트에서 공개 pricing/plans 경로로 승격할지 결정 |
 | `corp-web-app` 전용 `/ja/key-values` | `corp-web-app/src/app/ja/key-values/page.tsx` | 대응 로컬 page 없음 | scope decision needed | 일본 사이트 범위에 실제 포함할지 먼저 결정 |
-| pricing 계열 | `corp-web-app/src/app/pricing/page.tsx`, `corp-web-japan/src/app/pricing/calculator/page.tsx` | `corp-web-japan`의 `/pricing/calculator`는 `notFound()` helper 상태 | scope decision needed | 공개 pricing UX 자체를 로컬로 가질지부터 결정 |
+| pricing 계열 | `corp-web-app/src/app/pricing/page.tsx`, `corp-web-japan/src/app/pricing/calculator/page.tsx` | `corp-web-japan`의 `/pricing/calculator`는 `notFound()` helper 상태 | scope decision needed | `/t/plans`와 별개로 공개 pricing UX를 로컬로 가질지 결정 |
 
 ## 현재 우선순위
 
@@ -169,18 +168,18 @@ latest main 기준으로 보면, 실제 남은 작업 우선순위는 다음과 
    - `/services/acp`
    - `/services/fde`
    - `/privacy-policy`
+   - `/eula`
+   - `/terms-of-service`
 2. AIP 하위 preview 구현을 public canonical로 정리
    - `/t/solutions/aip/usage-based-llm`
    - `/t/solutions/aip/mcp-gateway`
    - `/t/services/aip/integrations`
 3. ACP 하위 보안/통합 페이지군의 첫 로컬 구현 시작
-4. 아직 redirect-only인 법률 페이지 정리
-   - `/eula`
-   - `/terms-of-service`
-5. `corp-web-app`에만 남아 있는 공개성 페이지의 범위 여부 결정
-   - `/ja/plans`
+4. 새 preview가 생긴 pricing/plans 계열의 공개 전략 정리
+   - `/t/plans`
+   - `/pricing` 또는 `/plans` 계열 공개 canonical 여부
+5. 아직 로컬 page가 없는 `corp-web-app` 공개성 페이지 범위 여부 결정
    - `/ja/key-values`
-   - pricing 계열
 
 ## route-local authoring의 현재 좋은 기준점
 
@@ -212,6 +211,6 @@ latest main 기준으로 보면, 실제 남은 작업 우선순위는 다음과 
 
 1. `Route-Local Authoring` 문서는 더 이상 문서형 콘텐츠 migration 범위를 설명하는 문서가 아닙니다.
 2. latest main 기준으로 이 문서가 추적해야 할 실제 범위는 비-MDX 정적 / 서비스 / 정책 페이지입니다.
-3. privacy-policy는 이미 로컬 preview + local content를 보유하므로, 이전처럼 scope decision 대상만으로 볼 수 없습니다.
-4. AIP integrations와 FDE도 latest main에서 preview 구현이 이미 존재하므로, 문서는 이 상태를 반영해야 합니다.
-5. 현재 가장 직접적인 남은 일은 preview가 있는 페이지들을 public canonical로 승격하고, 아직 로컬 구현이 없는 ACP 하위 페이지와 법률 페이지를 채우는 것입니다.
+3. `privacy-policy`는 이미 로컬 preview + local content를 보유하고 있고, `eula`, `terms-of-service`, `plans`도 이제 preview 구현이 존재합니다.
+4. 따라서 법률/가격 계열도 이전처럼 단순 미구현으로 적기보다, preview 존재 여부와 public rollout 남은 범위를 구분해서 써야 합니다.
+5. 현재 가장 직접적인 남은 일은 preview가 있는 페이지들을 public canonical로 승격하고, 아직 로컬 구현이 없는 ACP 하위 페이지와 `key-values` 같은 잔여 공개 페이지 범위를 정리하는 것입니다.
