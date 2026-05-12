@@ -13,8 +13,8 @@
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-12 15:34:58 KST 시점 latest `origin/main`
-- 기준 SHA: `02c1f96fba92b8c1ec43c31a241c815ab607b950`
+- 기준 snapshot: 2026-05-12 22:44:02 KST 시점 latest `origin/main`
+- 기준 SHA: `28334e21e16a1a600dae0c6f4d1bfe6e8b6eaa8e`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -22,7 +22,7 @@
 
 ## 요약
 
-2026-05-09 22:46 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
+2026-05-12 22:44 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
 `/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page로 승격되었고, 각 detail route도 public canonical 경로로 노출됩니다.
 추가로 `/events` list도 latest main에서 canonical public route로 승격되었습니다. 반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed입니다. 또한 local news detail page는 sitemap/indexable surface로 승격되었습니다.
 
@@ -98,7 +98,7 @@
 
 ## Dashboard
 
-| 영역 | 2026-05-09 22:46 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
+| 영역 | 2026-05-12 22:44 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
 | --- | --- | --- | --- | --- | --- |
 | Top page | local public page | `/` | ready | 현재 상태 유지 | Done |
 | Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | 현재 상태 유지 | Done |
@@ -251,7 +251,7 @@ flowchart LR
 
 ## 실무적 해석
 
-질문이 "2026-05-09 22:46 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
+질문이 "2026-05-12 22:44 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
 
 답은 다음과 같습니다.
 - demo / publication / resources / events / contact / top / solutions 기준으로는 이전보다 더 가까워졌음
