@@ -32,7 +32,8 @@
 
 ## 기준 스냅샷
 
-- `corp-web-japan` latest `origin/main`: `6fbe6601f3448e17fa7f274a8acd5be9f5c2391d`
+- `corp-web-japan` latest `origin/main`: `5bcbc929e1210fdab205d2a0d8f5a6489534abc1`
+- `corp-web-japan` 기준 commit time: `2026-05-13 13:05:46 +0900`
 - `corp-web-app` latest `origin/main`: `969331880acb79a5282124e86c8c841a1ffdb357`
 - `corp-web-contents` latest `origin/main`: `5d426a02e86cbc55f99dcfb7e8710789898c5340`
 - 기준 확인 URL: [https://stage.querypie.ai/](https://stage.querypie.ai/)
@@ -74,6 +75,7 @@ publication/list/detail 체계는 별도 문서와 별도 skill/loader 체계로
 
 이 네 경로는 현재 `corp-web-japan`에서 공개 로컬 페이지로 동작하는 대표 기준점입니다.
 특히 `/contact-us`는 단순 redirect가 아니라 로컬 page + submit route를 이미 보유합니다.
+또한 latest main에서는 top page가 `src/content/home.ts` 의존성을 제거해, route-local authoring의 기준점으로 더 강해졌습니다.
 
 ### preview 구현은 있으나 public canonical 승격이 남은 페이지군
 
@@ -102,6 +104,10 @@ publication/list/detail 체계는 별도 문서와 별도 skill/loader 체계로
 - [`/t/eula`](https://stage.querypie.ai/t/eula) preview가 새로 생겼습니다.
 - [`/t/terms-of-service`](https://stage.querypie.ai/t/terms-of-service) preview가 새로 생겼습니다.
 - [`/t/plans`](https://stage.querypie.ai/t/plans) preview가 새로 생겼습니다.
+- `src/content/home.ts`가 latest main에서 제거되어, top page는 이제 `page.tsx`가 copy/composition을 더 직접 소유하는 기준점이 되었습니다.
+- `docs/static-page-route-local-authoring.md`와 `docs/code-location-conventions.md`도 현재 route-local authoring 원칙에 맞게 갱신되었습니다.
+- 여러 preview/static 페이지의 section 구현이 `src/components/sections/<family>/...` 디렉터리 구조로 정리되었지만, 이 문서의 public/preview 인벤토리 판정 자체는 크게 바뀌지 않았습니다.
+- legacy `/posts/**` route는 latest main에서 제거되었습니다. 이는 이 문서의 대상 public non-MDX 페이지군에는 포함되지 않지만, 더 이상 남은 공개 이관 후보처럼 취급하면 안 됩니다.
 - 따라서 `eula`, `terms-of-service`, `plans`는 더 이상 단순 "not yet migrated" 또는 "scope decision only"만으로 적는 것이 부정확합니다.
 
 ## 명시적 제외 범위
