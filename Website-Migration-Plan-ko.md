@@ -4,58 +4,61 @@
 
 이 페이지는 현재 `https://www.querypie.com/ja` 웹사이트를 `corp-web-japan`으로 대체하기 위한 migration dashboard입니다.
 
-빠르게 현황을 파악할 수 있도록 다음을 중심으로 정리합니다.
-- 현재 `corp-web-japan`이 이미 local public surface로 소유한 범위
-- public surface는 존재하지만 아직 기존 사이트를 완전히 대체하지 못한 범위
-- 여전히 `querypie.com/ja` 의존성이 남아 있는 범위
-- latest `origin/main` 기준으로 다음 우선순위를 어디에 둬야 하는지
+판정 기준은 단순한 콘텐츠 양이 아니라, 기존 `querypie.com/ja`의 public content/functionality가 `corp-web-japan`의 local public route로 실제 대체되었는지입니다.
 
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-13 13:01:13 KST 시점 latest `origin/main`
-- 기준 SHA: `069503a001669c9b13a98e10f2cc2db5e6f79e71`
+- 기준 snapshot: 2026-05-17 01:30:49 KST에 확인한 latest `origin/main`
+- 기준 SHA: `ec651e16a2ea65978023bc415645ebedbc65a479`
+- 기준 commit time: `2026-05-17 00:57:53 KST`
+- 기준 commit title: `feat: publish ACP platform pages (#559)`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
-이 문서는 오래된 기획 문서가 아니라, 위 기준 SHA 시점의 실제 repository 구현 상태를 기준으로 작성합니다.
+이 문서는 오래된 기획 문서나 README의 stale 문구가 아니라, 위 SHA 시점의 실제 route/content/sitemap 구현 상태를 기준으로 작성합니다.
 
-## 요약
+## 핵심 결론
 
-2026-05-13 13:01 KST 기준 latest `main`에서 이 사이트는 더 이상 resource 계열이 preview/redirect 중심인 상태가 아닙니다.
-`/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page로 승격되었고, 각 detail route도 public canonical 경로로 노출됩니다.
-추가로 `/events` list도 latest main에서 canonical public route로 승격되었습니다. 반면 services / company / legal 계열 top-level entrypoint는 여전히 redirect-backed입니다. 또한 local news detail page는 sitemap/indexable surface로 승격되었습니다.
+latest `main` 기준으로 replacement readiness는 이전 문서보다 크게 전진했습니다.
 
-한눈에 보는 readiness:
+- company pages, legal/policy pages, AIP/ACP/FDE platform-service pages가 public local route로 승격되었습니다.
+- resource, publication, demo, event 계열은 이미 local public list/detail 체계를 갖추고 있습니다.
+- 현재 남은 migration blocker는 더 좁아졌습니다.
+  - ACP child pages 4개는 preview page가 있지만 public `/platform/security/*` route가 아직 upstream `querypie.com/ja`로 redirect됩니다.
+  - `/services/aip`와 `/platform/ai/aihub`는 아직 upstream AIP page로 redirect됩니다.
+  - pricing/plans와 key-values는 public replacement 범위에 포함할지 scope decision이 필요합니다.
 
-- `corp-web-japan`이 이미 local로 소유한 public entrypoint: 15개
+즉, 현재는 “사이트 대부분의 public surface가 local로 이동했고, 남은 작업은 일부 platform/security alias와 pricing/key-values scope 결정” 단계입니다.
+
+## Readiness at a glance
+
+- `corp-web-japan`이 이미 local로 소유한 주요 public entrypoint: 28개
   - `/`
-  - `/solutions/ai-crew`
-  - `/solutions/ai-dashi`
-  - `/blog`
-  - `/whitepapers`
-  - `/news`
-  - `/resources`
-  - `/events`
-  - `/introduction-deck`
-  - `/glossary`
-  - `/manuals`
+  - `/solutions/ai-crew`, `/solutions/ai-dashi`
+  - `/blog`, `/whitepapers`, `/news`, `/resources`, `/events`
+  - `/introduction-deck`, `/glossary`, `/manuals`
+  - `/use-cases`, `/demo/aip`, `/demo/acp`
   - `/contact-us`
-  - `/demo/use-cases`
-  - `/demo/aip`
-  - `/demo/acp`
-- 여전히 `querypie.com/ja` 에 의존하는 public redirect-backed entrypoint: 9개
-  - services: 3
-  - company entrypoints: 2
-  - legal entrypoints: 4
-- 이미 `/t/*` 아래에 준비된 preview/local-only migration entrypoint: 6개
-  - `/t/about-us`
-  - `/t/certifications`
-  - `/t/cookie-preference`
-  - `/t/services/aip`
-  - `/t/services/acp`
-  - `/t/services/fde`
-- 이미 구현된 local/public detail-route family: 10개
+  - `/about-us`, `/certifications`
+  - `/cookie-preference`, `/eula`, `/privacy-policy`, `/terms-of-service`
+  - `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`
+  - `/platforms/acp`, `/platforms/acp/integrations`
+  - `/services/fde`
+- 여전히 upstream `querypie.com/ja`로 redirect되는 public route: 6개
+  - `/services/aip`
+  - `/platform/ai/aihub`
+  - `/platform/security/database-access-controller`
+  - `/platform/security/kubernetes-access-controller`
+  - `/platform/security/system-access-controller`
+  - `/platform/security/web-access-controller`
+- 아직 `/t/*` 아래에 남아 있는 preview/local-only entrypoint: 7개
+  - `/t/platforms/acp/database-access-controller`
+  - `/t/platforms/acp/kubernetes-access-controller`
+  - `/t/platforms/acp/system-access-controller`
+  - `/t/platforms/acp/web-access-controller`
+  - `/t/plans`, `/t/plans/aip`, `/t/plans/acp`
+- 이미 구현된 local/public detail-route family: 11개
   - `/blog/:id/:slug`
   - `/whitepapers/:id/:slug`
   - `/news/:id/:slug`
@@ -66,259 +69,203 @@
   - `/introduction-deck/:id/:slug`
   - `/glossary/:id/:slug`
   - `/manuals/:id/:slug`
+  - `/privacy-policy/:slug`
 
-핵심 결론:
-- 이전 문서 기준의 핵심 blocker였던 resource hub rollout은 이미 latest main에서 상당 부분 해소되었습니다.
-- 현재 가장 큰 blocker는 services / company rollout입니다.
-- publications 쪽은 blog / whitepapers / news가 모두 local public list를 가지고 있고, resources 4종도 public canonical route로 올라왔습니다.
-- replacement를 가장 빠르게 진전시키는 방법은 `/t/*` 아래에 남아 있는 services / company preview를 public canonical route로 승격하는 것입니다.
+## 이번 latest main에서 이전 문서 대비 달라진 점
 
-## 이번 latest main에서 이전 기준 대비 달라진 점
-
-- Resource public rollout
-  - `/resources`, `/introduction-deck`, `/glossary`, `/manuals` 가 모두 public canonical page가 되었습니다.
-  - 각 family의 detail route도 `/introduction-deck/:id/:slug`, `/glossary/:id/:slug`, `/manuals/:id/:slug` 형태의 public canonical 경로로 승격되었습니다.
-  - `src/app/sitemap.ts`에도 resource list/detail route가 반영되었습니다.
-- News detail indexing rollout
-  - redirect 대상이 아닌 local news detail route가 sitemap에 포함되기 시작했습니다.
-  - `src/app/news/[id]/[slug]/page.tsx` metadata도 `robots.index = true`, `robots.follow = true`로 바뀌었습니다.
-- Events public rollout
-  - `/events` list가 canonical public route로 승격되었습니다.
-  - `src/app/events/page.tsx` 는 더 이상 `unblock` gate를 사용하지 않으며 upcoming/past event 구성으로 public list를 제공합니다.
-  - preview-only `/t/events` route는 latest main에서 제거되었습니다.
-  - 이번 latest main 기준 event MDX corpus는 27개로 1개 증가했습니다.
-- Additional preview-only migration surfaces
-  - latest main에는 `/t/cookie-preference` preview route와 일부 AIP solution/service 하위 preview route가 추가되었습니다.
-  - 이는 migration completeness 자체를 바꾸지는 않지만, 남은 preview surface inventory에는 반영해야 합니다.
-- Preview-only resource routes 축소
-  - `/t/resources`, `/t/introduction-deck`, `/t/glossary`, `/t/manuals` 는 latest main에서 더 이상 존재하지 않습니다.
-  - preview-only `/t/*` 잔여 범위는 company / services 중심으로 줄었습니다.
-- Content file naming normalization
-  - blog / news / whitepapers / use-cases / demos / events MDX 파일명이 numeric-only에서 `id-slug` 기반으로 정규화되었습니다.
-  - 이는 ownership 범위를 바꾸는 변화라기보다 content storage 정리 성격의 변화입니다.
+- Company rollout 완료
+  - `/about-us`, `/certifications`가 public local `page.tsx` route입니다.
+- Legal / policy rollout 완료
+  - `/cookie-preference`, `/eula`, `/privacy-policy`, `/privacy-policy/:slug`, `/terms-of-service`가 public local route입니다.
+  - `/eula`와 `/terms-of-service`는 route-adjacent `content.mdx`를 사용합니다.
+  - `/privacy-policy`는 `src/content/privacy-policy/*.mdx` version records를 사용합니다.
+- Platform/service rollout 대폭 진전
+  - `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`가 public local route입니다.
+  - `/platforms/acp`, `/platforms/acp/integrations`가 public local route입니다.
+  - `/services/fde`가 public local route입니다.
+  - `/services/acp`, `/platform/ai/aip`, `/platform/ai/aip/fde-services`, `/platform/ai/aip/usage-based-llm`, `/platform/ai/aip/mcp-gateway`는 local canonical route로 redirect됩니다.
+- 남은 upstream redirect 범위 축소
+  - `/services/aip`와 `/platform/ai/aihub`는 아직 upstream AIP page로 redirect됩니다.
+  - ACP child public routes인 `/platform/security/*` 4개는 아직 upstream ACP solution pages로 redirect됩니다.
+- Preview `/t/*` 범위 축소
+  - 남은 `/t/*` public-rollout 후보는 ACP child pages 4개와 plans/pricing preview 3개입니다.
 
 ## Dashboard
 
-| 영역 | 2026-05-13 13:01 KST 기준 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
+| 영역 | latest main의 public 상태 | 기준 근거 | Replacement readiness | 다음 액션 | 우선순위 |
 | --- | --- | --- | --- | --- | --- |
-| Top page | local public page | `/` | ready | 현재 상태 유지 | Done |
-| Solutions | local public pages | `/solutions/ai-crew`, `/solutions/ai-dashi` | ready | 현재 상태 유지 | Done |
-| Contact | local public page + local submit flow | `/contact-us`, `/contact-us/submit` | ready | 현재 상태 유지 | Done |
-| Blog | local public list + local detail family | MDX 29개, hidden/redirect policy 포함 | migrated | 현재 상태 유지 | Done |
-| Whitepapers | local public list + local detail family | MDX 30개, hidden/redirect/gated policy 포함 | migrated | 현재 상태 유지 | Done |
-| News | local public list + local detail family | MDX 14개, latest main 기준 redirect record 0개, local detail sitemap 포함 | migrated | 현재 상태 유지 | Done |
-| Resources hub | local public list | `/resources` local public | migrated | 현재 상태 유지 | Done |
-| Introduction deck | local public list + local detail family | MDX 2개, `/introduction-deck` public canonical | migrated | 현재 상태 유지 | Done |
-| Glossary | local public list + local detail family | MDX 1개, `/glossary` public canonical | migrated | 현재 상태 유지 | Done |
-| Manuals | local public list + local detail family | MDX 7개, `/manuals` public canonical | migrated | 현재 상태 유지 | Done |
-| Use cases | local public list + local detail family | MDX 29개, `/demo/use-cases` local public, detail은 `/use-cases/:id/:slug` | migrated | 현재 상태 유지 | Done |
-| AIP demos | local public list + local detail family | `/demo/aip` local public, detail은 `/demo/aip/:id/:slug` | migrated | 현재 상태 유지 | Done |
-| ACP demos | local public list + local detail family | MDX 26개, `/demo/acp` local public | migrated | 현재 상태 유지 | Done |
-| Events | local public list + local detail family | MDX 27개, `/events` public canonical | migrated | 현재 상태 유지 | Done |
-| Services | public routes는 아직 redirect, preview pages 존재 | `/services/aip`, `/services/acp`, `/services/fde` redirect; `/t/services/*` 존재 | not yet migrated | preview pages를 public routes로 승격 | P0 |
-| Company | public routes는 아직 redirect, preview pages 존재 | `/about-us`, `/certifications` redirect; `/t/about-us`, `/t/certifications` 존재 | not yet migrated | preview pages를 public routes로 승격 | P0 |
-| Legal | redirect-only | `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` | scope decision needed | replacement 범위에 local legal pages 포함 여부 결정 | P2 |
+| Top page | local public page | [`/`](https://stage.querypie.ai/) | ready | 현재 상태 유지 | Done |
+| Solutions | local public pages | [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew), [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi) | ready | 현재 상태 유지 | Done |
+| Contact | local public page + local submit flow | [`/contact-us`](https://stage.querypie.ai/contact-us), `/contact-us/submit` | ready | 현재 상태 유지 | Done |
+| Company | local public pages | [`/about-us`](https://stage.querypie.ai/about-us), [`/certifications`](https://stage.querypie.ai/certifications) | migrated | 현재 상태 유지 | Done |
+| Legal / policy | local public pages | [`/cookie-preference`](https://stage.querypie.ai/cookie-preference), [`/eula`](https://stage.querypie.ai/eula), [`/privacy-policy`](https://stage.querypie.ai/privacy-policy), [`/terms-of-service`](https://stage.querypie.ai/terms-of-service) | migrated | sitemap/indexing policy만 별도 확인 | Done / follow-up |
+| Blog | local public list + local detail family | MDX 29개, hidden 3개, redirect record 3개 | migrated | intentional hidden/redirect policy 유지 | Done |
+| Whitepapers | local public list + local detail/download flow | MDX 30개, hidden 1개, redirect record 1개, gated 2개 | migrated | gating policy 유지 | Done |
+| News | local public list + local detail family | MDX 14개, redirect record 0개 | migrated | 현재 상태 유지 | Done |
+| Resources hub | local public list | [`/resources`](https://stage.querypie.ai/resources) | migrated | 현재 상태 유지 | Done |
+| Introduction deck | local public list + local detail family | MDX 2개, gated 2개 | migrated | gating policy 유지 | Done |
+| Glossary | local public list + local detail family | MDX 1개 | migrated | 현재 상태 유지 | Done |
+| Manuals | local public list + local detail family | MDX 7개 | migrated | 현재 상태 유지 | Done |
+| Use cases | local public list + local detail family | MDX 29개, [`/use-cases`](https://stage.querypie.ai/use-cases) | migrated | legacy `/demo/use-cases` redirect 유지 | Done |
+| AIP demos | local public list + local detail family | MDX 1개, [`/demo/aip`](https://stage.querypie.ai/demo/aip) | migrated | 현재 상태 유지 | Done |
+| ACP demos | local public list + local detail family | MDX 26개, [`/demo/acp`](https://stage.querypie.ai/demo/acp) | migrated | 현재 상태 유지 | Done |
+| Events | local public list + local detail family | MDX 27개, hidden/redirect record 4개 | migrated | intentional redirect records 유지 | Done |
+| AIP platform | local public pages, one upstream alias remains | [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations); `/services/aip` upstream redirect | mostly migrated | `/services/aip` alias 정책 결정 | P0 / policy |
+| ACP platform | landing/integrations local; child pages partial | [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations); `/platform/security/*` upstream redirect | partial | ACP child pages public rollout 결정 | P0 |
+| FDE service | local public page | [`/services/fde`](https://stage.querypie.ai/services/fde) | migrated | 현재 상태 유지 | Done |
+| Plans / pricing | preview only | [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp); `/pricing/calculator`는 `notFound()` | scope decision needed | public pricing/plans route 전략 결정 | P1 |
+| Key values | local 대응 page 없음 | latest main에서 전용 route 없음 | scope decision needed | 일본 사이트 범위 포함 여부 결정 | P2 |
 
 ## Family별 상세 상태
 
-### 완료 또는 거의 완료
+### 완료된 public local surfaces
 
 - [`/`](https://stage.querypie.ai/)
   - local public top page
-- [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
-  - local public page
-- [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
-  - local public page
+- [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew), [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
+  - local public solution pages
 - [`/contact-us`](https://stage.querypie.ai/contact-us)
-  - local public page
-  - local submit flow 존재
-- [`/blog`](https://stage.querypie.ai/blog)
-  - local public list
-  - local detail family: `/blog/:id/:slug`
-  - 기준 시점 MDX 29개
-  - hidden 3개, redirect record 3개
-- [`/whitepapers`](https://stage.querypie.ai/whitepapers)
-  - local public list
-  - local detail family: `/whitepapers/:id/:slug`
-  - 기준 시점 MDX 30개
-  - hidden 1개, redirect record 1개, gated 2개
-- [`/news`](https://stage.querypie.ai/news)
-  - local public list
-  - local detail family: `/news/:id/:slug`
-  - 기준 시점 MDX 14개
-  - latest main 기준 redirect record 없음
-  - latest main 기준 non-redirect local detail route가 sitemap에 포함됨
-- [`/resources`](https://stage.querypie.ai/resources)
-  - local public list
-  - resources hub가 public canonical route로 승격됨
-- [`/introduction-deck`](https://stage.querypie.ai/introduction-deck)
-  - local public list
-  - local detail family: `/introduction-deck/:id/:slug`
-  - 기준 시점 local MDX 2개
-- [`/glossary`](https://stage.querypie.ai/glossary)
-  - local public list
-  - local detail family: `/glossary/:id/:slug`
-  - 기준 시점 local MDX 1개
-- [`/manuals`](https://stage.querypie.ai/manuals)
-  - local public list
-  - local detail family: `/manuals/:id/:slug`
-  - 기준 시점 local MDX 7개
+  - local public page와 `/contact-us/submit` submit flow 존재
+- [`/about-us`](https://stage.querypie.ai/about-us), [`/certifications`](https://stage.querypie.ai/certifications)
+  - company pages가 public local route로 승격됨
+- [`/cookie-preference`](https://stage.querypie.ai/cookie-preference), [`/eula`](https://stage.querypie.ai/eula), [`/privacy-policy`](https://stage.querypie.ai/privacy-policy), [`/terms-of-service`](https://stage.querypie.ai/terms-of-service)
+  - legal/policy pages가 public local route로 승격됨
+- [`/blog`](https://stage.querypie.ai/blog), [`/whitepapers`](https://stage.querypie.ai/whitepapers), [`/news`](https://stage.querypie.ai/news)
+  - publication list/detail routes가 local public 체계로 운영됨
+- [`/resources`](https://stage.querypie.ai/resources), [`/introduction-deck`](https://stage.querypie.ai/introduction-deck), [`/glossary`](https://stage.querypie.ai/glossary), [`/manuals`](https://stage.querypie.ai/manuals)
+  - resource hub와 resource detail families가 local public route로 운영됨
+- [`/use-cases`](https://stage.querypie.ai/use-cases), [`/demo/aip`](https://stage.querypie.ai/demo/aip), [`/demo/acp`](https://stage.querypie.ai/demo/acp)
+  - use-case/demo list/detail routes가 local public 체계로 운영됨
 - [`/events`](https://stage.querypie.ai/events)
-  - local public list
-  - local detail family: `/events/:id/:slug`
-  - 기준 시점 local MDX 27개
-  - canonical public route로 승격되었고 upcoming / past event 구성을 제공
-- [`/demo/use-cases`](https://stage.querypie.ai/demo/use-cases)
-  - local public list
-  - local detail family: `/use-cases/:id/:slug`
-  - 기준 시점 local MDX 29개
-- [`/demo/aip`](https://stage.querypie.ai/demo/aip)
-  - local public list
-  - local detail family: `/demo/aip/:id/:slug`
-  - 기준 시점 local MDX 1개
-- [`/demo/acp`](https://stage.querypie.ai/demo/acp)
-  - local public list
-  - local detail family: `/demo/acp/:id/:slug`
-  - 기준 시점 local MDX 26개
+  - local public list와 `/events/:id/:slug` detail family가 존재함
+- [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations), [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm), [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway)
+  - AIP platform 계열의 핵심 public local routes
+- [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations)
+  - ACP landing/integrations public local routes
+- [`/services/fde`](https://stage.querypie.ai/services/fde)
+  - FDE public local route
 
-### 일부 migration되었지만 public replacement 관점에서 아직 남은 범위
+### 아직 upstream redirect가 남은 public routes
 
-- Services
-  - [`/services/aip`](https://stage.querypie.ai/services/aip)
-  - [`/services/acp`](https://stage.querypie.ai/services/acp)
-  - [`/services/fde`](https://stage.querypie.ai/services/fde)
-    - 모두 public에서는 redirect 유지
-    - `/t/services/*` 아래 local preview pages 존재
-- Company
-  - [`/about-us`](https://stage.querypie.ai/about-us)
-  - [`/certifications`](https://stage.querypie.ai/certifications)
-    - 모두 public에서는 redirect 유지
-    - `/t/about-us`, `/t/certifications` 아래 local preview pages 존재
+- [`/services/aip`](https://stage.querypie.ai/services/aip)
+  - latest main에서 upstream `https://www.querypie.com/ja/solutions/aip`로 redirect됩니다.
+  - `/platforms/aip`가 이미 local canonical 역할을 하므로, `/services/aip` alias를 local로 돌릴지 정책 결정이 필요합니다.
+- [`/platform/ai/aihub`](https://stage.querypie.ai/platform/ai/aihub)
+  - upstream AIP page로 redirect됩니다.
+- ACP child pages
+  - [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller)
+  - [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller)
+  - [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller)
+  - [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller)
+  - 각각 `/t/platforms/acp/*` preview page는 존재하지만 public route는 아직 upstream ACP solution page로 redirect됩니다.
 
-### 여전히 외부 의존성이 큰 범위
+### Scope decision이 필요한 범위
 
-- Legal / policy entrypoints
-  - [`/cookie-preference`](https://stage.querypie.ai/cookie-preference)
-  - [`/terms-of-service`](https://stage.querypie.ai/terms-of-service)
-  - [`/privacy-policy`](https://stage.querypie.ai/privacy-policy)
-  - [`/eula`](https://stage.querypie.ai/eula)
-- 기준 snapshot에서 모두 pure redirect route입니다.
-- 이는 단순 누락이 아니라, replacement 범위에 실제 local page가 필요한지 먼저 결정해야 하는 항목입니다.
+- Plans / pricing
+  - `/t/plans`, `/t/plans/aip`, `/t/plans/acp` preview가 존재합니다.
+  - `/pricing/calculator`는 `notFound()` helper page이므로 public pricing implementation으로 보지 않습니다.
+- Key values
+  - latest main에서 일본 사이트용 local public 대응 page가 없습니다.
 
 ## 권장 migration 순서
 
-### P0 — 아직 남아 있는 public migration blocker
+### P0 — 남은 public replacement blocker
 
-이전 문서와 달리 demo list rollout, resource public rollout, events public rollout도 latest main에서 이미 상당 부분 끝났습니다.
-현재 기존 querypie.com/ja public surface를 corp-web-japan이 온전히 대체하지 못한 축은 아래 두 묶음입니다.
+1. ACP child pages public rollout 결정
+   - `/t/platforms/acp/database-access-controller` → `/platform/security/database-access-controller` 또는 새 canonical route
+   - `/t/platforms/acp/kubernetes-access-controller` → `/platform/security/kubernetes-access-controller` 또는 새 canonical route
+   - `/t/platforms/acp/system-access-controller` → `/platform/security/system-access-controller` 또는 새 canonical route
+   - `/t/platforms/acp/web-access-controller` → `/platform/security/web-access-controller` 또는 새 canonical route
+2. AIP legacy/service aliases 정책 결정
+   - `/services/aip`
+   - `/platform/ai/aihub`
 
-1. Services public rollout
-   - `/t/services/aip` -> `/services/aip`
-   - `/t/services/acp` -> `/services/acp`
-   - `/t/services/fde` -> `/services/fde`
-2. Company public rollout
-   - `/t/about-us` -> `/about-us`
-   - `/t/certifications` -> `/certifications`
+### P1 — public scope decision
 
-### P2 — 선택적이거나 별도 scope 결정이 필요한 항목
+1. Plans / pricing public route 전략 결정
+   - `/t/plans`, `/t/plans/aip`, `/t/plans/acp`를 public route로 승격할지 결정
+2. sitemap/indexing policy follow-up
+   - `/privacy-policy`와 `/terms-of-service`는 public local page이지만 latest `src/app/sitemap.ts` static entry에는 없습니다. 의도된 indexing 정책인지 별도 확인이 필요합니다.
 
-1. Legal page localization
-   - `/cookie-preference`, `/terms-of-service`, `/privacy-policy`, `/eula` 를 local page로까지 대체해야 하는지 scope 판단 필요
-2. Compatibility 및 long-tail redirect 정리
-3. Public migration 완료 후 sitemap/indexing policy 마무리
+### P2 — 선택적 scope
+
+1. `key-values`를 일본 사이트 replacement 범위에 포함할지 결정
+2. long-tail compatibility redirect는 실제 오류나 잘못된 target이 확인될 때만 정리
 
 ## Suggested swim-lane view
 
 ```mermaid
 flowchart LR
   subgraph Done[Done / strong local ownership]
-    D1[Top page<br/>/]
-    D2[Solutions<br/>/solutions/ai-crew<br/>/solutions/ai-dashi]
-    D3[Contact<br/>/contact-us]
-    D4[Publications<br/>/blog<br/>/whitepapers<br/>/news]
-    D5[Resources<br/>/resources<br/>/introduction-deck<br/>/glossary<br/>/manuals]
-    D6[Demo lists<br/>/demo/use-cases<br/>/demo/aip<br/>/demo/acp]
+    D1[Top + solutions]
+    D2[Company + contact]
+    D3[Legal / policy]
+    D4[Publications]
+    D5[Resources]
+    D6[Use cases + demos]
+    D7[Events]
+    D8[AIP / ACP main + integrations]
+    D9[FDE]
   end
 
-  subgraph P0[P0 / remaining public migration blockers]
-    P01[Services public rollout<br/>/services/aip<br/>/services/acp<br/>/services/fde]
-    P02[Company public rollout<br/>/about-us<br/>/certifications]
+  subgraph P0[P0 / remaining public replacement blockers]
+    P01[ACP child pages<br/>/platform/security/*]
+    P02[AIP aliases<br/>/services/aip<br/>/platform/ai/aihub]
   end
 
-  subgraph P2[P2 / optional or scope decision]
-    P21[Legal localization<br/>cookie-preference<br/>terms-of-service<br/>privacy-policy<br/>eula]
+  subgraph P1[P1 / scope decision]
+    P11[Plans / pricing<br/>/t/plans/*]
+    P12[Sitemap / indexing policy]
+  end
+
+  subgraph P2[P2 / optional]
+    P21[Key values]
+    P22[Long-tail redirects]
   end
 ```
 
 ## 실무적 해석
 
-질문이 "2026-05-13 13:01 KST 기준으로 `corp-web-japan`이 이미 `querypie.com/ja` 를 대체할 수 있는가?" 라면,
+질문이 “latest `origin/main` 기준으로 `corp-web-japan`이 이미 `querypie.com/ja`를 대체할 수 있는가?”라면 답은 다음과 같습니다.
 
-답은 다음과 같습니다.
-- demo / publication / resources / events / contact / top / solutions 기준으로는 이전보다 더 가까워졌음
-- 하지만 전체 replacement 기준으로는 아직 아님
-- 현재 가장 큰 blocker는 services / company rollout임
-
-즉,
-- content layer는 계속 진척되었고
-- public route rollout layer도 resource 영역과 events list 영역에서 추가로 전진했으며
-- 남은 핵심 과제는 company / services preview를 public canonical route로 승격하는 것입니다.
+- 대부분의 public surface는 이미 local로 대체되었습니다.
+- 다만 전체 replacement 기준으로는 아직 몇 개의 upstream redirect와 scope decision이 남아 있습니다.
+- 가장 중요한 blocker는 ACP child pages의 public rollout과 AIP legacy/service alias 정책입니다.
+- pricing/plans와 key-values는 migration blocker라기보다 public scope decision입니다.
 
 ## 참고한 latest main 근거 파일
 
 - `README.md`
 - `src/app/page.tsx`
-- `src/app/solutions/ai-crew/page.tsx`
-- `src/app/solutions/ai-dashi/page.tsx`
-- `src/app/blog/page.tsx`
-- `src/app/whitepapers/page.tsx`
-- `src/app/news/page.tsx`
-- `src/app/news/[id]/[slug]/page.tsx`
-- `src/app/resources/page.tsx`
-- `src/app/introduction-deck/page.tsx`
-- `src/app/glossary/page.tsx`
-- `src/app/manuals/page.tsx`
+- `src/app/sitemap.ts`
+- `src/app/about-us/page.tsx`
+- `src/app/certifications/page.tsx`
 - `src/app/contact-us/page.tsx`
 - `src/app/contact-us/submit/route.ts`
-- `src/app/demo/use-cases/page.tsx`
-- `src/app/demo/aip/page.tsx`
-- `src/app/demo/acp/page.tsx`
-- `src/app/use-cases/[id]/page.tsx`
-- `src/app/use-cases/[id]/[slug]/page.tsx`
-- `src/app/demo/aip/[id]/page.tsx`
-- `src/app/demo/aip/[id]/[slug]/page.tsx`
-- `src/app/demo/acp/[id]/page.tsx`
-- `src/app/demo/acp/[id]/[slug]/page.tsx`
-- `src/app/events/page.tsx`
-- `src/app/events/[id]/page.tsx`
-- `src/app/events/[id]/[slug]/page.tsx`
-- `src/app/resources/discover/white-paper/route.ts`
-- `src/app/resources/discover/whitepapers/route.ts`
-- `src/app/services/*/route.ts`
-- `src/app/about-us/route.ts`
-- `src/app/certifications/route.ts`
-- `src/app/sitemap.ts`
-- `src/lib/publications/blog-publication-records.ts`
-- `src/lib/publications/whitepaper-publication-records.ts`
-- `src/lib/publications/news-publication-records.ts`
-- `src/lib/publications/use-case-publication-records.ts`
-- `src/lib/publications/aip-demo-publication-records.ts`
-- `src/lib/publications/acp-demo-publication-records.ts`
-- `src/lib/publications/event-publication-records.ts`
-- `src/lib/resources/introduction-deck-publications.ts`
-- `src/lib/resources/glossary-publications.ts`
-- `src/lib/resources/manual-publications.ts`
-- `src/lib/resources/resource-preview-items.ts`
-- `src/content/blog/*.mdx`
-- `src/content/whitepapers/*.mdx`
-- `src/content/news/*.mdx`
-- `src/content/use-cases/*.mdx`
-- `src/content/demo/aip/*.mdx`
-- `src/content/demo/acp/*.mdx`
-- `src/content/events/*.mdx`
-- `src/content/introduction-deck/*.mdx`
-- `src/content/glossary/*.mdx`
-- `src/content/manuals/*.mdx`
+- `src/app/cookie-preference/page.tsx`
+- `src/app/eula/page.tsx`
+- `src/app/privacy-policy/page.tsx`
+- `src/app/privacy-policy/[slug]/page.tsx`
+- `src/app/terms-of-service/page.tsx`
+- `src/app/platforms/aip/page.tsx`
+- `src/app/platforms/aip/integrations/page.tsx`
+- `src/app/platforms/aip/usage-based-llm/page.tsx`
+- `src/app/platforms/aip/mcp-gateway/page.tsx`
+- `src/app/platforms/acp/page.tsx`
+- `src/app/platforms/acp/integrations/page.tsx`
+- `src/app/services/aip/route.ts`
+- `src/app/services/acp/route.ts`
+- `src/app/services/fde/page.tsx`
+- `src/app/platform/ai/aihub/route.ts`
+- `src/app/platform/security/*/route.ts`
+- `src/app/t/platforms/acp/*/page.tsx`
+- `src/app/t/plans/page.tsx`
+- `src/app/t/plans/aip/page.tsx`
+- `src/app/t/plans/acp/page.tsx`
+- `src/app/blog/page.tsx`, `src/app/whitepapers/page.tsx`, `src/app/news/page.tsx`
+- `src/app/resources/page.tsx`, `src/app/introduction-deck/page.tsx`, `src/app/glossary/page.tsx`, `src/app/manuals/page.tsx`
+- `src/app/use-cases/page.tsx`, `src/app/demo/aip/page.tsx`, `src/app/demo/acp/page.tsx`, `src/app/events/page.tsx`
+- `src/content/**/*.mdx`
 
 ## Related pages
 
@@ -327,6 +274,7 @@ flowchart LR
 - [Website-Migration-Plan-ja](Website-Migration-Plan-ja)
 - [Sitemap](Sitemap)
 - [Route-Local-Authoring](Route-Local-Authoring)
+- [Route-Local-Authoring-ko](Route-Local-Authoring-ko)
 - [Blog](Blog)
 - [WhitePapers](WhitePapers)
 - [Events](Events)
