@@ -185,6 +185,43 @@
 | Plans / pricing | preview [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp); `/pricing/calculator`는 `notFound()` helper page | partial / scope decision | public pricing/plans route 전략 결정 |
 | Key values | latest main에서 local 대응 page 없음 | scope decision needed | 일본 사이트 범위 포함 여부 결정 |
 
+## Route-local authoring 평가 결과
+
+이 평가는 최신 `origin/main`에 이미 병합된 구현과, 아직 병합되지 않은 Open PR 구현 결과를 함께 기준으로 합니다. 즉, PR 링크가 있는 항목은 해당 PR이 merge되면 기대되는 route-local authoring 상태를 반영합니다.
+
+평가 기준:
+
+- `High`: route가 주요 카피, CTA 의도, section 순서, page composition을 직접 보여 주며, section module은 UI primitive / layout / interaction에 집중한다.
+- `Medium`: route가 기본 카피를 소유하지만, 큰 data blob, generated 형태의 catalog, 또는 압축된 helper contract 때문에 reviewer가 페이지 의미를 읽기 어렵다.
+- `Scope decision`: 아직 public local page 또는 local 대응 route의 범위 결정이 필요하여 authoring 점수만으로 다음 작업을 정하기 어렵다.
+- `N/A`: 이 문서의 비-MDX route-local page 평가 대상이 아니거나, local page가 아직 없다.
+
+| 페이지군 | route-local authoring 평가 | 근거 | 관련 PR |
+| --- | --- | --- | --- |
+| Home | High | `src/app/page.tsx`가 hero, solution choices, roadmap, platform requirements, security, whitepaper, final CTA 흐름을 직접 구성한다. | 기존 병합 기준 |
+| AI Crew solution | High | `src/app/solutions/ai-crew/page.tsx`가 주요 섹션 카피와 순서를 route에서 직접 보여 주고, section files는 UI primitive와 interaction을 담당한다. | 기존 병합 기준 |
+| AI Dashi solution | High | `src/app/solutions/ai-dashi/page.tsx`가 release flow, risk, support, enterprise-ready 등 주요 narrative를 route-local JSX로 유지한다. | 기존 병합 기준 |
+| About Us | High | company page primitive는 UI만 담당하고, timeline / leadership / location copy가 route의 JSX composition으로 읽힌다. | 기존 병합 기준 |
+| Certifications | High | 인증 페이지 copy와 인증 card data가 route에 있고, shared company/certification section module은 rendering shell을 담당한다. | 기존 병합 기준 |
+| Contact Us | High | `src/app/contact-us/page.tsx`가 page intro와 form composition을 소유하고, form implementation은 section module로 분리되어 있다. | 기존 병합 기준 |
+| Cookie preference | High | route가 legal-style intro와 preference list composition을 소유하고, toggle state는 client section module에 격리되어 있다. | 기존 병합 기준 |
+| EULA | High | route-adjacent `content.mdx`가 문서 본문을 소유하고, `page.tsx`는 legal document shell과 metadata를 얇게 연결한다. | 기존 병합 기준 |
+| Privacy Policy | High | versioned MDX records가 document body를 소유하고, route는 latest alias, version canonical, metadata, document shell을 담당한다. | 기존 병합 기준 |
+| Terms of Service | High | route-adjacent `content.mdx` frontmatter/body가 문서 컨텐츠를 소유하고, route는 legal shell 연결에 집중한다. | 기존 병합 기준 |
+| AIP platform main | High | `/platforms/aip` route가 platform narrative와 CTA composition을 직접 보여 주며, AIP section module은 layout primitive를 담당한다. | 기존 병합 기준 |
+| AIP integrations | High | route가 hero, category catalog, product catalog, filtering entrypoint를 소유하고, shared integration section module은 filter/grid UI를 담당한다. | 기존 병합 기준 |
+| AIP usage-based LLM | High | route가 page copy와 feature composition을 직접 보유하고, section module은 rendering primitive와 media layout을 담당한다. | 기존 병합 기준 |
+| AIP MCP gateway | High | route가 MCP gateway copy, media, feature composition을 소유하고, section module은 UI primitive를 담당한다. | 기존 병합 기준 |
+| ACP platform main | High | route가 ACP narrative와 feature browser composition을 소유하고, interactive browser state는 dedicated client section module에 격리되어 있다. | 기존 병합 기준 |
+| ACP integrations | High after Open PR | 기존 main은 route-local catalog를 보유했지만 generated JSON-style product blob 때문에 읽기성이 낮았다. Open PR은 catalog를 normal TypeScript object literals로 정리하고 회귀 테스트를 추가한다. | [PR #560](https://github.com/querypie/corp-web-japan/pull/560) |
+| FDE service | High | route가 FDE service copy와 section composition을 직접 소유하고, section module은 page-specific layout primitive에 집중한다. | 기존 병합 기준 |
+| ACP DAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/database-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
+| ACP KAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/kubernetes-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
+| ACP SAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/system-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
+| ACP WAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/web-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
+| Plans / pricing | High for preview authoring / Scope decision for public route | `/t/plans/aip`와 `/t/plans/acp`는 pricing cards와 comparison composition을 route-local JSX로 보유한다. public pricing route 전략은 별도 scope decision이다. | 기존 병합 기준 |
+| Key values | N/A / Scope decision | latest main에 local 대응 page가 없어 route-local authoring 평가 대상 구현이 없다. 일본 사이트 범위 포함 여부부터 결정해야 한다. | 없음 |
+
 ## 현재 우선순위
 
 latest main 기준으로는 다음 순서가 가장 자연스럽습니다.
