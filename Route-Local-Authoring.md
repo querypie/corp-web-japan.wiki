@@ -2,40 +2,40 @@
 
 ## Purpose
 
-This page defines `route-local authoring` for `corp-web-japan` and tracks only the remaining **non-MDX public page authoring / rollout** scope from the latest `origin/main` implementation.
+This page restates what `route-local authoring` means in `corp-web-japan` from the latest `origin/main` implementation, and separately tracks only the remaining **non-MDX public page authoring / rollout** scope in the Japan-site migration.
 
-The guiding question is:
+The core question is:
 
-- Which Japan-site pages still need to be finished as local non-MDX public pages in `corp-web-japan`?
+- Which non-MDX pages in `corp-web-japan` still need to be finished as public local pages?
 
-This is not a general migration dashboard. Publication-style families that are already managed by the MDX/publication pipeline are intentionally excluded.
+This page is not a full-site migration dashboard. Content families that are already managed by the separate publication / MDX system are intentionally excluded.
 
-## Source-of-truth snapshot
+## Baseline snapshot
 
-- Product repository: `querypie/corp-web-japan`
-- Latest `origin/main`: `9833fda3c1b4a0624b06b9b0bfa3633260d34e61`
-- Commit time: `2026-05-16 13:25:33 +0900`
-- Commit title: `docs: add MDX collection inventory (#543)`
-- Stage base URL: [https://stage.querypie.ai/](https://stage.querypie.ai/)
-- Reference public site: [https://www.querypie.com/ja](https://www.querypie.com/ja)
+- Target repository: `querypie/corp-web-japan`
+- Latest `origin/main`: `ec651e16a2ea65978023bc415645ebedbc65a479`
+- Commit time: `2026-05-17 00:57:53 +0900`
+- Commit title: `feat: publish ACP platform pages (#559)`
+- Verification base URL: [https://stage.querypie.ai/](https://stage.querypie.ai/)
+- Reference site: [https://www.querypie.com/ja](https://www.querypie.com/ja)
 
-The audit was based on the latest `origin/main` tree, not on older wiki pages or in-progress branches.
+This classification is based on the latest `origin/main` tree, not on stale wiki wording or old PR state.
 
-## What route-local authoring means here
+## What route-local authoring means in this document
 
 In this repository, `route-local authoring` means:
 
-- `src/app/**/page.tsx` owns the real user-facing copy and page composition.
-- The major section order is visible directly in the route file.
-- Reviewers can understand the page narrative by opening the route file first.
+- `src/app/**/page.tsx` directly owns the real user-facing copy and page composition.
+- The major section order is directly visible in the route file.
+- Reviewers can understand the page's core message and flow by opening the route file first.
 - `src/components/sections/**` owns UI structure, styling, interaction, and reusable presentation primitives.
-- Giant page-specific content registries, data blobs, and wrapper/orchestrator layers should be reduced when they hide the page meaning.
+- Giant content registries, data blobs, and wrapper/orchestrator layers that hide the page meaning are reduced when needed.
 
-The goal is not to put everything into the route. The goal is to make the page meaning readable from the route while keeping implementation details in section components.
+The goal is not to put everything into the route file. The goal is to make the page meaning readable from the route file while leaving implementation details in section components.
 
-## Current repository references
+## Current repository reference docs
 
-Latest main has developer-facing docs and examples for this pattern:
+Latest main includes developer-facing docs and example docs for this pattern.
 
 - `docs/route-local-refactoring-for-developers.md`
 - `docs/route-local-refactoring-for-developers.ko.md`
@@ -45,7 +45,7 @@ Latest main has developer-facing docs and examples for this pattern:
 - `docs/code-location-conventions.md`
 - `.agents/skills/static-page-route-local-authoring/SKILL.md`
 
-Related page-family / adjacent guidance also exists:
+Related page-family / adjacent guidance also exists.
 
 - `docs/company-page-layout-contract.md`
 - `docs/legal-mdx-refactoring-rules.md`
@@ -54,28 +54,30 @@ Related page-family / adjacent guidance also exists:
 - `docs/browser-render-parity-comparison.md`
 - `.agents/skills/browser-render-parity-comparison/SKILL.md`
 
-Latest main also added MDX collection inventory docs:
+Latest main also includes MDX collection inventory docs.
 
 - `docs/mdx-collection-inventory.md`
 - `docs/mdx-collection-inventory.ko.md`
 
-Those MDX inventory docs are useful adjacent references, but their publication/content families remain outside this page's route-local non-MDX backlog.
+These MDX inventory docs are useful adjacent references, but the publication/content families they describe are outside this page's non-MDX route-local backlog.
 
-The route-local developer guide explicitly uses these current reference routes:
+Representative current reference route files on latest main are:
 
 - `src/app/page.tsx`
 - `src/app/about-us/page.tsx`
-- `src/app/t/platforms/acp/page.tsx`
+- `src/app/platforms/acp/page.tsx`
+
+Note: some developer-guide example links intentionally keep commit-pinned `/t/platforms/acp` files as historical references from the route-local refactor. On current latest `origin/main`, the current public route reference is `src/app/platforms/acp/page.tsx`.
 
 ## Explicitly excluded scope
 
-The following families are out of scope for this page because they belong to the MDX/publication migration track:
+The following families are already managed on the publication / MDX migration axis, so they are not targets of this page.
 
 - `/blog`, `/blog/:id/:slug`
 - `/whitepapers`, `/whitepapers/:id/:slug`
 - `/news`, `/news/:id/:slug`
 - `/events`, `/events/:id/:slug`
-- `/demo/use-cases`, `/demo/use-cases/:id/:slug`
+- `/use-cases`, `/use-cases/:id/:slug` (`/demo/use-cases*` is legacy redirect wording)
 - `/demo/aip`, `/demo/aip/:id/:slug`
 - `/demo/acp`, `/demo/acp/:id/:slug`
 - `/resources`
@@ -84,7 +86,7 @@ The following families are out of scope for this page because they belong to the
 - `/manuals`, `/manuals/:id/:slug`
 - related preview/internal/demo list routes
 
-The following are also not normal route-local authoring targets:
+The following are also not normal route-local authoring targets.
 
 - `src/app/api/**`
 - `src/app/internal/**`
@@ -94,9 +96,9 @@ The following are also not normal route-local authoring targets:
 
 ## Latest-main implementation summary
 
-### Public local non-MDX pages already established
+### Non-MDX pages already established as public local pages
 
-These routes are already public local pages on latest main:
+On latest main, the following routes are already public local pages.
 
 - [`/`](https://stage.querypie.ai/)
 - [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
@@ -109,102 +111,98 @@ These routes are already public local pages on latest main:
 - [`/privacy-policy`](https://stage.querypie.ai/privacy-policy)
 - [`/privacy-policy/:slug`](https://stage.querypie.ai/privacy-policy/2026-01-15)
 - [`/terms-of-service`](https://stage.querypie.ai/terms-of-service)
+- [`/platforms/aip`](https://stage.querypie.ai/platforms/aip)
+- [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations)
+- [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm)
+- [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway)
+- [`/platforms/acp`](https://stage.querypie.ai/platforms/acp)
+- [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations)
+- [`/services/fde`](https://stage.querypie.ai/services/fde)
 
 Important latest-main points:
 
 - `/cookie-preference` is a public `page.tsx` route, not a `/t/cookie-preference` preview-only page.
 - `/eula` and `/terms-of-service` are public routes and use route-adjacent `content.mdx` files.
-- `/privacy-policy` and `/privacy-policy/:slug` are public routes and use `src/content/privacy-policy/*.mdx` version records.
-- `/contact-us` is a real local page with `/contact-us/submit`, not a simple redirect endpoint.
-- `src/app/sitemap.ts` includes `/cookie-preference` and `/eula` as static routes. `/privacy-policy` and `/terms-of-service` are public local pages, but they are not currently listed as static sitemap entries.
+- `/privacy-policy` and `/privacy-policy/:slug` are also public routes and use `src/content/privacy-policy/*.mdx` version records.
+- `/contact-us` is a real local page with `/contact-us/submit`, not a simple redirect.
+- `src/app/sitemap.ts` includes `/cookie-preference`, `/eula`, `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/acp`, `/platforms/acp/integrations`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`, `/services/fde`, and `/use-cases` as static routes. `/privacy-policy` and `/terms-of-service` are current local public pages, but they are not yet included as static sitemap entries.
 
-### Local preview pages whose public canonical routes still redirect upstream
+### Pages with preview implementations but no public canonical local route yet
 
-These pages have local preview implementations, while the corresponding public route still redirects to `www.querypie.com/ja` or the final public canonical decision is not complete:
+The following routes have local preview implementations, but the corresponding public routes still redirect to `www.querypie.com/ja` or do not yet have a finalized public canonical route.
 
-- [`/t/platforms/aip`](https://stage.querypie.ai/t/platforms/aip), public redirects [`/services/aip`](https://stage.querypie.ai/services/aip), [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platform/ai/aip`](https://stage.querypie.ai/platform/ai/aip)
-- [`/t/platforms/acp`](https://stage.querypie.ai/t/platforms/acp), public redirects [`/services/acp`](https://stage.querypie.ai/services/acp), [`/platforms/acp`](https://stage.querypie.ai/platforms/acp)
-- [`/t/services/fde`](https://stage.querypie.ai/t/services/fde), public redirects [`/services/fde`](https://stage.querypie.ai/services/fde), [`/platform/ai/aip/fde-services`](https://stage.querypie.ai/platform/ai/aip/fde-services)
-- [`/t/platforms/aip/usage-based-llm`](https://stage.querypie.ai/t/platforms/aip/usage-based-llm), public redirect [`/platform/ai/aip/usage-based-llm`](https://stage.querypie.ai/platform/ai/aip/usage-based-llm)
-- [`/t/platforms/aip/mcp-gateway`](https://stage.querypie.ai/t/platforms/aip/mcp-gateway), public redirect [`/platform/ai/aip/mcp-gateway`](https://stage.querypie.ai/platform/ai/aip/mcp-gateway)
-- [`/t/platforms/aip/integrations`](https://stage.querypie.ai/t/platforms/aip/integrations), public redirect [`/platform/ai/aip/integrations`](https://stage.querypie.ai/platform/ai/aip/integrations)
 - [`/t/platforms/acp/database-access-controller`](https://stage.querypie.ai/t/platforms/acp/database-access-controller), public redirect [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller)
 - [`/t/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/t/platforms/acp/kubernetes-access-controller), public redirect [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller)
 - [`/t/platforms/acp/system-access-controller`](https://stage.querypie.ai/t/platforms/acp/system-access-controller), public redirect [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller)
 - [`/t/platforms/acp/web-access-controller`](https://stage.querypie.ai/t/platforms/acp/web-access-controller), public redirect [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller)
-- [`/t/platforms/acp/integrations`](https://stage.querypie.ai/t/platforms/acp/integrations), public canonical route is still undecided
-- [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp), public canonical route is still undecided
+- [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp), with no finalized public canonical route yet
 
 Important latest-main points:
 
-- AIP/ACP preview routes are `/t/platforms/aip` and `/t/platforms/acp`, not `/t/services/aip` or `/t/services/acp`.
-- Latest main also has top-level redirect aliases `/platforms/aip` and `/platforms/acp` pointing upstream.
-- FDE remains a service preview route at `/t/services/fde`, not an AIP child page.
-- ACP child pages are no longer “missing preview implementation.” `/t/platforms/acp/*` preview pages exist, while their public canonical routes remain redirect-only.
-- The plans preview now has split preview routes for `/t/plans/aip` and `/t/plans/acp`; `/t/plans` defaults to the AIP view and redirects legacy `?aip` / `?acp` query usage to those child preview routes.
+- AIP and ACP landing pages are no longer `/t/platforms/*` preview-only pages. Latest main has public local `page.tsx` routes at `/platforms/aip` and `/platforms/acp`.
+- AIP integrations and ACP integrations have also been promoted to public local pages at `/platforms/aip/integrations` and `/platforms/acp/integrations`.
+- FDE has also been promoted to the public local page `/services/fde`, and legacy `/platform/ai/aip/fde-services` redirects to `/services/fde` with 307.
+- `/platform/ai/aip` redirects to `/platforms/aip` with 307, but `/services/aip` still redirects upstream to `www.querypie.com/ja/solutions/aip`.
+- `/services/acp` redirects to `/platforms/acp` with 307.
+- ACP child pages still have `/t/platforms/acp/*` preview pages, but the public `/platform/security/*` routes are still upstream-redirect-only.
+- AIP usage-based LLM and MCP gateway are already public local routes at `/platforms/aip/usage-based-llm` and `/platforms/aip/mcp-gateway`; legacy `/platform/ai/aip/*` routes redirect to the matching public local routes with 307.
+- The plans preview is now split into `/t/plans/aip` and `/t/plans/acp`. `/t/plans` defaults to the AIP view, and legacy `?aip` / `?acp` query usage redirects to the corresponding child preview route.
 
-### Items still without standalone non-MDX local pages
+### Items that still do not have a standalone non-MDX local page
 
-These remain route-decision or scope-decision items:
+The following remain route-decision or scope-decision items.
 
-- Public canonical route for ACP integrations
-- A local equivalent for the `corp-web-app`-specific `/ja/key-values`, if the Japan site still wants it
-- Public pricing/plans route strategy beyond the current `/t/plans`, `/t/plans/aip`, and `/t/plans/acp` preview routes
-- `/pricing/calculator` currently only calls `notFound()`, so it should not be treated as a public pricing implementation.
+- public local rollout for ACP child pages (`/platform/security/*`)
+- a local counterpart for the `corp-web-app`-only `/ja/key-values`, if it is still needed on the Japan site
+- a public pricing/plans route strategy beyond the current `/t/plans`, `/t/plans/aip`, and `/t/plans/acp` previews
+- `/pricing/calculator` currently calls `notFound()`, so it is not treated as a public pricing implementation
 
-## Non-MDX public-page inventory
+## Non-MDX public page inventory
 
-| Page family | Latest-main local state | Status | Next step |
+| Page family | Local status on latest main | Current status | Next step |
 | --- | --- | --- | --- |
-| Home | [`/`](https://stage.querypie.ai/) | migrated | Keep as a route-local reference point |
-| AI Crew solution | [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew) | migrated | Cleanup only if a specific section still hides meaningful structure |
-| AI Dashi solution | [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi) | migrated | Cleanup only if a specific section needs tighter primitive boundaries |
+| Home | [`/`](https://stage.querypie.ai/) | migrated | Keep as a route-local reference |
+| AI Crew solution | [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew) | migrated | Cleanup only when a specific section still hides meaningful structure |
+| AI Dashi solution | [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi) | migrated | Cleanup only when a section primitive boundary is needed |
 | About Us | [`/about-us`](https://stage.querypie.ai/about-us) | migrated | Keep as a company-page reference |
-| Certifications | [`/certifications`](https://stage.querypie.ai/certifications) | migrated | Keep the company-page layout contract stable |
-| Contact Us | [`/contact-us`](https://stage.querypie.ai/contact-us), `/contact-us/submit` | migrated | Keep the local form and submit-flow contract stable |
-| Cookie preference | [`/cookie-preference`](https://stage.querypie.ai/cookie-preference) | migrated | Keep the consent/settings interaction contract stable |
-| EULA | [`/eula`](https://stage.querypie.ai/eula) with `src/app/eula/content.mdx` | migrated | Keep the legal document route-local MDX contract stable |
-| Privacy Policy | [`/privacy-policy`](https://stage.querypie.ai/privacy-policy), [`/privacy-policy/:slug`](https://stage.querypie.ai/privacy-policy/2026-01-15), `src/content/privacy-policy/*.mdx` | migrated | Keep versioned policy records and canonical metadata stable |
-| Terms of Service | [`/terms-of-service`](https://stage.querypie.ai/terms-of-service) with `src/app/terms-of-service/content.mdx` | migrated | Keep the legal document route-local MDX contract stable |
-| AIP platform main | preview [`/t/platforms/aip`](https://stage.querypie.ai/t/platforms/aip), public redirects [`/services/aip`](https://stage.querypie.ai/services/aip), [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platform/ai/aip`](https://stage.querypie.ai/platform/ai/aip) | partial | Decide canonical public path and wire the local page there |
-| ACP platform main | preview [`/t/platforms/acp`](https://stage.querypie.ai/t/platforms/acp), public redirects [`/services/acp`](https://stage.querypie.ai/services/acp), [`/platforms/acp`](https://stage.querypie.ai/platforms/acp) | partial | Decide canonical public path and wire the local page there |
-| FDE service | preview [`/t/services/fde`](https://stage.querypie.ai/t/services/fde), public redirects [`/services/fde`](https://stage.querypie.ai/services/fde), [`/platform/ai/aip/fde-services`](https://stage.querypie.ai/platform/ai/aip/fde-services) | partial | Resolve canonical route taxonomy and promote one local route |
-| AIP usage-based LLM | preview [`/t/platforms/aip/usage-based-llm`](https://stage.querypie.ai/t/platforms/aip/usage-based-llm), public redirect [`/platform/ai/aip/usage-based-llm`](https://stage.querypie.ai/platform/ai/aip/usage-based-llm) | partial | Promote preview to public canonical route |
-| AIP MCP gateway | preview [`/t/platforms/aip/mcp-gateway`](https://stage.querypie.ai/t/platforms/aip/mcp-gateway), public redirect [`/platform/ai/aip/mcp-gateway`](https://stage.querypie.ai/platform/ai/aip/mcp-gateway) | partial | Promote preview to public canonical route |
-| AIP integrations | preview [`/t/platforms/aip/integrations`](https://stage.querypie.ai/t/platforms/aip/integrations), public redirect [`/platform/ai/aip/integrations`](https://stage.querypie.ai/platform/ai/aip/integrations) | partial | Promote preview to public canonical route |
-| ACP DAC | preview [`/t/platforms/acp/database-access-controller`](https://stage.querypie.ai/t/platforms/acp/database-access-controller), public redirect [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller) | partial | Promote preview to public canonical route |
-| ACP KAC | preview [`/t/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/t/platforms/acp/kubernetes-access-controller), public redirect [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller) | partial | Promote preview to public canonical route |
-| ACP SAC | preview [`/t/platforms/acp/system-access-controller`](https://stage.querypie.ai/t/platforms/acp/system-access-controller), public redirect [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller) | partial | Promote preview to public canonical route |
-| ACP WAC | preview [`/t/platforms/acp/web-access-controller`](https://stage.querypie.ai/t/platforms/acp/web-access-controller), public redirect [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller) | partial | Promote preview to public canonical route |
-| ACP integrations | preview [`/t/platforms/acp/integrations`](https://stage.querypie.ai/t/platforms/acp/integrations) | partial / route decision | Decide public canonical path |
-| Plans / pricing | preview [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp); `/pricing/calculator` is a `notFound()` helper page | partial / scope decision | Decide public pricing/plans route strategy |
-| Key values | no local equivalent found on latest main | scope decision needed | Decide whether this belongs on the Japan site |
+| Certifications | [`/certifications`](https://stage.querypie.ai/certifications) | migrated | Keep the company-page layout contract |
+| Contact Us | [`/contact-us`](https://stage.querypie.ai/contact-us), `/contact-us/submit` | migrated | Keep the local form + submit-flow contract |
+| Cookie preference | [`/cookie-preference`](https://stage.querypie.ai/cookie-preference) | migrated | Keep the consent/settings interaction contract |
+| EULA | [`/eula`](https://stage.querypie.ai/eula) with `src/app/eula/content.mdx` | migrated | Keep the legal document route-local MDX contract |
+| Privacy Policy | [`/privacy-policy`](https://stage.querypie.ai/privacy-policy), [`/privacy-policy/:slug`](https://stage.querypie.ai/privacy-policy/2026-01-15), `src/content/privacy-policy/*.mdx` | migrated | Keep versioned policy records and canonical metadata |
+| Terms of Service | [`/terms-of-service`](https://stage.querypie.ai/terms-of-service) with `src/app/terms-of-service/content.mdx` | migrated | Keep the legal document route-local MDX contract |
+| AIP platform main | public [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), legacy redirect [`/platform/ai/aip`](https://stage.querypie.ai/platform/ai/aip); `/services/aip` redirects upstream | migrated | Keep public local route and sitemap entry; check `/services/aip` alias policy separately |
+| AIP integrations | public [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations) | migrated | Keep public local route and sitemap entry |
+| AIP usage-based LLM | public [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm), legacy redirect [`/platform/ai/aip/usage-based-llm`](https://stage.querypie.ai/platform/ai/aip/usage-based-llm) | migrated | Keep public local route and sitemap entry |
+| AIP MCP gateway | public [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway), legacy redirect [`/platform/ai/aip/mcp-gateway`](https://stage.querypie.ai/platform/ai/aip/mcp-gateway) | migrated | Keep public local route and sitemap entry |
+| ACP platform main | public [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), local redirect [`/services/acp`](https://stage.querypie.ai/services/acp) | migrated | Keep public local route and sitemap entry |
+| ACP integrations | public [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations) | migrated | Keep public local route and sitemap entry |
+| FDE service | public [`/services/fde`](https://stage.querypie.ai/services/fde), legacy redirect [`/platform/ai/aip/fde-services`](https://stage.querypie.ai/platform/ai/aip/fde-services) | migrated | Keep public local route and sitemap entry |
+| ACP DAC | preview [`/t/platforms/acp/database-access-controller`](https://stage.querypie.ai/t/platforms/acp/database-access-controller), public redirect [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller) | partial | Decide whether to promote the preview to a public local route |
+| ACP KAC | preview [`/t/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/t/platforms/acp/kubernetes-access-controller), public redirect [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller) | partial | Decide whether to promote the preview to a public local route |
+| ACP SAC | preview [`/t/platforms/acp/system-access-controller`](https://stage.querypie.ai/t/platforms/acp/system-access-controller), public redirect [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller) | partial | Decide whether to promote the preview to a public local route |
+| ACP WAC | preview [`/t/platforms/acp/web-access-controller`](https://stage.querypie.ai/t/platforms/acp/web-access-controller), public redirect [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller) | partial | Decide whether to promote the preview to a public local route |
+| Plans / pricing | previews [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp); `/pricing/calculator` is a `notFound()` helper page | partial / scope decision | Decide the public pricing/plans route strategy |
+| Key values | no local counterpart on latest main | scope decision needed | Decide whether it belongs in Japan-site scope |
 
-## Practical priority order
+## Current priority order
 
-Based on latest main, the most practical order is:
+Based on latest main, the most natural order is:
 
-1. Decide and apply the public route taxonomy for platform/service pages:
-   - AIP: `/t/platforms/aip`, with current public redirect aliases under `/services/aip`, `/platforms/aip`, and `/platform/ai/aip`
-   - ACP: `/t/platforms/acp`, with current public redirect aliases under `/services/acp` and `/platforms/acp`
-   - FDE: `/t/services/fde`, with current public redirect aliases under `/services/fde` and `/platform/ai/aip/fde-services`
-2. Promote AIP child preview pages to their public canonical routes:
-   - `/t/platforms/aip/usage-based-llm`
-   - `/t/platforms/aip/mcp-gateway`
-   - `/t/platforms/aip/integrations`
-3. Promote ACP child preview pages to their public canonical routes:
-   - `/t/platforms/acp/database-access-controller`
-   - `/t/platforms/acp/kubernetes-access-controller`
-   - `/t/platforms/acp/system-access-controller`
-   - `/t/platforms/acp/web-access-controller`
-4. Decide the public canonical route for ACP integrations.
-5. Decide whether `/t/plans`, `/t/plans/aip`, `/t/plans/acp`, pricing, and `key-values` should become local public pages.
-6. Sitemap / SEO policy follow-up:
-   - Latest main includes `/cookie-preference` and `/eula` as sitemap static routes, but does not include `/privacy-policy` or `/terms-of-service` as static entries. Confirm whether this is intentional indexing policy.
+1. Decide public local rollout for ACP child pages
+   - `/t/platforms/acp/database-access-controller` → current `/platform/security/database-access-controller` redirects upstream
+   - `/t/platforms/acp/kubernetes-access-controller` → current `/platform/security/kubernetes-access-controller` redirects upstream
+   - `/t/platforms/acp/system-access-controller` → current `/platform/security/system-access-controller` redirects upstream
+   - `/t/platforms/acp/web-access-controller` → current `/platform/security/web-access-controller` redirects upstream
+2. Check AIP service alias policy
+   - `/platforms/aip` and `/platform/ai/aip` are already local canonical/redirect paths, but `/services/aip` still redirects upstream.
+3. Decide whether `/t/plans`, `/t/plans/aip`, `/t/plans/acp`, pricing, and `key-values` should become local public pages
+4. Sitemap/SEO policy follow-up
+   - Latest main's static sitemap routes include `/cookie-preference`, `/eula`, `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/acp`, `/platforms/acp/integrations`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`, `/services/fde`, and `/use-cases`, but `/privacy-policy` and `/terms-of-service` are not included yet. Confirm whether this is intentional indexing policy.
 
-## Current route-local reference pages
+## Current route-local references
 
-Use these public/preview local pages as strong current references:
+The following public/preview local pages are good current references in the repo.
 
 - [`/`](https://stage.querypie.ai/)
 - [`/about-us`](https://stage.querypie.ai/about-us)
@@ -212,33 +210,41 @@ Use these public/preview local pages as strong current references:
 - [`/eula`](https://stage.querypie.ai/eula)
 - [`/privacy-policy`](https://stage.querypie.ai/privacy-policy)
 - [`/terms-of-service`](https://stage.querypie.ai/terms-of-service)
-- [`/t/platforms/acp`](https://stage.querypie.ai/t/platforms/acp)
+- [`/platforms/aip`](https://stage.querypie.ai/platforms/aip)
+- [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations)
+- [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm)
+- [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway)
+- [`/platforms/acp`](https://stage.querypie.ai/platforms/acp)
+- [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations)
+- [`/services/fde`](https://stage.querypie.ai/services/fde)
 - [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip)
 - [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp)
 - [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
 - [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
 
-They show the intended direction: the route owns authored copy and composition, while section files own styling, layout primitives, media, and interaction.
+These routes show the direction where the route owns authored copy and composition, while the section file owns styling, layout primitives, media, and interaction.
 
-Do not merge legal, company, platform, and pricing pages into one generic primitive family. They share the route-local authoring principle, but each page family has its own UI, interaction, and document-body contract.
+However, legal / company / platform / pricing families should not be collapsed into a single primitive family. They share the route-local authoring principle, but each page family has its own UI, interaction, and document-body contract.
 
-## Important latest-main corrections from older wiki wording
+## Latest-main points that old wiki wording must correct
 
-- Do not describe `/cookie-preference`, `/eula`, `/privacy-policy`, or `/terms-of-service` as preview-only or upstream redirect-only. They are public local pages on latest main.
+- Do not describe `/cookie-preference`, `/eula`, `/privacy-policy`, or `/terms-of-service` as preview-only or upstream-redirect-only. On latest main they are public local pages.
 - Do not describe `/about-us` or `/certifications` as preview-only. They are public local pages.
-- Do not describe AIP/ACP preview routes as `/t/services/aip` or `/t/services/acp`. Latest main uses `/t/platforms/aip` and `/t/platforms/acp`.
-- Do not omit `/platforms/aip` and `/platforms/acp` when documenting current public redirect aliases; latest main added those top-level aliases.
-- Do not describe ACP child pages as “no preview yet” or “not yet migrated.” Latest main has `/t/platforms/acp/*` preview pages.
-- Do not treat `/t/plans` as one undifferentiated preview page only. Latest main has `/t/plans/aip` and `/t/plans/acp` child previews, with `/t/plans` defaulting to AIP and redirecting legacy product query usage.
-- Do not treat document/publication families as route-local authoring backlog. They belong to the MDX/publication track.
-- Do not treat the new MDX collection inventory docs as changing the scope of this page; they document the excluded publication/content track.
-- Do not leave deleted legacy `/posts/**` routes sounding like remaining public migration candidates.
+- Do not describe AIP/ACP landing pages as `/t/platforms/aip` or `/t/platforms/acp` preview-only. Latest main uses public local pages at `/platforms/aip` and `/platforms/acp`.
+- Do not describe AIP integrations or ACP integrations as preview-only or route-decision items. Latest main uses public local pages at `/platforms/aip/integrations` and `/platforms/acp/integrations`.
+- Do not describe FDE as `/t/services/fde` preview-only or upstream-redirect-only. Latest main uses the public local page `/services/fde`.
+- Do not describe ACP child pages as "no preview" or "not yet migrated." Latest main has `/t/platforms/acp/*` preview pages. However, the public `/platform/security/*` routes are still upstream-redirect-only.
+- Do not treat `/t/plans` as one undifferentiated preview page. Latest main has `/t/plans/aip` and `/t/plans/acp` child previews, while `/t/plans` acts as the default AIP view and legacy product-query redirect surface.
+- Do not describe AIP usage-based LLM and MCP gateway as still `/t/platforms/aip/*` preview-only pages. On latest main, `/platforms/aip/usage-based-llm` and `/platforms/aip/mcp-gateway` are indexable public local pages, and legacy `/platform/ai/aip/*` routes redirect to those public local routes.
+- Do not treat document-style publication families as route-local authoring backlog. They belong to the MDX/publication track.
+- Do not treat the new MDX collection inventory docs as expanding this page's scope. Those docs describe the publication/content track that this page excludes.
+- Do not treat deleted legacy `/posts/**` routes as remaining public migration candidates.
 - Do not collapse legal, company, platform/service, and pricing pages into one generic primitive family. They share the route-local authoring principle, but each family has a different UI and interaction contract.
 
 ## Conclusion
 
-`Route-Local Authoring` should now be read as a narrow non-MDX page-authoring and public-rollout tracker.
+`Route-Local Authoring` should now be read as a narrow non-MDX page authoring and public rollout tracker.
 
-Latest main has already made the main reference pages, company pages, legal/policy pages, contact flow, and developer guidance much closer to the intended model. Legal/cookie pages that older wiki wording treated as remaining rollout work are now public local pages.
+On latest main, the main reference pages, company pages, legal/policy pages, contact flow, AIP/ACP/FDE platform-service public pages, AIP/ACP integrations public pages, and developer guidance are closer to the intended model. Pages previously classified as remaining work, including legal/cookie pages, AIP landing/integrations, ACP landing/integrations, and FDE, have been promoted to public local pages.
 
-The remaining work is mainly platform/service public route taxonomy, AIP/ACP preview-page public canonical rollout, ACP integrations route choice, and the scope decision for pricing/plans and key-values.
+The remaining work is mainly whether to roll out ACP child pages as public local pages, the `/services/aip` alias policy, and scope decisions for pricing/plans and key-values candidates.
