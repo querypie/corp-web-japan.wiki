@@ -13,6 +13,7 @@
 - Migration / Authoring
   - [Route Local Authoring](Route-Local-Authoring)
   - [Route Local Authoring ko](Route-Local-Authoring-ko)
+  - [Route Local Authoring kimi](Route-Local-Authoring-kimi)
   - [Website Migration Plan](Website-Migration-Plan)
   - [Website Migration Plan ko](Website-Migration-Plan-ko)
   - [Website Migration Plan ja](Website-Migration-Plan-ja)
