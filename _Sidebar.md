@@ -13,7 +13,6 @@
 - Migration / Authoring
   - [Route Local Authoring](Route-Local-Authoring)
   - [Route Local Authoring ko](Route-Local-Authoring-ko)
-  - [Route Local Authoring kimi](Route-Local-Authoring-kimi)
   - [Website Migration Plan](Website-Migration-Plan)
   - [Website Migration Plan ko](Website-Migration-Plan-ko)
   - [Website Migration Plan ja](Website-Migration-Plan-ja)
@@ -29,3 +28,4 @@
     - [May 14](Vercel-Runtime-Log---May-14)
     - [May 15](Vercel-Runtime-Log---May-15)
     - [May 16](Vercel-Runtime-Log---May-16)
+    - [May 17](Vercel-Runtime-Log---May-17)

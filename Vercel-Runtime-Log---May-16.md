@@ -13,6 +13,7 @@ Reference pages:
 - [Vercel Runtime Log - May 13](Vercel-Runtime-Log---May-13)
 - [Vercel Runtime Log - May 14](Vercel-Runtime-Log---May-14)
 - [Vercel Runtime Log - May 15](Vercel-Runtime-Log---May-15)
+- [Vercel Runtime Log - May 17](Vercel-Runtime-Log---May-17)
 Product repo main snapshot used for this audit: `9833fda3c1b4a0624b06b9b0bfa3633260d34e61` (`docs: add MDX collection inventory (#543)`)
 Vercel project: `corp-web-japan`
 
