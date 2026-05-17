@@ -9,10 +9,10 @@ The classification is based on whether the existing public content/functionality
 ## Baseline
 
 - Goal: replace the current Japan website at `https://www.querypie.com/ja` with `corp-web-japan`
-- Baseline snapshot: latest `origin/main` checked at 2026-05-17 01:30:49 KST
-- Baseline SHA: `ec651e16a2ea65978023bc415645ebedbc65a479`
-- Baseline commit time: `2026-05-17 00:57:53 KST`
-- Baseline commit title: `feat: publish ACP platform pages (#559)`
+- Baseline snapshot: latest `origin/main` at 2026-05-17 22:11:28 KST
+- Baseline SHA: `62cd9dc800df86c90eca967e8fb4fe37464394e5`
+- Baseline commit time: `2026-05-17 22:11:28 KST`
+- Baseline commit title: `fix: align ACP child FAQ UI with live page (#570)`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -20,20 +20,22 @@ This page is based on the actual route/content/sitemap implementation at the SHA
 
 ## Executive summary
 
-Replacement readiness has advanced significantly on latest `main`.
+Replacement readiness has advanced again on latest `main`.
 
-- Company pages, legal/policy pages, and AIP/ACP/FDE platform-service pages have been promoted to public local routes.
-- Resource, publication, demo, and event families already have local public list/detail flows.
+- Four ACP child pages have been promoted from preview-only routes to public local routes.
+- The public `/platform/security/*` routes now redirect to local `/platforms/acp/*` canonical routes instead of upstream `querypie.com/ja`.
+- The plans/pricing preview has also been promoted to public local routes at `/plans`, `/plans/aip`, and `/plans/acp`; `/pricing` redirects to `/plans`.
+- Company pages, legal/policy pages, AIP/ACP/FDE platform-service pages, and publication/resource/demo/event families continue to use local public routes.
 - The remaining migration blockers are now much narrower:
-  - Four ACP child pages have preview pages, but their public `/platform/security/*` routes still redirect upstream to `querypie.com/ja`.
   - `/services/aip` and `/platform/ai/aihub` still redirect to the upstream AIP page.
-  - Pricing/plans and key-values still require public-scope decisions.
+  - `key-values` still requires a scope decision before it can be treated as part of the public replacement scope.
+  - `/privacy-policy` and `/terms-of-service` are public local pages, but they are still absent from static sitemap entries, so indexing policy needs confirmation.
 
-In short, most public surfaces are now local. The remaining work is concentrated around a few platform/security aliases and pricing/key-values scope decisions.
+In short, most public surfaces and plans/pricing are now local. The remaining work is concentrated around AIP legacy/service aliases and the key-values scope decision.
 
 ## Readiness at a glance
 
-- Major public entrypoints already owned locally by `corp-web-japan`: 28
+- Major public entrypoints already owned locally by `corp-web-japan`: 35
   - `/`
   - `/solutions/ai-crew`, `/solutions/ai-dashi`
   - `/blog`, `/whitepapers`, `/news`, `/resources`, `/events`
@@ -42,22 +44,28 @@ In short, most public surfaces are now local. The remaining work is concentrated
   - `/contact-us`
   - `/about-us`, `/certifications`
   - `/cookie-preference`, `/eula`, `/privacy-policy`, `/terms-of-service`
+  - `/plans`, `/plans/aip`, `/plans/acp`
   - `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`
   - `/platforms/acp`, `/platforms/acp/integrations`
+  - `/platforms/acp/database-access-controller`, `/platforms/acp/kubernetes-access-controller`, `/platforms/acp/system-access-controller`, `/platforms/acp/web-access-controller`
   - `/services/fde`
-- Public routes still redirecting upstream to `querypie.com/ja`: 6
+- Public routes still redirecting upstream to `querypie.com/ja`: 2
   - `/services/aip`
   - `/platform/ai/aihub`
-  - `/platform/security/database-access-controller`
-  - `/platform/security/kubernetes-access-controller`
-  - `/platform/security/system-access-controller`
-  - `/platform/security/web-access-controller`
-- Preview/local-only entrypoints still under `/t/*`: 7
-  - `/t/platforms/acp/database-access-controller`
-  - `/t/platforms/acp/kubernetes-access-controller`
-  - `/t/platforms/acp/system-access-controller`
-  - `/t/platforms/acp/web-access-controller`
-  - `/t/plans`, `/t/plans/aip`, `/t/plans/acp`
+- Main compatibility routes that redirect to local public canonical routes:
+  - `/services/acp` → `/platforms/acp`
+  - `/platform/ai/aip` → `/platforms/aip`
+  - `/platform/ai/aip/fde-services` → `/services/fde`
+  - `/platform/ai/aip/usage-based-llm` → `/platforms/aip/usage-based-llm`
+  - `/platform/ai/aip/mcp-gateway` → `/platforms/aip/mcp-gateway`
+  - `/platform/security/database-access-controller` → `/platforms/acp/database-access-controller`
+  - `/platform/security/kubernetes-access-controller` → `/platforms/acp/kubernetes-access-controller`
+  - `/platform/security/system-access-controller` → `/platforms/acp/system-access-controller`
+  - `/platform/security/web-access-controller` → `/platforms/acp/web-access-controller`
+  - `/pricing` → `/plans`
+- Preview/local-only migration entrypoints still under `/t/*`: 0
+  - Previous `/t/platforms/acp/*` routes have been promoted to `/platforms/acp/*` public pages.
+  - Previous `/t/plans/*` routes have been promoted to `/plans/*` public pages.
 - Local/public detail-route families already implemented: 11
   - `/blog/:id/:slug`
   - `/whitepapers/:id/:slug`
@@ -73,18 +81,20 @@ In short, most public surfaces are now local. The remaining work is concentrated
 
 ## What changed since the previous version
 
-- Company rollout is complete: `/about-us` and `/certifications` are public local `page.tsx` routes.
-- Legal/policy rollout is complete: `/cookie-preference`, `/eula`, `/privacy-policy`, `/privacy-policy/:slug`, and `/terms-of-service` are public local routes.
-- Platform/service rollout moved forward substantially:
-  - `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/aip/usage-based-llm`, and `/platforms/aip/mcp-gateway` are public local routes.
-  - `/platforms/acp` and `/platforms/acp/integrations` are public local routes.
-  - `/services/fde` is a public local route.
-  - `/services/acp`, `/platform/ai/aip`, `/platform/ai/aip/fde-services`, `/platform/ai/aip/usage-based-llm`, and `/platform/ai/aip/mcp-gateway` redirect to local canonical routes.
-- Remaining upstream redirect scope is smaller:
-  - `/services/aip` and `/platform/ai/aihub` still redirect to the upstream AIP page.
-  - Four ACP child public routes under `/platform/security/*` still redirect to upstream ACP solution pages.
-- Remaining `/t/*` preview scope is smaller:
-  - The remaining public-rollout candidates are four ACP child pages and three plans/pricing preview routes.
+- ACP child rollout is complete.
+  - `/platforms/acp/database-access-controller`, `/platforms/acp/kubernetes-access-controller`, `/platforms/acp/system-access-controller`, and `/platforms/acp/web-access-controller` are public local `page.tsx` routes.
+  - Existing `/platform/security/*` routes now redirect to the matching `/platforms/acp/*` route with 307 instead of redirecting upstream.
+  - All four public local routes are included in `src/app/sitemap.ts` static routes.
+- Plans/pricing rollout is complete.
+  - `/plans`, `/plans/aip`, and `/plans/acp` are public local `page.tsx` routes.
+  - `/pricing` redirects to `/plans` with 307.
+  - `/pricing/calculator` is still a `notFound()` helper page and is not treated as a separate public calculator implementation.
+- Remaining upstream redirect scope is smaller.
+  - Only `/services/aip` and `/platform/ai/aihub` remain as major public replacement gaps redirecting to the upstream AIP page.
+- The preview `/t/*` migration backlog is cleared.
+  - ACP child pages and plans/pricing preview routes that were previously under `/t/*` have all been promoted to public routes.
+- Previously completed state remains stable.
+  - Company, legal/policy, publications, resources, use-cases/demos, events, AIP main/integrations/feature pages, ACP main/integrations, and FDE remain on local public routes.
 
 ## Dashboard
 
@@ -106,10 +116,10 @@ In short, most public surfaces are now local. The remaining work is concentrated
 | AIP demos | local public list + local detail family | 1 MDX file, [`/demo/aip`](https://stage.querypie.ai/demo/aip) | migrated | keep as-is | Done |
 | ACP demos | local public list + local detail family | 26 MDX files, [`/demo/acp`](https://stage.querypie.ai/demo/acp) | migrated | keep as-is | Done |
 | Events | local public list + local detail family | 27 MDX files, 4 hidden/redirect records | migrated | keep intentional redirect records | Done |
-| AIP platform | local public pages, one upstream alias remains | [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations); `/services/aip` redirects upstream | mostly migrated | decide `/services/aip` alias policy | P0 / policy |
-| ACP platform | landing/integrations local; child pages partial | [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations); `/platform/security/*` redirects upstream | partial | decide ACP child page public rollout | P0 |
+| Plans / pricing | local public pages | [`/plans`](https://stage.querypie.ai/plans), [`/plans/aip`](https://stage.querypie.ai/plans/aip), [`/plans/acp`](https://stage.querypie.ai/plans/acp); `/pricing` redirects to `/plans` | migrated | keep as-is; keep `/pricing/calculator` as helper `notFound()` | Done |
+| AIP platform | local public pages, two upstream aliases remain | [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations), [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm), [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway); `/services/aip`, `/platform/ai/aihub` redirect upstream | mostly migrated | decide AIP alias policy | P0 / policy |
+| ACP platform | landing/integrations/child pages local | [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations), `/platforms/acp/*` child pages | migrated | keep as-is | Done |
 | FDE service | local public page | [`/services/fde`](https://stage.querypie.ai/services/fde) | migrated | keep as-is | Done |
-| Plans / pricing | preview only | [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp); `/pricing/calculator` is `notFound()` | scope decision needed | decide public pricing/plans route strategy | P1 |
 | Key values | no local page | no dedicated route on latest main | scope decision needed | decide whether it belongs to Japan-site scope | P2 |
 
 ## Family-by-family detail
@@ -125,41 +135,34 @@ In short, most public surfaces are now local. The remaining work is concentrated
 - [`/resources`](https://stage.querypie.ai/resources), [`/introduction-deck`](https://stage.querypie.ai/introduction-deck), [`/glossary`](https://stage.querypie.ai/glossary), [`/manuals`](https://stage.querypie.ai/manuals) — local public resource hub and resource detail families
 - [`/use-cases`](https://stage.querypie.ai/use-cases), [`/demo/aip`](https://stage.querypie.ai/demo/aip), [`/demo/acp`](https://stage.querypie.ai/demo/acp) — local public use-case/demo list/detail routes
 - [`/events`](https://stage.querypie.ai/events) — local public list plus `/events/:id/:slug` detail family
+- [`/plans`](https://stage.querypie.ai/plans), [`/plans/aip`](https://stage.querypie.ai/plans/aip), [`/plans/acp`](https://stage.querypie.ai/plans/acp) — plans/pricing pages promoted to public local routes
 - [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations), [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm), [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway) — core AIP platform public local routes
-- [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations) — ACP landing/integrations public local routes
+- [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations), [`/platforms/acp/database-access-controller`](https://stage.querypie.ai/platforms/acp/database-access-controller), [`/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/platforms/acp/kubernetes-access-controller), [`/platforms/acp/system-access-controller`](https://stage.querypie.ai/platforms/acp/system-access-controller), [`/platforms/acp/web-access-controller`](https://stage.querypie.ai/platforms/acp/web-access-controller) — ACP landing/integrations/child pages promoted to public local routes
 - [`/services/fde`](https://stage.querypie.ai/services/fde) — FDE public local route
 
 ### Public routes that still redirect upstream
 
 - [`/services/aip`](https://stage.querypie.ai/services/aip) still redirects to upstream `https://www.querypie.com/ja/solutions/aip`.
 - [`/platform/ai/aihub`](https://stage.querypie.ai/platform/ai/aihub) still redirects to the upstream AIP page.
-- ACP child pages still redirect upstream:
-  - [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller)
-  - [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller)
-  - [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller)
-  - [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller)
 
 ### Scope decisions still needed
 
-- Plans / pricing: `/t/plans`, `/t/plans/aip`, and `/t/plans/acp` exist as preview routes. `/pricing/calculator` is only a `notFound()` helper page.
-- Key values: latest main has no Japan-site local public counterpart.
+- Key values: latest main has no Japan-site local public counterpart. Decide whether it must be included in the current `querypie.com/ja` replacement scope.
 
 ## Recommended migration order
 
-### P0 — remaining public replacement blockers
+### P0 — remaining public replacement blocker
 
-1. Decide ACP child page public rollout.
-2. Decide AIP legacy/service alias policy for `/services/aip` and `/platform/ai/aihub`.
+1. Decide AIP legacy/service alias policy for `/services/aip` and `/platform/ai/aihub`.
 
-### P1 — public scope decisions
+### P1 — public scope / indexing follow-up
 
-1. Decide public route strategy for plans/pricing.
+1. Decide whether `key-values` belongs to Japan-site replacement scope.
 2. Follow up on sitemap/indexing policy. `/privacy-policy` and `/terms-of-service` are public local pages but are not static entries in latest `src/app/sitemap.ts`.
 
 ### P2 — optional scope
 
-1. Decide whether `key-values` belongs to Japan-site replacement scope.
-2. Only clean long-tail compatibility redirects when there is evidence of a wrong or broken target.
+1. Only clean long-tail compatibility redirects when there is evidence of a wrong or broken target.
 
 ## Suggested swim-lane view
 
@@ -173,23 +176,23 @@ flowchart LR
     D5[Resources]
     D6[Use cases + demos]
     D7[Events]
-    D8[AIP / ACP main + integrations]
-    D9[FDE]
+    D8[Plans / pricing]
+    D9[AIP / ACP main + integrations]
+    D10[ACP child pages]
+    D11[FDE]
   end
 
-  subgraph P0[P0 / remaining public replacement blockers]
-    P01[ACP child pages<br/>/platform/security/*]
-    P02[AIP aliases<br/>/services/aip<br/>/platform/ai/aihub]
+  subgraph P0[P0 / remaining public replacement blocker]
+    P01[AIP aliases<br/>/services/aip<br/>/platform/ai/aihub]
   end
 
-  subgraph P1[P1 / scope decision]
-    P11[Plans / pricing<br/>/t/plans/*]
+  subgraph P1[P1 / scope / indexing decision]
+    P11[Key values]
     P12[Sitemap / indexing policy]
   end
 
   subgraph P2[P2 / optional]
-    P21[Key values]
-    P22[Long-tail redirects]
+    P21[Long-tail redirects]
   end
 ```
 
@@ -198,9 +201,9 @@ flowchart LR
 If the question is “Can `corp-web-japan` already replace `querypie.com/ja` on latest `origin/main`?”, the answer is:
 
 - Most public surfaces have already been replaced locally.
-- A few upstream redirects and scope decisions still remain before full replacement.
-- The most important blockers are ACP child page public rollout and AIP legacy/service alias policy.
-- Pricing/plans and key-values are public-scope decisions rather than clear migration blockers.
+- ACP child pages and plans/pricing, which were previous blockers, have also been promoted to public local routes.
+- For full replacement, `/services/aip` and `/platform/ai/aihub` upstream redirects and the `key-values` scope decision still remain.
+- Sitemap inclusion for `/privacy-policy` and `/terms-of-service` is an indexing-policy follow-up rather than a migration blocker.
 
 ## Evidence files checked
 
@@ -216,21 +219,26 @@ If the question is “Can `corp-web-japan` already replace `querypie.com/ja` on 
 - `src/app/privacy-policy/page.tsx`
 - `src/app/privacy-policy/[slug]/page.tsx`
 - `src/app/terms-of-service/page.tsx`
+- `src/app/plans/page.tsx`
+- `src/app/plans/aip/page.tsx`
+- `src/app/plans/acp/page.tsx`
+- `src/app/pricing/route.ts`
+- `src/app/pricing/calculator/page.tsx`
 - `src/app/platforms/aip/page.tsx`
 - `src/app/platforms/aip/integrations/page.tsx`
 - `src/app/platforms/aip/usage-based-llm/page.tsx`
 - `src/app/platforms/aip/mcp-gateway/page.tsx`
 - `src/app/platforms/acp/page.tsx`
 - `src/app/platforms/acp/integrations/page.tsx`
+- `src/app/platforms/acp/database-access-controller/page.tsx`
+- `src/app/platforms/acp/kubernetes-access-controller/page.tsx`
+- `src/app/platforms/acp/system-access-controller/page.tsx`
+- `src/app/platforms/acp/web-access-controller/page.tsx`
 - `src/app/services/aip/route.ts`
 - `src/app/services/acp/route.ts`
 - `src/app/services/fde/page.tsx`
 - `src/app/platform/ai/aihub/route.ts`
 - `src/app/platform/security/*/route.ts`
-- `src/app/t/platforms/acp/*/page.tsx`
-- `src/app/t/plans/page.tsx`
-- `src/app/t/plans/aip/page.tsx`
-- `src/app/t/plans/acp/page.tsx`
 - `src/app/blog/page.tsx`, `src/app/whitepapers/page.tsx`, `src/app/news/page.tsx`
 - `src/app/resources/page.tsx`, `src/app/introduction-deck/page.tsx`, `src/app/glossary/page.tsx`, `src/app/manuals/page.tsx`
 - `src/app/use-cases/page.tsx`, `src/app/demo/aip/page.tsx`, `src/app/demo/acp/page.tsx`, `src/app/events/page.tsx`
