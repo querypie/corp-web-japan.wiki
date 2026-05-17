@@ -185,6 +185,43 @@ The following remain route-decision or scope-decision items.
 | Plans / pricing | previews [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp); `/pricing/calculator` is a `notFound()` helper page | partial / scope decision | Decide the public pricing/plans route strategy |
 | Key values | no local counterpart on latest main | scope decision needed | Decide whether it belongs in Japan-site scope |
 
+## Route-local authoring evaluation
+
+This evaluation is based on both the implementation already merged into latest `origin/main` and the implementation results in open PRs that have not yet been merged. In other words, rows with PR links reflect the expected route-local authoring state once those PRs are merged.
+
+Evaluation criteria:
+
+- `High`: the route directly shows the main copy, CTA intent, section order, and page composition, while section modules focus on UI primitives, layout, and interaction.
+- `Medium`: the route owns the basic copy, but large data blobs, generated catalogs, or compressed helper contracts make it hard for reviewers to read the page meaning.
+- `Scope decision`: the next work cannot be decided by authoring quality alone because the public local page or local counterpart route scope still needs to be decided.
+- `N/A`: the item is outside this page's non-MDX route-local page evaluation scope, or no local page exists yet.
+
+| Page family | Route-local authoring evaluation | Basis | Related PR |
+| --- | --- | --- | --- |
+| Home | High | `src/app/page.tsx` directly composes the hero, solution choices, roadmap, platform requirements, security, whitepaper, and final CTA flow. | Existing merged baseline |
+| AI Crew solution | High | `src/app/solutions/ai-crew/page.tsx` shows the main section copy and order directly in the route, while section files own UI primitives and interaction. | Existing merged baseline |
+| AI Dashi solution | High | `src/app/solutions/ai-dashi/page.tsx` keeps the release flow, risk, support, enterprise-ready, and other main narrative in route-local JSX. | Existing merged baseline |
+| About Us | High | Company-page primitives own only the UI, while timeline, leadership, and location copy are readable through the route's JSX composition. | Existing merged baseline |
+| Certifications | High | Certification-page copy and certification card data live in the route, while the shared company/certification section module owns the rendering shell. | Existing merged baseline |
+| Contact Us | High | `src/app/contact-us/page.tsx` owns the page intro and form composition, while form implementation is separated into a section module. | Existing merged baseline |
+| Cookie preference | High | The route owns the legal-style intro and preference-list composition, while toggle state is isolated in the client section module. | Existing merged baseline |
+| EULA | High | The route-adjacent `content.mdx` owns the document body, while `page.tsx` thinly connects the legal document shell and metadata. | Existing merged baseline |
+| Privacy Policy | High | Versioned MDX records own the document body, while the route owns latest aliasing, version canonicalization, metadata, and document shell wiring. | Existing merged baseline |
+| Terms of Service | High | The route-adjacent `content.mdx` frontmatter/body owns the document content, while the route focuses on legal shell wiring. | Existing merged baseline |
+| AIP platform main | High | The `/platforms/aip` route directly shows platform narrative and CTA composition, while the AIP section module owns layout primitives. | Existing merged baseline |
+| AIP integrations | High | The route owns the hero, category catalog, product catalog, and filtering entrypoint, while the shared integration section module owns filter/grid UI. | Existing merged baseline |
+| AIP usage-based LLM | High | The route directly owns page copy and feature composition, while the section module owns rendering primitives and media layout. | Existing merged baseline |
+| AIP MCP gateway | High | The route owns MCP gateway copy, media, and feature composition, while the section module owns UI primitives. | Existing merged baseline |
+| ACP platform main | High | The route owns the ACP narrative and feature-browser composition, while interactive browser state is isolated in a dedicated client section module. | Existing merged baseline |
+| ACP integrations | High after open PR | Existing main already has a route-local catalog, but readability was lower because of a generated JSON-style product blob. The open PR cleans the catalog into normal TypeScript object literals and adds regression tests. | [PR #560](https://github.com/querypie/corp-web-japan/pull/560) |
+| FDE service | High | The route directly owns FDE service copy and section composition, while the section module focuses on page-specific layout primitives. | Existing merged baseline |
+| ACP DAC | High for preview authoring / Scope decision for rollout | The `/t/platforms/acp/database-access-controller` preview route uses route-authored JSX and ACP static primitives. Public local rollout remains a separate decision. | Existing merged baseline |
+| ACP KAC | High for preview authoring / Scope decision for rollout | The `/t/platforms/acp/kubernetes-access-controller` preview route uses route-authored JSX and ACP static primitives. Public local rollout remains a separate decision. | Existing merged baseline |
+| ACP SAC | High for preview authoring / Scope decision for rollout | The `/t/platforms/acp/system-access-controller` preview route uses route-authored JSX and ACP static primitives. Public local rollout remains a separate decision. | Existing merged baseline |
+| ACP WAC | High for preview authoring / Scope decision for rollout | The `/t/platforms/acp/web-access-controller` preview route uses route-authored JSX and ACP static primitives. Public local rollout remains a separate decision. | Existing merged baseline |
+| Plans / pricing | High for preview authoring / Scope decision for public route | `/t/plans/aip` and `/t/plans/acp` keep pricing cards and comparison composition in route-local JSX. The public pricing route strategy is a separate scope decision. | Existing merged baseline |
+| Key values | N/A / Scope decision | Latest main has no local counterpart page, so there is no implementation to evaluate for route-local authoring yet. Decide first whether this belongs in Japan-site scope. | None |
+
 ## Current priority order
 
 Based on latest main, the most natural order is:
