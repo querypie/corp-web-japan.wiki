@@ -13,9 +13,9 @@
 ## 기준 스냅샷
 
 - 대상 저장소: `querypie/corp-web-japan`
-- latest `origin/main`: `ec651e16a2ea65978023bc415645ebedbc65a479`
-- commit time: `2026-05-17 00:57:53 +0900`
-- commit title: `feat: publish ACP platform pages (#559)`
+- latest `origin/main`: `62cd9dc800df86c90eca967e8fb4fe37464394e5`
+- commit time: `2026-05-17 22:11:28 +0900`
+- commit title: `fix: align ACP child FAQ UI with live page (#570)`
 - 기준 확인 URL: [https://stage.querypie.ai/](https://stage.querypie.ai/)
 - 참조 사이트: [https://www.querypie.com/ja](https://www.querypie.com/ja)
 
@@ -66,8 +66,10 @@
 - `src/app/page.tsx`
 - `src/app/about-us/page.tsx`
 - `src/app/platforms/acp/page.tsx`
+- `src/app/platforms/acp/database-access-controller/page.tsx`
+- `src/app/plans/page.tsx`
 
-참고: 일부 developer guide의 예시 링크는 route-local refactor 당시의 commit-pinned `/t/platforms/acp` 파일을 historical reference로 유지합니다. 최신 `origin/main`의 현재 public route 기준점은 `src/app/platforms/acp/page.tsx`입니다.
+참고: 일부 developer guide의 예시 링크는 route-local refactor 당시의 commit-pinned `/t/platforms/acp` 파일을 historical reference로 유지합니다. 최신 `origin/main`의 현재 public route 기준점은 `src/app/platforms/acp/page.tsx`와 public ACP child route files입니다.
 
 ## 명시적 제외 범위
 
@@ -117,6 +119,13 @@
 - [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway)
 - [`/platforms/acp`](https://stage.querypie.ai/platforms/acp)
 - [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations)
+- [`/platforms/acp/database-access-controller`](https://stage.querypie.ai/platforms/acp/database-access-controller)
+- [`/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/platforms/acp/kubernetes-access-controller)
+- [`/platforms/acp/system-access-controller`](https://stage.querypie.ai/platforms/acp/system-access-controller)
+- [`/platforms/acp/web-access-controller`](https://stage.querypie.ai/platforms/acp/web-access-controller)
+- [`/plans`](https://stage.querypie.ai/plans)
+- [`/plans/aip`](https://stage.querypie.ai/plans/aip)
+- [`/plans/acp`](https://stage.querypie.ai/plans/acp)
 - [`/services/fde`](https://stage.querypie.ai/services/fde)
 
 중요한 최신 main 기준점은 다음과 같습니다.
@@ -125,17 +134,15 @@
 - `/eula`와 `/terms-of-service`는 public route이며 route-adjacent `content.mdx`를 사용합니다.
 - `/privacy-policy`와 `/privacy-policy/:slug`도 public route이며 `src/content/privacy-policy/*.mdx` version records를 사용합니다.
 - `/contact-us`는 단순 redirect가 아니라 `/contact-us/submit`을 포함한 실제 local page + submit flow를 보유합니다.
-- `src/app/sitemap.ts`에는 static route로 `/cookie-preference`, `/eula`, `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/acp`, `/platforms/acp/integrations`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`, `/services/fde`, `/use-cases`가 포함되어 있습니다. `/privacy-policy`와 `/terms-of-service`는 현재 local public page이지만, sitemap static entry에는 아직 포함되어 있지 않습니다.
+- `src/app/sitemap.ts`에는 static route로 `/cookie-preference`, `/eula`, `/plans`, `/plans/aip`, `/plans/acp`, `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/acp`, `/platforms/acp/integrations`, `/platforms/acp/database-access-controller`, `/platforms/acp/kubernetes-access-controller`, `/platforms/acp/system-access-controller`, `/platforms/acp/web-access-controller`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`, `/services/fde`, `/use-cases`가 포함되어 있습니다. `/privacy-policy`와 `/terms-of-service`는 현재 local public page이지만, sitemap static entry에는 아직 포함되어 있지 않습니다.
 
-### preview 구현은 있으나 public canonical이 아직 upstream redirect인 페이지
+### 아직 public replacement 결정이 남은 비-MDX 페이지
 
-다음 경로는 local preview 구현이 있지만, 대응 public route는 아직 `www.querypie.com/ja`로 redirect되거나 public canonical 결정이 끝나지 않았습니다.
+latest main에서 ACP child pages와 plans/pricing은 더 이상 preview-only나 upstream redirect 상태가 아닙니다. 현재 남은 public replacement 결정 대상은 다음처럼 좁아졌습니다.
 
-- [`/t/platforms/acp/database-access-controller`](https://stage.querypie.ai/t/platforms/acp/database-access-controller), public redirect [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller)
-- [`/t/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/t/platforms/acp/kubernetes-access-controller), public redirect [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller)
-- [`/t/platforms/acp/system-access-controller`](https://stage.querypie.ai/t/platforms/acp/system-access-controller), public redirect [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller)
-- [`/t/platforms/acp/web-access-controller`](https://stage.querypie.ai/t/platforms/acp/web-access-controller), public redirect [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller)
-- [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp), public canonical route는 아직 미정
+- [`/services/aip`](https://stage.querypie.ai/services/aip) — 아직 upstream `https://www.querypie.com/ja/solutions/aip`로 redirect됩니다.
+- [`/platform/ai/aihub`](https://stage.querypie.ai/platform/ai/aihub) — 아직 upstream AIP page로 redirect됩니다.
+- `key-values` — latest main에 local 대응 page가 없어 일본 사이트 범위 포함 여부 결정이 필요합니다.
 
 중요한 최신 main 기준점은 다음과 같습니다.
 
@@ -144,17 +151,16 @@
 - FDE도 `/services/fde` public local page로 승격되었고, legacy `/platform/ai/aip/fde-services`는 `/services/fde`로 307 redirect합니다.
 - `/platform/ai/aip`는 `/platforms/aip`로 307 redirect하지만, `/services/aip`는 아직 upstream `www.querypie.com/ja/solutions/aip`로 redirect합니다.
 - `/services/acp`는 `/platforms/acp`로 307 redirect합니다.
-- ACP child pages는 여전히 `/t/platforms/acp/*` preview pages가 존재하지만, public `/platform/security/*` routes는 upstream redirect-only 상태입니다.
+- ACP child pages는 `/platforms/acp/*` public local pages로 승격되었고, public `/platform/security/*` routes는 대응 `/platforms/acp/*` canonical routes로 307 redirect합니다.
 - AIP usage-based LLM과 MCP gateway는 이미 public local route `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`이고, legacy `/platform/ai/aip/*` 경로는 해당 public local route로 307 redirect합니다.
-- plans preview는 이제 `/t/plans/aip`, `/t/plans/acp`로 분리되어 있습니다. `/t/plans`는 AIP view를 기본으로 보여주고, legacy `?aip` / `?acp` query 사용은 해당 child preview route로 redirect합니다.
+- plans/pricing은 `/plans`, `/plans/aip`, `/plans/acp` public local routes로 승격되었고, `/pricing`은 `/plans`로 307 redirect합니다. `/pricing/calculator`는 여전히 `notFound()` helper page입니다.
 
 ### 아직 standalone 비-MDX local page가 없는 항목
 
 다음은 route decision 또는 scope decision 상태로 남아 있습니다.
 
-- ACP child pages(`/platform/security/*`)의 public local rollout
+- `/services/aip`와 `/platform/ai/aihub`의 AIP legacy/service alias 정책 결정
 - 일본 사이트에 계속 필요하다면 `corp-web-app` 전용 `/ja/key-values`의 local 대응 페이지
-- 현재 `/t/plans`, `/t/plans/aip`, `/t/plans/acp` preview를 넘어서는 pricing/plans public route 전략
 - `/pricing/calculator`는 현재 `notFound()` helper page이므로 public pricing implementation으로 보지 않습니다.
 
 ## 비-MDX public page 인벤토리
@@ -177,12 +183,12 @@
 | AIP MCP gateway | public [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway), legacy redirect [`/platform/ai/aip/mcp-gateway`](https://stage.querypie.ai/platform/ai/aip/mcp-gateway) | migrated | public local route와 sitemap entry 유지 |
 | ACP platform main | public [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), local redirect [`/services/acp`](https://stage.querypie.ai/services/acp) | migrated | public local route와 sitemap entry 유지 |
 | ACP integrations | public [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations) | migrated | public local route와 sitemap entry 유지 |
+| ACP DAC | public [`/platforms/acp/database-access-controller`](https://stage.querypie.ai/platforms/acp/database-access-controller), legacy redirect [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller) | migrated | public local route와 sitemap entry 유지 |
+| ACP KAC | public [`/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/platforms/acp/kubernetes-access-controller), legacy redirect [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller) | migrated | public local route와 sitemap entry 유지 |
+| ACP SAC | public [`/platforms/acp/system-access-controller`](https://stage.querypie.ai/platforms/acp/system-access-controller), legacy redirect [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller) | migrated | public local route와 sitemap entry 유지 |
+| ACP WAC | public [`/platforms/acp/web-access-controller`](https://stage.querypie.ai/platforms/acp/web-access-controller), legacy redirect [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller) | migrated | public local route와 sitemap entry 유지 |
+| Plans / pricing | public [`/plans`](https://stage.querypie.ai/plans), [`/plans/aip`](https://stage.querypie.ai/plans/aip), [`/plans/acp`](https://stage.querypie.ai/plans/acp); `/pricing`은 `/plans`로 redirect, `/pricing/calculator`는 `notFound()` helper page | migrated | public local route와 sitemap entry 유지 |
 | FDE service | public [`/services/fde`](https://stage.querypie.ai/services/fde), legacy redirect [`/platform/ai/aip/fde-services`](https://stage.querypie.ai/platform/ai/aip/fde-services) | migrated | public local route와 sitemap entry 유지 |
-| ACP DAC | preview [`/t/platforms/acp/database-access-controller`](https://stage.querypie.ai/t/platforms/acp/database-access-controller), public redirect [`/platform/security/database-access-controller`](https://stage.querypie.ai/platform/security/database-access-controller) | partial | preview를 public local route로 승격할지 결정 |
-| ACP KAC | preview [`/t/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/t/platforms/acp/kubernetes-access-controller), public redirect [`/platform/security/kubernetes-access-controller`](https://stage.querypie.ai/platform/security/kubernetes-access-controller) | partial | preview를 public local route로 승격할지 결정 |
-| ACP SAC | preview [`/t/platforms/acp/system-access-controller`](https://stage.querypie.ai/t/platforms/acp/system-access-controller), public redirect [`/platform/security/system-access-controller`](https://stage.querypie.ai/platform/security/system-access-controller) | partial | preview를 public local route로 승격할지 결정 |
-| ACP WAC | preview [`/t/platforms/acp/web-access-controller`](https://stage.querypie.ai/t/platforms/acp/web-access-controller), public redirect [`/platform/security/web-access-controller`](https://stage.querypie.ai/platform/security/web-access-controller) | partial | preview를 public local route로 승격할지 결정 |
-| Plans / pricing | preview [`/t/plans`](https://stage.querypie.ai/t/plans), [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip), [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp); `/pricing/calculator`는 `notFound()` helper page | partial / scope decision | public pricing/plans route 전략 결정 |
 | Key values | latest main에서 local 대응 page 없음 | scope decision needed | 일본 사이트 범위 포함 여부 결정 |
 
 ## Route-local authoring 평가 결과
@@ -213,29 +219,24 @@
 | AIP usage-based LLM | High | route가 page copy와 feature composition을 직접 보유하고, section module은 rendering primitive와 media layout을 담당한다. | 기존 병합 기준 |
 | AIP MCP gateway | High | route가 MCP gateway copy, media, feature composition을 소유하고, section module은 UI primitive를 담당한다. | 기존 병합 기준 |
 | ACP platform main | High | route가 ACP narrative와 feature browser composition을 소유하고, interactive browser state는 dedicated client section module에 격리되어 있다. | 기존 병합 기준 |
-| ACP integrations | High after Open PR | 기존 main은 route-local catalog를 보유했지만 generated JSON-style product blob 때문에 읽기성이 낮았다. Open PR은 catalog를 normal TypeScript object literals로 정리하고 회귀 테스트를 추가한다. | [PR #560](https://github.com/querypie/corp-web-japan/pull/560) |
+| ACP integrations | High | route가 integration catalog와 section composition을 직접 소유하고, catalog 표현도 normal TypeScript object literals 기준으로 정리되었다. | 기존 병합 기준 |
 | FDE service | High | route가 FDE service copy와 section composition을 직접 소유하고, section module은 page-specific layout primitive에 집중한다. | 기존 병합 기준 |
-| ACP DAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/database-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
-| ACP KAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/kubernetes-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
-| ACP SAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/system-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
-| ACP WAC | High for preview authoring / Scope decision for rollout | `/t/platforms/acp/web-access-controller` preview route는 route-authored JSX와 ACP static primitives를 사용한다. public local rollout 여부는 별도 결정 사항이다. | 기존 병합 기준 |
-| Plans / pricing | High for preview authoring / Scope decision for public route | `/t/plans/aip`와 `/t/plans/acp`는 pricing cards와 comparison composition을 route-local JSX로 보유한다. public pricing route 전략은 별도 scope decision이다. | 기존 병합 기준 |
+| ACP DAC | High | `/platforms/acp/database-access-controller` public route는 route-authored JSX와 ACP static primitives를 사용한다. | 기존 병합 기준 |
+| ACP KAC | High | `/platforms/acp/kubernetes-access-controller` public route는 route-authored JSX와 ACP static primitives를 사용한다. | 기존 병합 기준 |
+| ACP SAC | High | `/platforms/acp/system-access-controller` public route는 route-authored JSX와 ACP static primitives를 사용한다. | 기존 병합 기준 |
+| ACP WAC | High | `/platforms/acp/web-access-controller` public route는 route-authored JSX와 ACP static primitives를 사용한다. | 기존 병합 기준 |
+| Plans / pricing | High | `/plans/aip`와 `/plans/acp`는 pricing cards와 comparison composition을 route-local JSX로 보유하고, `/plans`는 기본 AIP view와 legacy query redirect를 담당한다. | 기존 병합 기준 |
 | Key values | N/A / Scope decision | latest main에 local 대응 page가 없어 route-local authoring 평가 대상 구현이 없다. 일본 사이트 범위 포함 여부부터 결정해야 한다. | 없음 |
 
 ## 현재 우선순위
 
 latest main 기준으로는 다음 순서가 가장 자연스럽습니다.
 
-1. ACP child pages의 public local rollout 여부 결정
-   - `/t/platforms/acp/database-access-controller` → 현재 `/platform/security/database-access-controller`는 upstream redirect
-   - `/t/platforms/acp/kubernetes-access-controller` → 현재 `/platform/security/kubernetes-access-controller`는 upstream redirect
-   - `/t/platforms/acp/system-access-controller` → 현재 `/platform/security/system-access-controller`는 upstream redirect
-   - `/t/platforms/acp/web-access-controller` → 현재 `/platform/security/web-access-controller`는 upstream redirect
-2. AIP service alias 정책 확인
-   - `/platforms/aip`와 `/platform/ai/aip`는 local canonical/redirect로 정리되었지만, `/services/aip`는 아직 upstream redirect입니다.
-3. `/t/plans`, `/t/plans/aip`, `/t/plans/acp`, pricing, `key-values`를 local public page로 가져갈지 결정
-4. sitemap/SEO policy follow-up
-   - latest main의 sitemap static routes에는 `/cookie-preference`, `/eula`, `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/acp`, `/platforms/acp/integrations`, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`, `/services/fde`, `/use-cases`가 포함되어 있지만, `/privacy-policy`와 `/terms-of-service`는 아직 포함되어 있지 않습니다. 이것이 의도된 indexing 정책인지 별도 확인이 필요합니다.
+1. AIP service alias 정책 확인
+   - `/platforms/aip`와 `/platform/ai/aip`는 local canonical/redirect로 정리되었지만, `/services/aip`와 `/platform/ai/aihub`는 아직 upstream redirect입니다.
+2. `key-values`를 일본 사이트 replacement 범위에 포함할지 결정
+3. sitemap/SEO policy follow-up
+   - latest main의 sitemap static routes에는 `/cookie-preference`, `/eula`, `/plans`, `/plans/aip`, `/plans/acp`, `/platforms/aip`, `/platforms/aip/integrations`, `/platforms/acp`, `/platforms/acp/integrations`, `/platforms/acp/*` child pages, `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`, `/services/fde`, `/use-cases`가 포함되어 있지만, `/privacy-policy`와 `/terms-of-service`는 아직 포함되어 있지 않습니다. 이것이 의도된 indexing 정책인지 별도 확인이 필요합니다.
 
 ## 현재 route-local 기준점
 
@@ -253,9 +254,14 @@ latest main 기준으로는 다음 순서가 가장 자연스럽습니다.
 - [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway)
 - [`/platforms/acp`](https://stage.querypie.ai/platforms/acp)
 - [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations)
+- [`/platforms/acp/database-access-controller`](https://stage.querypie.ai/platforms/acp/database-access-controller)
+- [`/platforms/acp/kubernetes-access-controller`](https://stage.querypie.ai/platforms/acp/kubernetes-access-controller)
+- [`/platforms/acp/system-access-controller`](https://stage.querypie.ai/platforms/acp/system-access-controller)
+- [`/platforms/acp/web-access-controller`](https://stage.querypie.ai/platforms/acp/web-access-controller)
+- [`/plans`](https://stage.querypie.ai/plans)
+- [`/plans/aip`](https://stage.querypie.ai/plans/aip)
+- [`/plans/acp`](https://stage.querypie.ai/plans/acp)
 - [`/services/fde`](https://stage.querypie.ai/services/fde)
-- [`/t/plans/aip`](https://stage.querypie.ai/t/plans/aip)
-- [`/t/plans/acp`](https://stage.querypie.ai/t/plans/acp)
 - [`/solutions/ai-crew`](https://stage.querypie.ai/solutions/ai-crew)
 - [`/solutions/ai-dashi`](https://stage.querypie.ai/solutions/ai-dashi)
 
@@ -270,8 +276,8 @@ latest main 기준으로는 다음 순서가 가장 자연스럽습니다.
 - AIP/ACP landing page를 `/t/platforms/aip`, `/t/platforms/acp` preview-only로 설명하면 안 됩니다. 최신 main은 `/platforms/aip`, `/platforms/acp` public local pages를 사용합니다.
 - AIP integrations와 ACP integrations를 preview-only 또는 route-decision 상태로 설명하면 안 됩니다. 최신 main은 `/platforms/aip/integrations`, `/platforms/acp/integrations` public local pages를 사용합니다.
 - FDE를 `/t/services/fde` preview-only 또는 upstream redirect-only로 설명하면 안 됩니다. 최신 main은 `/services/fde` public local page를 사용합니다.
-- ACP child pages를 “preview 없음” 또는 “not yet migrated”로 설명하면 안 됩니다. 최신 main에는 `/t/platforms/acp/*` preview pages가 있습니다. 단, public `/platform/security/*` routes는 아직 upstream redirect-only입니다.
-- `/t/plans`를 하나의 뭉뚱그린 preview page로만 취급하면 안 됩니다. 최신 main에는 `/t/plans/aip`, `/t/plans/acp` child preview가 있고, `/t/plans`는 AIP 기본 view 및 legacy product query redirect 역할을 합니다.
+- ACP child pages를 preview-only, not yet migrated, 또는 upstream redirect-only로 설명하면 안 됩니다. 최신 main에는 `/platforms/acp/*` public local pages가 있고, public `/platform/security/*` routes는 해당 canonical routes로 redirect합니다.
+- plans/pricing을 preview-only 또는 scope decision으로 설명하면 안 됩니다. 최신 main에는 `/plans`, `/plans/aip`, `/plans/acp` public local pages가 있고, `/pricing`은 `/plans`로 redirect합니다.
 - AIP usage-based LLM과 MCP gateway를 아직 `/t/platforms/aip/*` preview-only page로 설명하면 안 됩니다. 최신 main에서는 `/platforms/aip/usage-based-llm`, `/platforms/aip/mcp-gateway`가 indexable public local page이고, legacy `/platform/ai/aip/*` 경로는 해당 public local route로 redirect합니다.
 - 문서형 publication family를 route-local authoring backlog로 취급하면 안 됩니다. 해당 범위는 MDX/publication track입니다.
 - 새 MDX collection inventory 문서가 이 문서의 scope를 바꾸는 것으로 보면 안 됩니다. 그 문서들은 이 문서에서 제외한 publication/content track을 설명합니다.
@@ -282,6 +288,6 @@ latest main 기준으로는 다음 순서가 가장 자연스럽습니다.
 
 `Route-Local Authoring` 문서는 이제 좁은 의미의 비-MDX page authoring 및 public rollout tracker로 읽어야 합니다.
 
-최신 main에서는 주요 기준 페이지, company page, legal/policy pages, contact flow, AIP/ACP/FDE platform-service public pages, AIP/ACP integrations public pages, 개발자용 guidance가 의도한 모델에 더 가까워졌습니다. 이전 문서에서 남은 작업으로 분류했던 법률/쿠키 페이지, AIP landing/integrations, ACP landing/integrations, FDE는 public local page로 승격되었습니다.
+최신 main에서는 주요 기준 페이지, company page, legal/policy pages, contact flow, AIP/ACP/FDE platform-service public pages, AIP/ACP integrations/child public pages, plans/pricing public pages, 개발자용 guidance가 의도한 모델에 더 가까워졌습니다. 이전 문서에서 남은 작업으로 분류했던 법률/쿠키 페이지, AIP landing/integrations, ACP landing/integrations/child pages, FDE, plans/pricing은 public local page로 승격되었습니다.
 
-남은 작업은 주로 ACP child pages의 public local rollout 여부, `/services/aip` alias 정책, 그리고 pricing/plans 및 key-values 후보군에 대한 scope decision입니다.
+남은 작업은 주로 `/services/aip` 및 `/platform/ai/aihub` alias 정책과 key-values 후보군에 대한 scope decision입니다.
