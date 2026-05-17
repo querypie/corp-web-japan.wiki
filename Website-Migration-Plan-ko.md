@@ -9,10 +9,10 @@
 ## 기준 시점
 
 - 목표: 현재 일본 웹사이트 `https://www.querypie.com/ja` 를 `corp-web-japan`으로 대체
-- 기준 snapshot: 2026-05-17 22:11:28 KST의 latest `origin/main`
-- 기준 SHA: `62cd9dc800df86c90eca967e8fb4fe37464394e5`
-- 기준 commit time: `2026-05-17 22:11:28 KST`
-- 기준 commit title: `fix: align ACP child FAQ UI with live page (#570)`
+- 기준 snapshot: 2026-05-17 22:52:17 KST의 latest `origin/main`
+- 기준 SHA: `f3382958b0ce8c89c93d04ccf689606bc13f1948`
+- 기준 commit time: `2026-05-17 22:46:37 KST`
+- 기준 commit title: `fix: redirect legacy AIP routes locally (#571)`
 - Product repo: `querypie/corp-web-japan`
 - Wiki repo: `querypie/corp-web-japan.wiki`
 
@@ -20,18 +20,17 @@
 
 ## 핵심 결론
 
-latest `main` 기준으로 replacement readiness는 이전 문서보다 다시 한 단계 전진했습니다.
+latest `main` 기준으로 replacement readiness는 이전 문서보다 한 단계 더 전진했습니다.
 
-- ACP child pages 4개가 preview-only 상태에서 public local route로 승격되었습니다.
-- `/platform/security/*` public routes도 이제 upstream `querypie.com/ja`가 아니라 local `/platforms/acp/*` canonical routes로 redirect합니다.
-- Plans/pricing preview도 `/plans`, `/plans/aip`, `/plans/acp` public local route로 승격되었고, `/pricing`은 `/plans`로 redirect합니다.
-- company pages, legal/policy pages, AIP/ACP/FDE platform-service pages, publication/resource/demo/event families는 계속 local public route 체계를 유지합니다.
-- 현재 남은 migration blocker는 더 좁아졌습니다.
-  - `/services/aip`와 `/platform/ai/aihub`는 아직 upstream AIP page로 redirect됩니다.
-  - `key-values`는 public replacement 범위에 포함할지 scope decision이 필요합니다.
+- `/services/aip`와 `/platform/ai/aihub`가 더 이상 upstream `querypie.com/ja`로 나가지 않고 local `/platforms/aip` canonical page로 redirect합니다.
+- ACP child pages, `/platform/security/*` compatibility routes, Plans/pricing, company pages, legal/policy pages, AIP/ACP/FDE platform-service pages, publication/resource/demo/event families는 계속 local public route 체계를 유지합니다.
+- `key-values`는 별도 local page가 없지만, 실제 콘텐츠가 AIP page의 value-card section과 동일하므로 `/platforms/aip`의 해당 섹션으로 covered로 분류합니다. 별도 `/key-values` endpoint를 둘지는 route-policy/redirect 선택 사항입니다.
+- public replacement 관점의 주요 upstream blocker는 현재 0개입니다.
+- 남은 항목은 migration blocker라기보다 follow-up입니다.
   - `/privacy-policy`와 `/terms-of-service`는 public local page이지만 sitemap static entry에는 아직 없어서 indexing policy 확인이 남아 있습니다.
+  - `key-values` exact legacy URL을 local alias/redirect로 보존할지 여부는 별도 route-policy 판단 대상입니다.
 
-즉, 현재는 “사이트 대부분의 public surface와 plans/pricing까지 local로 이동했고, 남은 작업은 AIP legacy/service alias와 key-values scope 결정” 단계입니다.
+즉, 현재는 “일본 사이트의 주요 public surface는 local replacement 상태이고, 남은 작업은 indexing/long-tail compatibility 정책 확인” 단계입니다.
 
 ## Readiness at a glance
 
@@ -49,11 +48,11 @@ latest `main` 기준으로 replacement readiness는 이전 문서보다 다시 �
   - `/platforms/acp`, `/platforms/acp/integrations`
   - `/platforms/acp/database-access-controller`, `/platforms/acp/kubernetes-access-controller`, `/platforms/acp/system-access-controller`, `/platforms/acp/web-access-controller`
   - `/services/fde`
-- 여전히 upstream `querypie.com/ja`로 redirect되는 public route: 2개
-  - `/services/aip`
-  - `/platform/ai/aihub`
+- 여전히 upstream `querypie.com/ja`로 redirect되는 주요 public replacement route: 0개
 - public local canonical route로 redirect되는 주요 compatibility route:
+  - `/services/aip` → `/platforms/aip`
   - `/services/acp` → `/platforms/acp`
+  - `/platform/ai/aihub` → `/platforms/aip`
   - `/platform/ai/aip` → `/platforms/aip`
   - `/platform/ai/aip/fde-services` → `/services/fde`
   - `/platform/ai/aip/usage-based-llm` → `/platforms/aip/usage-based-llm`
@@ -79,22 +78,17 @@ latest `main` 기준으로 replacement readiness는 이전 문서보다 다시 �
   - `/manuals/:id/:slug`
   - `/privacy-policy/:slug`
 
-## 이번 latest main에서 이전 문서 대비 달라진 점
+## 이번 latest main에서 직전 문서 대비 달라진 점
 
-- ACP child rollout 완료
-  - `/platforms/acp/database-access-controller`, `/platforms/acp/kubernetes-access-controller`, `/platforms/acp/system-access-controller`, `/platforms/acp/web-access-controller`가 public local `page.tsx` route입니다.
-  - 기존 `/platform/security/*` routes는 더 이상 upstream redirect가 아니라 대응 `/platforms/acp/*` route로 307 redirect합니다.
-  - 해당 4개 public local route는 `src/app/sitemap.ts` static routes에도 포함되어 있습니다.
-- Plans/pricing rollout 완료
-  - `/plans`, `/plans/aip`, `/plans/acp`가 public local `page.tsx` route입니다.
-  - `/pricing`은 `/plans`로 307 redirect합니다.
-  - `/pricing/calculator`는 여전히 `notFound()` helper page이므로 별도 public calculator implementation으로 보지 않습니다.
-- 남은 upstream redirect 범위 축소
-  - `/services/aip`와 `/platform/ai/aihub`만 upstream AIP page로 redirect되는 주요 public replacement gap으로 남았습니다.
-- Preview `/t/*` migration backlog 해소
-  - 이전 문서에서 `/t/*` 아래에 남아 있던 ACP child pages와 plans/pricing preview routes는 모두 public route로 승격되었습니다.
+- AIP legacy/service aliases local 전환
+  - `/services/aip`와 `/platform/ai/aihub`가 upstream AIP page가 아니라 local `/platforms/aip`로 307 redirect합니다.
+  - `tests/redirect-endpoints.test.mjs`도 두 route의 expected destination을 `/platforms/aip`로 검증합니다.
 - 기존 완료 상태 유지
+  - ACP child pages와 `/platform/security/*` compatibility routes는 public local `/platforms/acp/*` 체계를 유지합니다.
+  - Plans/pricing은 `/plans`, `/plans/aip`, `/plans/acp` public local route와 `/pricing` → `/plans` redirect 체계를 유지합니다.
   - company, legal/policy, publications, resources, use-cases/demos, events, AIP main/integrations/feature pages, ACP main/integrations, FDE는 local public 체계를 유지합니다.
+- Preview `/t/*` migration backlog 없음
+  - latest main에는 `src/app/t` route tree가 없습니다.
 
 ## Dashboard
 
@@ -117,10 +111,10 @@ latest `main` 기준으로 replacement readiness는 이전 문서보다 다시 �
 | ACP demos | local public list + local detail family | MDX 26개, [`/demo/acp`](https://stage.querypie.ai/demo/acp) | migrated | 현재 상태 유지 | Done |
 | Events | local public list + local detail family | MDX 27개, hidden/redirect record 4개 | migrated | intentional redirect records 유지 | Done |
 | Plans / pricing | local public pages | [`/plans`](https://stage.querypie.ai/plans), [`/plans/aip`](https://stage.querypie.ai/plans/aip), [`/plans/acp`](https://stage.querypie.ai/plans/acp); `/pricing` redirects to `/plans` | migrated | 현재 상태 유지; `/pricing/calculator`는 helper `notFound()`로 유지 | Done |
-| AIP platform | local public pages, two upstream aliases remain | [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations), [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm), [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway); `/services/aip`, `/platform/ai/aihub` upstream redirect | mostly migrated | AIP alias 정책 결정 | P0 / policy |
+| AIP platform | local public pages + local compatibility redirects | [`/platforms/aip`](https://stage.querypie.ai/platforms/aip), [`/platforms/aip/integrations`](https://stage.querypie.ai/platforms/aip/integrations), [`/platforms/aip/usage-based-llm`](https://stage.querypie.ai/platforms/aip/usage-based-llm), [`/platforms/aip/mcp-gateway`](https://stage.querypie.ai/platforms/aip/mcp-gateway); `/services/aip`, `/platform/ai/aihub` → `/platforms/aip` | migrated | 현재 상태 유지 | Done |
 | ACP platform | landing/integrations/child pages local | [`/platforms/acp`](https://stage.querypie.ai/platforms/acp), [`/platforms/acp/integrations`](https://stage.querypie.ai/platforms/acp/integrations), `/platforms/acp/*` child pages | migrated | 현재 상태 유지 | Done |
 | FDE service | local public page | [`/services/fde`](https://stage.querypie.ai/services/fde) | migrated | 현재 상태 유지 | Done |
-| Key values | local 대응 page 없음 | latest main에서 전용 route 없음 | scope decision needed | 일본 사이트 범위 포함 여부 결정 | P2 |
+| Key values | AIP value section으로 covered | `/platforms/aip`의 value-card section이 live `/ja/key-values`와 동일 콘텐츠를 포함 | covered | exact legacy endpoint 보존 여부만 별도 route-policy 판단 | Optional |
 
 ## Family별 상세 상태
 
@@ -155,35 +149,33 @@ latest `main` 기준으로 replacement readiness는 이전 문서보다 다시 �
 
 ### 아직 upstream redirect가 남은 public routes
 
-- [`/services/aip`](https://stage.querypie.ai/services/aip)
-  - latest main에서 upstream `https://www.querypie.com/ja/solutions/aip`로 redirect됩니다.
-  - `/platforms/aip`가 이미 local canonical 역할을 하므로, `/services/aip` alias를 local로 돌릴지 정책 결정이 필요합니다.
-- [`/platform/ai/aihub`](https://stage.querypie.ai/platform/ai/aihub)
-  - upstream AIP page로 redirect됩니다.
+- latest main 기준 주요 public replacement route 중 upstream `querypie.com/ja`로 남아 있는 항목은 없습니다.
+- [`/services/aip`](https://stage.querypie.ai/services/aip)와 [`/platform/ai/aihub`](https://stage.querypie.ai/platform/ai/aihub)는 이제 local `/platforms/aip`로 307 redirect합니다.
 
-### Scope decision이 필요한 범위
+### Scope / route-policy decision이 필요한 범위
 
 - Key values
-  - latest main에서 일본 사이트용 local public 대응 page가 없습니다.
-  - 현재 `querypie.com/ja` replacement 범위에 반드시 포함해야 하는지 결정이 필요합니다.
+  - live `https://www.querypie.com/ja/key-values`는 standalone URL이지만, 실제 shipped content는 AIP page의 value-card section입니다.
+  - latest main의 [`/platforms/aip`](https://stage.querypie.ai/platforms/aip)가 같은 `成果にこだわるエンタープライズAI` / `AI導入を、ワンストップで実現する３つの価値` section을 포함하므로 migration completeness 관점에서는 covered로 봅니다.
+  - 별도 `/key-values` local alias/redirect를 둘지는 migration blocker가 아니라 long-tail compatibility 정책입니다.
 
 ## 권장 migration 순서
 
 ### P0 — 남은 public replacement blocker
 
-1. AIP legacy/service aliases 정책 결정
-   - `/services/aip`
-   - `/platform/ai/aihub`
+- latest main 기준 주요 public replacement blocker는 없습니다.
 
-### P1 — public scope / indexing follow-up
+### P1 — indexing / route-policy follow-up
 
-1. `key-values`를 일본 사이트 replacement 범위에 포함할지 결정
-2. sitemap/indexing policy follow-up
+1. sitemap/indexing policy follow-up
    - `/privacy-policy`와 `/terms-of-service`는 public local page이지만 latest `src/app/sitemap.ts` static entry에는 없습니다. 의도된 indexing 정책인지 별도 확인이 필요합니다.
+2. `key-values` exact legacy URL 보존 여부 결정
+   - 콘텐츠는 `/platforms/aip`의 value section으로 covered입니다.
+   - 별도 `/key-values` alias/redirect는 long-tail compatibility 관점에서만 판단하면 됩니다.
 
 ### P2 — 선택적 scope
 
-1. long-tail compatibility redirect는 실제 오류나 잘못된 target이 확인될 때만 정리
+1. 그 외 long-tail compatibility redirect는 실제 오류나 잘못된 target이 확인될 때만 정리
 
 ## Suggested swim-lane view
 
@@ -204,16 +196,16 @@ flowchart LR
   end
 
   subgraph P0[P0 / remaining public replacement blocker]
-    P01[AIP aliases<br/>/services/aip<br/>/platform/ai/aihub]
+    P01[None on latest main]
   end
 
-  subgraph P1[P1 / scope / indexing decision]
-    P11[Key values]
-    P12[Sitemap / indexing policy]
+  subgraph P1[P1 / indexing / route-policy decision]
+    P11[Sitemap / indexing policy]
+    P12[Key values exact URL policy]
   end
 
   subgraph P2[P2 / optional]
-    P21[Long-tail redirects]
+    P21[Other long-tail redirects]
   end
 ```
 
@@ -222,8 +214,8 @@ flowchart LR
 질문이 “latest `origin/main` 기준으로 `corp-web-japan`이 이미 `querypie.com/ja`를 대체할 수 있는가?”라면 답은 다음과 같습니다.
 
 - 대부분의 public surface는 이미 local로 대체되었습니다.
-- 이전 blocker였던 ACP child pages와 plans/pricing도 public local route로 승격되었습니다.
-- 전체 replacement 기준으로는 `/services/aip`, `/platform/ai/aihub` upstream redirects와 `key-values` scope decision이 남아 있습니다.
+- 이전 blocker였던 ACP child pages, plans/pricing, `/services/aip`, `/platform/ai/aihub`는 모두 local route 체계로 정리되었습니다.
+- `key-values`는 `/platforms/aip` value section으로 covered이며, exact URL 보존 여부만 optional route-policy follow-up입니다.
 - `/privacy-policy`, `/terms-of-service` sitemap 포함 여부는 migration blocker라기보다 indexing policy follow-up입니다.
 
 ## 참고한 latest main 근거 파일
