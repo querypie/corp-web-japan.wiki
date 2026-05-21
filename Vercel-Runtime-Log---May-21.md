@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 21
 
 날짜: 2026-05-21
-감사 수행 시각: 2026-05-21 12:09 KST
+감사 수행 시각: 2026-05-21 15:01 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
@@ -12,7 +12,7 @@ Vercel 프로젝트: `corp-web-japan`
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
 - 요청한 KST 기준 로그 창: `2026-05-21 00:00:00`부터 `2026-05-21 23:59:59`까지
-- 실제 데이터 범위: `2026-05-21 00:00:00` KST ~ `2026-05-21 12:09` KST (감사 시각까지의 부분 데이터)
+- 실제 데이터 범위: `2026-05-21 00:00:00` KST ~ `2026-05-21 15:01` KST (감사 시각까지의 부분 데이터)
 - 확인 초점: `307`/`308`, `404`, `500`/`502`/`503`/`504`, `--level error`
 
 ## 데이터 무결성 참고
@@ -30,7 +30,7 @@ Vercel 프로젝트: `corp-web-japan`
 
 2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 sampled top-set(`50` unique rows)에 보입니다.
 
-3. `404`는 당일 창 기준 `11` unique row로 상대적으로 낮습니다. 대부분은 scanner/bot noise이며, `Googlebot-Image`가 요청한 낡은 에셋 `1`건이 포함되어 있습니다.
+3. `404`는 당일 창 기준 `19` unique row(중복 제거 후 `15` distinct path)로 상대적으로 낮습니다. 대부분은 scanner/bot noise이며, `Googlebot-Image`가 요청한 낡은 에셋 `1`건이 포함되어 있습니다.
 
 4. `308`은 `/demo/use-cases`에서 `1`건 확인되었습니다.
 
@@ -40,7 +40,7 @@ Vercel 프로젝트: `corp-web-japan`
 |---|---:|---|
 | 307 | 50 | legacy `/features/demo/*`, `/features/documentation/*`, locale-prefixed 경로 redirect 샘플 |
 | 308 | 1 | `/demo/use-cases` trailing-slash redirect |
-| 404 | 11 | scanner/probe + stale 에셋 샘플; exact total이 아님 |
+| 404 | 19 | scanner/probe + stale 에셋 샘플; exact total이 아님 |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 1 | `source: static`, `/posts/event/4` — static layer 503 |
@@ -55,10 +55,17 @@ Vercel 프로젝트: `corp-web-japan`
 |---:|---|---|---|
 | 3 | `/ip` | scanner-noise | 일반적 probe |
 | 2 | `/wp-login.php` | scanner-noise | WordPress exploit probe |
+| 2 | `/customer/address_file/upload` | scanner-noise | exploit probe 추정 |
+| 1 | `/api/og` | scanner-noise | Googlebot probe |
+| 1 | `/tmp/http4kexample` | scanner-noise | Googlebot probe |
+| 1 | `/render_html` | scanner-noise | Googlebot probe |
+| 1 | `/debug` | scanner-noise | Googlebot probe |
+| 1 | `/greet` | scanner-noise | Googlebot probe |
+| 1 | `/touch_file` | scanner-noise | Googlebot probe |
 | 1 | `/assets/images/07-blog/event-thumb-2.png` | stale-asset | `Googlebot-Image/1.0`, referer=null |
 | 1 | `/.well-known/traffic-advice` | scanner-noise | Chrome Privacy Preserving Prefetch Proxy |
 | 1 | `/wp-admin` | scanner-noise | WordPress exploit probe |
-| 1 | `/customer/address_file/upload` | scanner-noise | exploit probe 추정 |
+| 1 | `/resources/discover/white-paper/2-shell-native-command-control` | stale-link | referer=null, iPhone Safari |
 | 1 | `/s/_/ytembeds/_/ss/...` | scanner-noise | YouTube embed SSR noise (2가지 URL) |
 
 ### 307 상위 샘플
@@ -66,15 +73,15 @@ Vercel 프로젝트: `corp-web-japan`
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
 | 8 | `/features/demo/acp-features/21/apply-data-access-policies` | redirect | legacy demo path |
-| 4 | `/ja/cookie-preference` | redirect | locale-prefixed |
-| 4 | `/ja/company/contact-us` | redirect | locale-prefixed |
-| 3 | `/company/news` | redirect | legacy 경로 |
-| 2 | `/ja/company/news` | redirect | locale-prefixed |
+| 4 | `/company/news` | redirect | legacy 경로 |
+| 3 | `/ja/cookie-preference` | redirect | locale-prefixed |
+| 3 | `/ja/company/contact-us` | redirect | locale-prefixed |
+| 2 | `/api/og/ja` | redirect | missing-redirect, Googlebot |
+| 2 | `/features/documentation/aip-introduction-download` | redirect | legacy 경로 |
 | 2 | `/company/about-us` | redirect | legacy 경로 |
 | 2 | `/ja/platform/ai/aip/fde-services` | redirect | locale-prefixed |
 | 2 | `/ja/platform/ai/aip/usage-based-llm` | redirect | locale-prefixed |
-| 2 | `/ja/search` | redirect | locale-prefixed |
-| 2 | `/ja/plans` | redirect | locale-prefixed |
+| 2 | `/ja/company/news` | redirect | locale-prefixed |
 
 ### 308 샘플
 
@@ -94,9 +101,10 @@ Vercel 프로젝트: `corp-web-japan`
 
 1. `5xx`는 runtime serverless error 기준으로 이 window에 없습니다. `503` `1`건은 `source: static`이며 메시지가 비어 있어 static layer 문제로 보입니다. `--level error` client-side 필터도 `0`건입니다.
 
-2. `404`는 당일 창 기준 `11` unique row로 낮습니다.
-   - `/ip`, `/wp-login.php`, `/wp-admin`, `/.well-known/traffic-advice`, `/customer/address_file/upload`, YouTube embed SS path 등은 scanner noise로 분류합니다.
+2. `404`는 당일 창 기준 `19` unique row(15 distinct path)로 낮습니다.
+   - `/ip`, `/wp-login.php`, `/wp-admin`, `/.well-known/traffic-advice`, `/customer/address_file/upload`, `/api/og`, `/tmp/http4kexample`, `/render_html`, `/debug`, `/greet`, `/touch_file`, YouTube embed SS path 등은 scanner noise로 분류합니다.
    - `/assets/images/07-blog/event-thumb-2.png`는 `Googlebot-Image`가 직접 요청한 낡은 에셋으로 보입니다. 현재 콘텐츠나 사이트맵에서 여전히 참조하는지 별도 확인할 가치가 있습니다.
+   - `/resources/discover/white-paper/2-shell-native-command-control`는 과거 콘텐츠 경로로 보이며, referer=null로 외부 직접 접근 가능성이 있습니다.
 
 3. `307`은 기존 redirect 정책이 처리 중인 legacy 경로와 locale-prefixed 경로가 대부분입니다. same-origin redirect와 외부 redirect가 혼재되어 있습니다.
 
