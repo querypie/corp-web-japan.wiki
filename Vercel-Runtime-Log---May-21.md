@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 21
 
 날짜: 2026-05-21
-감사 수행 시각: 2026-05-21 18:15 KST
+감사 수행 시각: 2026-05-21 21:00 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
@@ -12,7 +12,7 @@ Vercel 프로젝트: `corp-web-japan`
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
 - 요청한 KST 기준 로그 창: `2026-05-21 00:00:00`부터 `2026-05-21 23:59:59`까지
-- 실제 데이터 범위: `2026-05-21 00:00:00` KST ~ `2026-05-21 18:15` KST (감사 시각까지의 부분 데이터)
+- 실제 데이터 범위: `2026-05-21 00:00:00` KST ~ `2026-05-21 21:00` KST (감사 시각까지의 부분 데이터)
 - 확인 초점: `307`/`308`, `404`, `500`/`502`/`503`/`504`, `--level error`
 
 ## 데이터 무결성 참고
@@ -21,16 +21,16 @@ Vercel 프로젝트: `corp-web-japan`
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
 - `--level error` 결과에는 `5xx`가 아닌 행이 섞일 수 있으므로 `5xx` 집계는 status field를 기준으로 별도 필터링했습니다.
-- `307` status-specific query에서 raw JSON line은 `1000`개까지 출력되었으나, dedupe 후 `50` unique log ID로 plateau되었습니다. 이는 ceiling이 아닌 sampled top-set입니다.
+- `307` status-specific query에서 raw JSON line은 `1000`개까지 출력되었으나, dedupe 후 `51` unique log ID로 plateau되었습니다. 이는 ceiling이 아닌 sampled top-set입니다.
 - Manual live recheck는 로그 수집 후 별도에 실행했으므로, 로그 기반 count에는 포함되지 않습니다.
 
 ## 요약
 
 1. `5xx`는 `503` `1`건만 확인되었습니다. 해당 행은 `source: static`이고 메시지가 비어 있어 runtime serverless error가 아닌 static layer 응답으로 보입니다. direct `500`/`502`/`504` 및 `--level error` client-side `5xx` 필터 모두 `0`건입니다.
 
-2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 sampled top-set(`50` unique rows, `35` distinct paths)에 보입니다.
+2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 sampled top-set(`51` unique rows)에 보입니다. raw line은 `1000`으로 capped 상태이므로 exact volume이 아닙니다.
 
-3. `404`는 당일 창 기준 `27` unique row(중복 제거 후 `16` distinct path)로 상대적으로 낮습니다. 대다수는 scanner/bot noise이며, 낡은 에셋 `1`건과 과거 콘텐츠 경로 `1`건이 포함되어 있습니다.
+3. `404`는 당일 창 기준 `27` unique row(중복 제거 후 `16` distinct path)로 상대적으로 낮습니다. 대다수는 scanner/bot noise입니다.
 
 4. `308`은 `/demo/use-cases`에서 `1`건 확인되었습니다.
 
@@ -38,7 +38,7 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 상태 | 확인된 샘플 행 수 | 주요 해석 |
 |---|---:|---|
-| 307 | 50 | legacy `/features/demo/*`, `/features/documentation/*`, locale-prefixed 경로 redirect 샘플 |
+| 307 | 51 unique (raw >= 1000) | legacy `/features/demo/*`, `/features/documentation/*`, locale-prefixed 경로 redirect 샘플; capped |
 | 308 | 1 | `/demo/use-cases` trailing-slash redirect |
 | 404 | 27 | scanner/probe + stale 에셋 + stale 콘텐츠 샘플; exact total이 아님 |
 | 500 | 0 | 5xx 없음 |
@@ -73,13 +73,16 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 반복 | 경로 | 분류 | 비고 |
 |---|---:|---|---|---|
-| 8 | `/features/demo/acp-features/21/apply-data-access-policies` | redirect | legacy demo path |
-| 3 | `/features/documentation/aip-introduction-download` | redirect | legacy 경로 |
-| 3 | `/company/news` | redirect | legacy 경로 |
-| 2 | `/ko/features/documentation/querypie-install-guide` | redirect | locale-prefixed, 외부 redirect |
-| 2 | `/ja` | redirect | locale canonicalization |
-| 2 | `/solutions/aip/usage-based-llm` | redirect | legacy 경로 |
-| 2 | `/api/og/ja` | redirect | missing-redirect, Googlebot |
+| 80 | `/features/documentation/aip-introduction-download` | redirect | legacy 문서 경로 |
+| 60 | `/company/news` | redirect | legacy 경로 |
+| 40 | `/ja/solutions/acp` | redirect | locale-prefixed, 외부 redirect |
+| 40 | `/features/documentation/white-paper/15/redefining-pam-for-the-mcp-era` | redirect | legacy whitepaper path |
+| 40 | `/ko/features/documentation/querypie-install-guide` | redirect | locale-prefixed, 외부 redirect |
+| 40 | `/api/og/ja` | redirect | missing-redirect, Googlebot |
+| 40 | `/features/demo/acp-features/21/apply-data-access-policies` | redirect | legacy demo path |
+| 33 | `/ko/features/documentation/blog/20/nextjs-server-action-security` | redirect | locale-prefixed, 외부 redirect |
+| 20 | `/features/documentation/white-paper/18/uncovering-mcp-security` | redirect | legacy whitepaper path |
+| 20 | `/features/demo/use-cases/20/military-hr-ai-agent` | redirect | legacy demo path |
 
 ### 308 샘플
 
@@ -104,7 +107,7 @@ Vercel 프로젝트: `corp-web-japan`
    - `/assets/images/07-blog/event-thumb-2.png`는 `Googlebot-Image`가 직접 요청한 낡은 에셋으로 보입니다. 현재 콘텐츠나 사이트맵에서 여전히 참조하는지 별도 확인할 가치가 있습니다.
    - `/resources/discover/white-paper/2-shell-native-command-control`는 과거 콘텐츠 경로로 보이며, referer=null로 외부 직접 접근 가능성이 있습니다.
 
-3. `307`은 기존 redirect 정책이 처리 중인 legacy 경로와 locale-prefixed 경로가 대부분입니다. same-origin redirect와 외부 redirect가 혼재되어 있습니다.
+3. `307`은 기존 redirect 정책이 처리 중인 legacy 경로와 locale-prefixed 경로가 대부분입니다. same-origin redirect와 외부 redirect가 혼재되어 있습니다. raw line이 `1000`으로 capped되었고 unique row는 `51`개로 plateau되었으므로, 이 수치는 exact volume이 아닌 sampled top-set으로 해석해야 합니다.
 
 4. `308`은 `/demo/use-cases` trailing-slash canonicalization `1`건이며 정상 동작입니다.
 
