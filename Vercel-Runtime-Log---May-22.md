@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 22
 
 날짜: 2026-05-22
-감사 수행 시각: 2026-05-22 02:16 KST
+감사 수행 시각: 2026-05-22 12:00 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
@@ -11,12 +11,13 @@ Vercel 프로젝트: `corp-web-japan`
 
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
-- 요청한 KST 기준 로그 창: `2026-05-22 00:00:00`부터 `2026-05-22 23:59:59`까지
-- 실제 데이터 범위: `2026-05-21 02:16` KST ~ `2026-05-22 02:16` KST (최근 24시간만 접근 가능, 당일 부분 데이터)
+- 요청한 KST 기준 로그 창: `2026-05-22 00:00:00`부터 `2026-05-22 12:10`까지
+- 실제 데이터 범위: `2026-05-22 00:00:00` KST ~ `2026-05-22 12:10` KST (당일 부분 데이터, 이전 24h 전체가 아님)
 - 확인 초점: `307`/`308`, `404`, `500`/`502`/`503`/`504`, `--level error`
 
 ## 데이터 무결성 참고
 
+- 이 리포트는 이전 02:16 KST 스냅샷을 대체하는 당일 누적 업데이트입니다.
 - Vercel Runtime Logs는 현재 환경에서 최근 24시간만 안정적으로 접근 가능합니다.
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
@@ -30,17 +31,17 @@ Vercel 프로젝트: `corp-web-japan`
 
 2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 sampled top-set(`50` unique rows)에 보입니다. raw line은 `1000`으로 capped 상태이므로 exact volume이 아닙니다.
 
-3. `404`는 당일 창 기준 `37` unique row(중복 제거 후 `21` distinct path)로 낮습니다. 대다수는 scanner/bot noise입니다.
+3. `404`는 당일 창 기준 `26` unique row(`16` distinct path)로 낮습니다. 대다수는 scanner/bot noise입니다. `/login`과 `/app`은 referer가 자신의 trailing-slash 버전인 특이한 패턴을 보입니다.
 
-4. `308`은 `/demo/use-cases`에서 `2`건 확인되었습니다.
+4. `308`은 `/demo/use-cases`에서 `1`건 확인되었습니다.
 
 ## 상태 코드별 요약
 
 | 상태 | 확인된 샘플 행 수 | 주요 해석 |
 |---|---:|---|
 | 307 | 50 unique (raw >= 1000) | legacy `/features/demo/*`, `/features/documentation/*`, locale-prefixed 경로 redirect 샘플; capped |
-| 308 | 2 | `/demo/use-cases` trailing-slash redirect |
-| 404 | 37 | scanner/probe + stale 에셋 + stale 콘텐츠 샘플; exact total이 아님 |
+| 308 | 1 | `/demo/use-cases` trailing-slash redirect |
+| 404 | 26 | scanner/probe + stale 에셋 + stale 콘텐츠 샘플; exact total이 아님 |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 0 | 5xx 없음 |
@@ -53,50 +54,42 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 7 | `/ip` | scanner-noise | 일반적 probe |
-| 4 | `/.well-known/traffic-advice` | scanner-noise | Chrome Privacy Preserving Prefetch Proxy |
-| 3 | `/customer/address_file/upload` | scanner-noise | exploit probe 추정 |
+| 3 | `/.well-known/traffic-advice` | scanner-noise | Chrome Privacy Preserving Prefetch Proxy |
+| 3 | `/sitemap.txt` | scanner-noise | bingbot |
+| 3 | `/terms-of-use` | scanner-noise | 다양한 브라우저, referer=null |
+| 2 | `/events/6/kansai-ai-meetup-vol-3` | stale-link | 과거 이벤트 경로 |
+| 2 | `/login` | redirect-candidate | referer가 자신의 trailing-slash (`/login/`) |
+| 2 | `/app` | redirect-candidate | referer가 자신의 trailing-slash (`/app/`) |
 | 2 | `/querypie/license/community/apply` | stale-link | 과거 QueryPie community 라이선스 경로 |
-| 2 | `/wp-login.php` | scanner-noise | WordPress exploit probe |
+| 1 | `/posts/event/5` | stale-link | meta-externalagent |
+| 1 | `/posts/event/6` | stale-link | meta-externalagent |
+| 1 | `/posts/event/2` | stale-link | meta-externalagent |
+| 1 | `/posts/event/4` | stale-link | meta-externalagent |
+| 1 | `/api/og/cookie-preference` | scanner-noise | Googlebot |
+| 1 | `/wp-includes/css/buttons.css` | scanner-noise | WordPress exploit probe |
+| 1 | `/contact` | scanner-noise | probe |
+| 1 | `/llms.txt` | scanner-noise | LLM discovery probe |
 | 1 | `/FileZilla.xml` | scanner-noise | config probe |
-| 1 | `/posts/event/4` | stale-link | 과거 이벤트 경로; 이전 503에서 404로 변화 |
-| 1 | `/actuator/env` | scanner-noise | exploit probe |
-| 1 | `/api/env` | scanner-noise | config probe |
-| 1 | `/appsettings.json` | scanner-noise | config probe |
-| 1 | `/secrets.json` | scanner-noise | secret probe |
-| 1 | `/api/config` | scanner-noise | config probe |
-| 1 | `/xmlrpc.php` | scanner-noise | WordPress exploit probe |
-| 1 | `/api/og` | scanner-noise | Googlebot probe |
-| 1 | `/tmp/http4kexample` | scanner-noise | exploit probe 추정 |
-| 1 | `/render_html` | scanner-noise | probe 추정 |
-| 1 | `/debug` | scanner-noise | probe 추정 |
-| 1 | `/greet` | scanner-noise | probe 추정 |
-| 1 | `/touch_file` | scanner-noise | probe 추정 |
-| 1 | `/wp-admin` | scanner-noise | WordPress exploit probe |
-| 1 | `/s/_/ytembeds/_/ss/...` | scanner-noise | YouTube embed SSR noise (2가지 URL) |
-| 1 | `/assets/images/07-blog/event-thumb-2.png` | stale-asset | `Googlebot-Image/1.0`, referer=null |
-| 1 | `/resources/discover/white-paper/2-shell-native-command-control` | stale-link | referer=null, iPhone Safari |
 
 ### 307 상위 샘플
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 3 | `/api/og/ja` | redirect | missing-redirect, Googlebot |
-| 3 | `/features/demo` | redirect | legacy demo 경로 |
-| 3 | `/features/documentation` | redirect | legacy 문서 경로 |
-| 2 | `/whitepapers/15/cyberark.com` | redirect | 이상한 경로 패턴 |
-| 2 | `/ja` | redirect | locale-prefixed, 외부 redirect |
-| 2 | `/features/documentation/aip-introduction-download` | redirect | legacy 문서 경로 |
-| 2 | `/ja/solutions/acp` | redirect | locale-prefixed, 외부 redirect |
-| 1 | `/company/news` | redirect | legacy 경로 |
-| 1 | `/features/demo/webinars/10/querypie-databases-nosql-ledger-ja` | redirect | legacy demo 경로 |
-| 1 | `/ja/features/demo/use-cases/18/baggage-operations-ai-agent` | redirect | locale-prefixed legacy |
+| 4 | `/api/og/ja` | redirect | missing-redirect, Googlebot/Bytespider |
+| 3 | `/features/documentation/white-paper/19/google-agentspace-vs-querypie-mcp-pam` | redirect | legacy whitepaper 경로 |
+| 3 | `/ja` | redirect | locale-prefixed, 외부 redirect |
+| 2 | `/company/news` | redirect | legacy 경로 |
+| 2 | `/features/demo` | redirect | legacy demo 경로 |
+| 2 | `/features/documentation/white-paper/18/uncovering-mcp-security` | redirect | legacy whitepaper 경로 |
+| 2 | `/features/demo/acp-features/10/use-web-terminal` | redirect | legacy demo 경로 |
+| 2 | `/events/5/ai-dashi-saas-webinar-recording` | redirect | legacy event 경로 |
+| 1 | (기타 42개 경로) | redirect | legacy blog, whitepaper, event, locale 경로 등 |
 
 ### 308 샘플
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 2 | `/demo/use-cases` | redirect | trailing-slash canonicalization |
+| 1 | `/demo/use-cases` | redirect | trailing-slash canonicalization |
 
 ## 5xx / error 로그
 
@@ -106,25 +99,27 @@ Vercel 프로젝트: `corp-web-japan`
 
 1. `5xx`는 runtime serverless error 기준으로 이 window에 완전히 없습니다. `--level error` 쿼리 결과 자체가 `0`건이며, direct status query도 `0`건입니다.
 
-2. `404`는 당일 창 기준 `37` unique row(`21` distinct path)로 낮습니다.
-   - `/ip`, `/.well-known/traffic-advice`, `/wp-login.php`, `/wp-admin`, `/xmlrpc.php`, `/customer/address_file/upload`, `/actuator/env`, `/api/env`, `/appsettings.json`, `/secrets.json`, `/api/config`, `/api/og`, `/tmp/http4kexample`, `/render_html`, `/debug`, `/greet`, `/touch_file`, `/FileZilla.xml`, YouTube embed SSR path 등은 scanner noise로 분류합니다.
-   - `/querypie/license/community/apply`는 과거 QueryPie community 라이선스 경로로 보이며, `2`건 반복입니다.
-   - `/posts/event/4`는 이전 날 503으로 기록되었으나 이번에는 404로 나타났습니다. 이는 static layer 캐시 만료 후 runtime 404로 전환되었을 가능성이 있습니다.
-   - `/assets/images/07-blog/event-thumb-2.png`는 `Googlebot-Image`가 직접 요청한 낡은 에셋으로 보입니다. 현재 콘텐츠나 사이트맵에서 여전히 참조하는지 별도 확인할 가치가 있습니다.
-   - `/resources/discover/white-paper/2-shell-native-command-control`는 과거 콘텐츠 경로로 보이며, referer=null로 외부 직접 접근 가능성이 있습니다.
+2. `404`는 당일 창 기준 `26` unique row(`16` distinct path)로 낮습니다.
+   - `/.well-known/traffic-advice`, `/sitemap.txt`, `/wp-includes/css/buttons.css`, `/FileZilla.xml`, `/llms.txt`, `/api/og/cookie-preference` 등은 scanner/bot noise로 분류합니다.
+   - `/posts/event/*` 경로(`2`, `4`, `5`, `6`)는 모두 `meta-externalagent`가 직접 요청한 과거 이벤트 URL로 보입니다.
+   - `/querypie/license/community/apply`는 과거 QueryPie community 라이선스 경로로 `2`건 반복되며, userAgent=null로 외부 직접 접근 또는 stale bookmark 가능성이 있습니다.
+   - `/login`과 `/app` 각각 `2`건씩 발생했으며 referer가 자신의 trailing-slash 버전(`https://querypie.ai/login/`, `/app/`)입니다. 이는 trailing-slash canonicalization 또는 app 내부 링크 이슈일 가능성이 있어 별도 확인이 필요합니다.
+   - `/contact`는 `/contact-us`에 대응될 수 있는 일반적 probe로 보입니다.
+   - `/terms-of-use`는 `/terms-of-service`(존재하고 307 redirect 처리 중)로의 redirect 후보로 보입니다.
 
 3. `307`은 기존 redirect 정책이 처리 중인 legacy 경로와 locale-prefixed 경로가 대부분입니다. raw line이 `1000`으로 capped되었고 unique row는 `50`개로 plateau되었으므로, 이 수치는 exact volume이 아닌 sampled top-set으로 해석해야 합니다.
 
-4. `308`은 `/demo/use-cases` trailing-slash canonicalization `2`건이며 정상 동작입니다.
+4. `308`은 `/demo/use-cases` trailing-slash canonicalization `1`건이며 정상 동작입니다.
 
 ## 권장 다음 조치
 
 1. runtime serverless error는 없으므로 현재 수준의 서버 안정성은 clean으로 유지합니다.
 2. scanner/probe path는 redirect-review work에서 계속 제외합니다.
-3. `/assets/images/07-blog/event-thumb-2.png`가 현재 콘텐츠나 사이트맵에서 더 이상 참조되지 않는다면 별도 정리를 고려할 수 있습니다.
-4. `/posts/event/4`의 404 전환 추이가 지속되면 legacy 이벤트 경로 처리 정책을 점검합니다.
-5. 2026-05-22 24:00 KST 이후 완료된 당일 전체 데이터가 필요하다면, 이 cron은 접근 가능한 24h window 안에서만 동작하므로 별도의 지속 수집 파이프라인이 필요합니다.
+3. `/login` 및 `/app`의 404 원인(trailing-slash 처리나 app 내부 링크)을 현재 콘텐츠와 배포 설정 기준으로 확인합니다.
+4. `/contact`와 `/terms-of-use`가 실제 사용자 접근 시나리오라면 `/contact-us`, `/terms-of-service`로의 redirect 규칙 추가를 검토합니다.
+5. `/posts/event/*`와 `/events/6/kansai-ai-meetup-vol-3` 같은 과거 경로 404가 지속되면, legacy 경로 처리 정책을 일괄 점검합니다.
+6. 2026-05-22 24:00 KST 이후 완료된 당일 전체 데이터가 필요하다면, 이 cron은 접근 가능한 24h window 안에서만 동작하므로 별도의 지속 수집 파이프라인이 필요합니다.
 
 ---
 
-*Hermes Agent가 생성한 보고서입니다.*
+*Hermes Agent가 생성한 보고서입니다.
