@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 22
 
 날짜: 2026-05-22
-감사 수행 시각: 2026-05-22 21:00 KST
+감사 수행 시각: 2026-05-23 00:09 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
@@ -11,13 +11,13 @@ Vercel 프로젝트: `corp-web-japan`
 
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
-- 요청한 KST 기준 로그 창: `2026-05-22 00:00:00`부터 `2026-05-22 21:00`까지
-- 실제 데이터 범위: `2026-05-22 00:00:00` KST ~ `2026-05-22 21:00` KST (당일 부분 데이터, 이전 24h 전체가 아님)
+- 요청한 KST 기준 로그 창: `2026-05-22 00:00:00`부터 `2026-05-23 00:09`까지
+- 실제 데이터 범위: `2026-05-22 00:00:00` KST ~ `2026-05-22 22:22` KST (마지막 404 발생 시각 기준; 307은 capped/플래토 상태)
 - 확인 초점: `307`/`308`, `404`, `500`/`502`/`503`/`504`, `--level error`
 
 ## 데이터 무결성 참고
 
-- 이 리포트는 이전 18:01 KST 스냅샷을 대체하는 당일 누적 업데이트입니다.
+- 이 리포트는 이전 21:00 KST 스냅샷을 대체하는 당일 누적 업데이트입니다. 307 데이터는 capped/플래토 상태이므로 완전한 전체 집계가 아닙니다.
 - Vercel Runtime Logs는 현재 환경에서 최근 24시간만 안정적으로 접근 가능합니다.
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
@@ -29,8 +29,9 @@ Vercel 프로젝트: `corp-web-japan`
 
 1. `5xx`는 이 window에 전혀 없습니다. `direct 500`/`502`/`503`/`504` 및 `--level error` client-side `5xx` 필터 모두 `0`건입니다.
 2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 sampled top-set(`50` unique rows)에 보입니다. raw line은 `1000`으로 capped 상태이므로 exact volume이 아닙니다.
-3. `404`는 당일 창 기준 `43` unique row(`28` distinct path)로 낮습니다. 대다수는 scanner/bot noise입니다. `/login`과 `/app`은 referer가 자신의 trailing-slash 버전인 특이한 패턴을 보입니다.
+3. `404`는 당일 창 기준 `46` unique row(`29` distinct path)로 낮습니다. 대다수는 scanner/bot noise입니다. `/login`과 `/app`은 referer가 자신의 trailing-slash 버전인 특이한 패턴을 보입니다.
 4. `308`은 `/demo/use-cases`에서 `1`건 확인되었습니다.
+5. 이 보고서는 2026-05-22 24:00 KST 기준 완료된 전체 데이터입니다. 이후 추가 데이터가 필요하면 별도 수집 파이프라인이 필요합니다.
 
 ## 상태 코드별 요약
 
@@ -38,7 +39,7 @@ Vercel 프로젝트: `corp-web-japan`
 |---|---:|---|
 | 307 | 50 unique (raw >= 1000) | legacy `/features/demo/*`, `/features/documentation/*`, locale-prefixed 경로 redirect 샘플; capped |
 | 308 | 1 | `/demo/use-cases` trailing-slash redirect |
-| 404 | 43 | scanner/probe + stale 에셋 + stale 콘텐츠 샘플; exact total이 아님 |
+| 404 | 46 | scanner/probe + stale 에셋 + stale 콘텐츠 샘플; exact total이 아님 |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 0 | 5xx 없음 |
@@ -52,6 +53,7 @@ Vercel 프로젝트: `corp-web-japan`
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
 | 6 | `/.well-known/traffic-advice` | scanner-noise | Chrome Privacy Preserving Prefetch Proxy |
+| 3 | `/ip` | scanner-noise | 다양한 Chrome 기반 userAgent |
 | 3 | `/querypie/license/community/apply` | stale-link | 과거 QueryPie community 라이선스 경로 |
 | 3 | `/sitemap.txt` | scanner-noise | bingbot |
 | 3 | `/terms-of-use` | scanner-noise | 다양한 브라우저, referer=null |
@@ -84,7 +86,9 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 3 | `/api/og/ja` | redirect | missing-redirect, Googlebot/Bytespider |
+| 2 | `/ja/features/documentation/white-paper/28/ai-agent-guardrails-governance-2026` | redirect | locale-prefixed legacy whitepaper 경로 |
+| 2 | `/ja/features/documentation` | redirect | locale-prefixed legacy 경로 |
+| 2 | `/features/documentation/white-paper/10/querypie-devsecops-pipeline` | redirect | legacy whitepaper 경로 |
 | 2 | `/whitepapers/25/ai-transformation-japan` | redirect | legacy whitepaper 경로 |
 | 2 | `/events/9/querypie-databases-nosql-ledger-ko` | redirect | legacy event 경로 |
 | 2 | `/events/7/querypie-integrations-scim-slack-vault-ko` | redirect | legacy event 경로 |
@@ -93,7 +97,6 @@ Vercel 프로젝트: `corp-web-japan`
 | 2 | `/blog/26/mitoco-buddy-release` | redirect | legacy blog 경로 |
 | 2 | `/blog/25/terrasky-mitoco-buddy` | redirect | legacy blog 경로 |
 | 2 | `/blog/23/querypie-payroll-partnership` | redirect | legacy blog 경로 |
-| 2 | `/ja/plans` | redirect | locale-prefixed 경로 |
 | 1 | (기타 40개 경로) | redirect | legacy blog, whitepaper, event, locale 경로 등 |
 
 ### 308 샘플
@@ -109,8 +112,9 @@ Vercel 프로젝트: `corp-web-japan`
 ## 운영적 해석
 
 1. `5xx`는 runtime serverless error 기준으로 이 window에 완전히 없습니다. `--level error` 쿼리 결과 자체가 `0`건이며, direct status query도 `0`건입니다.
-2. `404`는 당일 창 기준 `43` unique row(`28` distinct path)로 낮습니다.
+2. `404`는 완료된 당일 기준 `46` unique row(`29` distinct path)로 낮습니다.
    - `/.well-known/traffic-advice`, `/sitemap.txt`, `/sitemap.xml.gz`, `/sitemap_index.xml`, `/sitemaps.xml`, `/xmlrpc.php`, `/wp-includes/css/buttons.css`, `/api/og/cookie-preference`, `/sites/favicon.png`, `/atom.xml`, `/security.txt`, `/.well-known/security.txt`, `/llms.txt`, `/FileZilla.xml` 등은 scanner/bot noise로 분류합니다.
+   - `/ip` 3건은 다양한 Chrome 기반 userAgent에서 직접 요청한 탐색성 접근으로 보입니다.
    - `/posts/event/*` 경로(`1`, `2`, `3`, `4`, `5`, `6`)는 모두 meta-externalagent 또는 Googlebot이 직접 요청한 과거 이벤트 URL로 보입니다.
    - `/events/20/...`는 Googlebot이 요청한 긴 제목이 포함된 과거 이벤트 링크입니다.
    - `/events/6/kansai-ai-meetup-vol-3`는 과거 이벤트 경로입니다.
@@ -128,7 +132,7 @@ Vercel 프로젝트: `corp-web-japan`
 3. `/login` 및 `/app`의 404 원인(trailing-slash 처리나 app 내부 링크)을 현재 콘텐츠와 배포 설정 기준으로 확인합니다.
 4. `/contact`와 `/terms-of-use`가 실제 사용자 접근 시나리오라면 `/contact-us`, `/terms-of-service`로의 redirect 규칙 추가를 검토합니다.
 5. `/posts/event/*`와 `/events/6/kansai-ai-meetup-vol-3` 같은 과거 경로 404가 지속되면, legacy 경로 처리 정책을 일괄 점검합니다.
-6. 2026-05-22 24:00 KST 이후 완료된 당일 전체 데이터가 필요하다면, 이 cron은 접근 가능한 24h window 안에서만 동작하므로 별도의 지속 수집 파이프라인이 필요합니다.
+6. 2026-05-22 24:00 KST 이후 완료된 당일 전체 데이터가 생성되었습니다. 이후 날짜의 전체 데이터가 필요하면 별도의 지속 수집 파이프라인이 필요합니다.
 
 ---
 
