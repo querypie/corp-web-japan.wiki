@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 23
 
 날짜: 2026-05-23
-감사 수행 시각: 2026-05-23 06:00 KST
+감사 수행 시각: 2026-05-23 09:01 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
@@ -12,7 +12,7 @@ Vercel 프로젝트: `corp-web-japan`
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
 - 요청한 KST 기준 로그 창: `2026-05-23 00:00:00`부터 `2026-05-23 23:59:59`까지
-- 실제 데이터 범위: `2026-05-23 00:00:00` KST ~ `2026-05-23 06:00` KST (당일 부분 데이터, 이전 24h 전체가 아님)
+- 실제 데이터 범위: `2026-05-23 00:00:00` KST ~ `2026-05-23 09:01` KST (당일 부분 데이터, 이전 24h 전체가 아님)
 - 확인 초점: `307`/`308`, `404`, `500`/`502`/`503`/`504`, `--level error`
 
 ## 데이터 무결성 참고
@@ -21,23 +21,23 @@ Vercel 프로젝트: `corp-web-japan`
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
 - `--level error` 결과에는 `5xx`가 아닌 행이 섞일 수 있으므로 `5xx` 집계는 status field를 기준으로 별도 필터링했습니다.
-- `404` 및 `307` status-specific query에서 dedupe 후 `5`/`15` unique log ID가 확인되었습니다. 이는 exact total이 아닌 sampled top-set입니다.
+- `404` 및 `307` status-specific query에서 dedupe 후 `6`/`19` unique log ID가 확인되었습니다. 이는 exact total이 아닌 sampled top-set입니다.
 - Manual live recheck는 로그 수집 후 별도에 실행했으므로, 로그 기반 count에는 포함되지 않습니다.
 
 ## 요약
 
 1. `5xx`는 이 window에 전혀 없습니다. `direct 500`/`502`/`503`/`504` 및 `--level error` client-side `5xx` 필터 모두 `0`건입니다.
-2. `404`는 `5` unique row, `5` distinct path로 scanner/probe noise와 소수의 stale 경로가 sampled top-set에 보입니다.
-3. `307`은 `15` unique row로 legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플이 확인되었습니다.
+2. `404`는 `6` unique row, `5` distinct path로 scanner/probe noise와 소수의 stale 경로가 sampled top-set에 보입니다.
+3. `307`은 `19` unique row, `21` dedupe 전 row로 legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플이 확인되었습니다.
 4. `308`은 이 window에 없습니다.
 
 ## 상태 코드별 요약
 
 | 상태 | 확인된 샘플 행 수 | 주요 해석 |
 |---|---:|---|
-| 307 | 15 | legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플 |
+| 307 | 19 | legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플 |
 | 308 | 0 | 없음 |
-| 404 | 5 | scanner/probe + stale 경로 샘플; exact total이 아님 |
+| 404 | 6 | scanner/probe + stale 경로 샘플; exact total이 아님 |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 0 | 5xx 없음 |
@@ -50,8 +50,8 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 반복 | 경로 | 분류 | 비고 |
 |---|---:|---|---|
+| 2 | `/sitemap.xml.gz` | scanner-noise | 검색엔진 sitemaps probe; bingbot |
 | 1 | `/posts/event/4` | stale-path | legacy `/posts/event/*` 경로; meta-externalagent crawler |
-| 1 | `/sitemap.xml.gz` | scanner-noise | 검색엔진 sitemaps probe; bingbot |
 | 1 | `/features/demo/webinars/6/querypie-side-kick-teaser-ko` | stale-path | 존재하지 않는 웨비나 경로 |
 | 1 | `/apple-touch-icon-precomposed.png` | scanner-noise | iOS Safari Web Clip / PWA 에셋 탐색 |
 | 1 | `/apple-touch-icon.png` | scanner-noise | iOS Safari Web Clip / PWA 에셋 탐색 |
@@ -62,16 +62,22 @@ Vercel 프로젝트: `corp-web-japan`
 |---|---:|---|---|---|
 | 2 | `/events/4/aip-mcp-hands-on-workshop` | — | redirect | same-origin redirect |
 | 2 | `/features/demo/acp-features/10/use-web-terminal` | `https://www.querypie.com/...` | redirect | external redirect |
+| 1 | `/ko/features/documentation` | `https://www.querypie.com/ko/features/documentation` | redirect | external redirect |
+| 1 | `/features/demo/use-cases/8/data-analytics-agent-2` | `https://querypie.ai/use-cases/8/data-analytics-agent-2` | redirect | same-origin redirect |
+| 1 | `/ko/features/documentation/white-paper/3/parsing-sql-query-structural-interface` | `https://www.querypie.com/ko/features/documentation/white-paper/3/parsing-sql-query-structural-interface` | redirect | external redirect |
+| 1 | `/events/2/enterprise-ai-security-design-seminar` | — | redirect | same-origin redirect |
+| 1 | `/solutions/aip/integrations` | `https://querypie.ai/platforms/aip/integrations` | redirect | same-origin redirect |
+| 1 | `/ko/features/documentation/white-paper/21/welcome-to-the-age-of-agentsecops` | `https://www.querypie.com/ko/features/documentation/white-paper/21/welcome-to-the-age-of-agentsecops` | redirect | external redirect |
 | 1 | `/platform/ai/aip/usage-based-llm` | — | redirect | same-origin redirect |
 | 1 | `/features/documentation/blog/19/optimize-ec2-costs` | `https://querypie.ai/blog/19/optimize-ec2-costs` | redirect | same-origin redirect |
-| 1 | `/features/documentation/white-paper/29/ai-agent-guardrails-governance-2026-implementation` | `https://querypie.ai/whitepapers/29/...` | redirect | same-origin redirect |
+| 1 | `/features/documentation/white-paper/29/ai-agent-guardrails-governance-2026-implementation` | `https://querypie.ai/whitepapers/29/ai-agent-guardrails-governance-2026-implementation` | redirect | same-origin redirect |
 | 1 | `/news/2/yanolja-taps-querypie-for-data-governance-...` | — | redirect | same-origin redirect |
-| 1 | `/ja/features/documentation/blog/23/querypie-payroll-partnership` | `https://querypie.ai/blog/23/...` | redirect | same-origin redirect |
+| 1 | `/ja/features/documentation/blog/23/querypie-payroll-partnership` | `https://querypie.ai/blog/23/querypie-payroll-partnership` | redirect | same-origin redirect |
 | 1 | `/querypie/license/community/apply` | — | redirect | same-origin redirect |
 | 1 | `/ja/solutions/acp` | `https://www.querypie.com/ja/solutions/acp` | redirect | external redirect |
-| 1 | `/features/documentation/blog/1/agentless-philosophy` | `https://querypie.ai/blog/1/...` | redirect | same-origin redirect |
-| 1 | `/ja/features/documentation/white-paper/14/reverse-tunneling-jumphost-solution` | `https://querypie.ai/whitepapers/14/...` | redirect | same-origin redirect |
-| 1 | `/ko/features/documentation/white-paper/15/redefining-pam-for-the-mcp-era` | `https://www.querypie.com/ko/...` | redirect | external redirect |
+| 1 | `/features/documentation/blog/1/agentless-philosophy` | `https://querypie.ai/blog/1/agentless-philosophy` | redirect | same-origin redirect |
+| 1 | `/ja/features/documentation/white-paper/14/reverse-tunneling-jumphost-solution` | `https://querypie.ai/whitepapers/14/reverse-tunneling-jumphost-solution` | redirect | same-origin redirect |
+| 1 | `/ko/features/documentation/white-paper/15/redefining-pam-for-the-mcp-era` | `https://www.querypie.com/ko/features/documentation/white-paper/15/redefining-pam-for-the-mcp-era` | redirect | external redirect |
 | 1 | `/events/1/ai-agent-adoption-webinar` | — | redirect | same-origin redirect |
 
 ## 5xx / error 로그
