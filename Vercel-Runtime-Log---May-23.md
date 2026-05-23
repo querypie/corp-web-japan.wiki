@@ -1,7 +1,7 @@
 # Vercel Runtime Log - May 23
 
 날짜: 2026-05-23
-감사 수행 시각: 2026-05-23 12:00 KST
+감사 수행 시각: 2026-05-23 15:01 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
@@ -12,7 +12,7 @@ Vercel 프로젝트: `corp-web-japan`
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
 - 요청한 KST 기준 로그 창: `2026-05-23 00:00:00`부터 `2026-05-23 23:59:59`까지
-- 실제 데이터 범위: `2026-05-23 00:00:00` KST ~ `2026-05-23 12:00` KST (당일 부분 데이터, 이전 24h 전체가 아님)
+- 실제 데이터 범위: `2026-05-23 00:00:00` KST ~ `2026-05-23 15:01` KST (당일 부분 데이터, 이전 24h 전체가 아님)
 - 확인 초점: `307`/`308`, `404`, `500`/`502`/`503`/`504`, `--level error`
 
 ## 데이터 무결성 참고
@@ -21,24 +21,24 @@ Vercel 프로젝트: `corp-web-japan`
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
 - `--level error` 결과에는 `5xx`가 아닌 행이 섞일 수 있으므로 `5xx` 집계는 status field를 기준으로 별도 필터링했습니다.
-- `404` 및 `307` status-specific query에서 dedupe 후 `27`/`28` unique log ID가 확인되었습니다. 이는 exact total이 아닌 sampled top-set입니다.
+- `404` 및 `307` status-specific query에서 dedupe 후 각각 `28`/`34` unique log ID가 확인되었습니다. 이는 exact total이 아닌 sampled top-set입니다.
 - `2026-05-23 10:29` KST 부근에 다수의 bot/scanner probe burst가 집중되어 있어, 해당 시각의 `404` 샘플이 전체의 상당 부분을 차지합니다.
 - Manual live recheck는 로그 수집 후 별도에 실행했으므로, 로그 기반 count에는 포함되지 않습니다.
 
 ## 요약
 
 1. `5xx`는 이 window에 전혀 없습니다. `direct 500`/`502`/`503`/`504` 및 `--level error` client-side `5xx` 필터 모두 `0`건입니다.
-2. `404`는 `27` unique row, `20` distinct path로 scanner/probe noise가 다수이며, 소수의 stale 경로가 sampled top-set에 포함됩니다.
-3. `307`은 `28` unique row로 legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플이 확인되었습니다.
+2. `404`는 `28` unique row, `20` distinct path로 scanner/probe noise가 다수이며, 소수의 stale 경로가 sampled top-set에 포함됩니다.
+3. `307`은 `34` unique row로 legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플이 확인되었습니다.
 4. `308`은 이 window에 없습니다.
 
 ## 상태 코드별 요약
 
 | 상태 | 확인된 샘플 행 수 | 주요 해석 |
 |---|---:|---|
-| 307 | 28 | legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플 |
+| 307 | 34 | legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로 redirect 샘플 |
 | 308 | 0 | 없음 |
-| 404 | 27 | scanner/probe burst + stale 경로 샘플; exact total이 아님 |
+| 404 | 28 | scanner/probe burst + stale 경로 샘플; exact total이 아님 |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 0 | 5xx 없음 |
@@ -52,6 +52,7 @@ Vercel 프로젝트: `corp-web-japan`
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
 | 2 | `/sitemap.xml.gz` | scanner-noise | bingbot, Mozilla generic crawler |
+| 1 | `/sitemap.txt` | scanner-noise | bingbot |
 | 1 | `/cyberark.com` | scanner-noise | iPhone UA; 비정상 경로 probe |
 | 1 | `/api/env` | scanner-noise | Google-CloudVertexBot |
 | 1 | `/account.json` | scanner-noise | AppleWebKit generic bot |
@@ -84,7 +85,12 @@ Vercel 프로젝트: `corp-web-japan`
 |---:|---|---|---|---|
 | 2 | `/ja/solutions/acp` | `https://www.querypie.com/ja/solutions/acp` | redirect | external redirect |
 | 2 | `/events/4/aip-mcp-hands-on-workshop` | — | redirect | same-origin redirect |
+| 2 | `/features/demo/use-cases/14/credit-check-ai-agent` | `https://querypie.ai/use-cases/14/credit-check-ai-agent` | redirect | same-origin redirect |
 | 2 | `/features/demo/acp-features/10/use-web-terminal` | `https://www.querypie.com/...` | redirect | external redirect |
+| 1 | `/ja/solutions/acp/integrations` | `https://www.querypie.com/ja/solutions/acp/integrations` | redirect | external redirect |
+| 1 | `/features/documentation/white-paper/23/rag-security-querypie-builds-the-bridge` | `https://querypie.ai/whitepapers/23/...` | redirect | same-origin redirect |
+| 1 | `/features/demo/acp-features/25/review-audit-logs` | `https://www.querypie.com/...` | redirect | external redirect |
+| 1 | `/ja` | `https://querypie.ai/` | redirect | same-origin redirect |
 | 1 | `/company/news` | — | redirect | same-origin redirect |
 | 1 | `/solutions/aip` | `https://www.querypie.com/solutions/aip` | redirect | external redirect |
 | 1 | `/solutions/aip/usage-based-llm` | `https://www.querypie.com/solutions/aip/usage-based-llm` | redirect | external redirect |
@@ -118,7 +124,7 @@ Vercel 프로젝트: `corp-web-japan`
 
 2. `404`는 대부분 scanner/bot noise이며, 현재 사이트 구조상 새로운 반복적 콘텐츠 404는 없습니다.
    - `2026-05-23 10:29` KST 부근에 `/api/env`, `/credentials.json`, `/appsettings.json`, `/.git/HEAD` 계열, `/firebase.json` 등 다수의 config/secret probe burst가 동시에 발생했습니다. 이는 여러 크롤러/봇(Google-CloudVertexBot, bingbot, DeepSeekBot, OAI-SearchBot, xAI-SearchBot, CCBot 등)의 집중 탐색으로 보입니다.
-   - `/sitemap.xml.gz`, `/apple-touch-icon*.png`, `/atom.xml` 등은 기존 scanner noise로 분류합니다.
+   - `/sitemap.xml.gz`, `/sitemap.txt`, `/apple-touch-icon*.png`, `/atom.xml` 등은 기존 scanner noise로 분류합니다.
    - `/posts/event/4`, `/posts/event/6`, `/features/demo/webinars/6/...` 등은 stale-path로 분류합니다.
 
 3. `307`은 legacy `/features/documentation/*`, `/features/demo/*`, locale-prefixed 경로, whitepaper/blog canonicalization redirect가 대부분입니다.
