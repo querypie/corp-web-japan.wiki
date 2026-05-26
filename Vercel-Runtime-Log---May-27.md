@@ -1,18 +1,19 @@
 # Vercel Runtime Log - May 27
 
 날짜: 2026-05-27
-감사 수행 시각: 2026-05-27 03:00 KST
+감사 수행 시각: 2026-05-27 06:00 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
-실제 로그 확인 범위: 2026-05-27 00:00:00 KST ~ 2026-05-27 03:00 KST
+실제 로그 확인 범위: 2026-05-27 00:00:00 KST ~ 2026-05-27 06:00 KST
+저장소 `origin/main` 컨텍스트: `bf23acf` — test: add stage sitemap E2E workflow (#581)
 
 ## 범위
 
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
-- 요청한 KST 기준 로그 창: `2026-05-27 00:00:00`부터 당일 감사 시각까지
-- 실제 데이터 범위: 당일 진행 중인 로그이며 감사 시각(`03:00 KST`)까지의 부분 데이터입니다.
+- 요청한 KST 기준 로그 창: `2026-05-27 00:00:00`부터 감사 시각(`06:00 KST`)까지
+- 실제 데이터 범위: 당일 진행 중인 로그이며 감사 시각까지의 부분 데이터입니다.
 - 확인 초점: 307/308, 404, 500/502/503/504, `--level error`
 
 ## 데이터 무결성 참고
@@ -21,20 +22,20 @@ Vercel 프로젝트: `corp-web-japan`
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
 - `--level error` 결과에는 5xx가 아닌 행이 섞일 수 있으므로 5xx 집계는 status field를 기준으로 별도 필터링했습니다.
-- 본 감사는 당일 03:00 KST에 수행되었으므로, 보고된 수치는 00:00~03:00 구간의 부분 데이터입니다.
+- 본 감사는 당일 06:00 KST에 수행되었으므로, 보고된 수치는 00:00~06:00 구간의 부분 데이터입니다.
 
 ## 요약
 
-1. `2026-05-27` 00:00~03:00 KST 접근 가능한 Vercel runtime logs 기준으로 production `5xx` entry가 보이지 않았습니다.
+1. `2026-05-27` 00:00~06:00 KST 접근 가능한 Vercel runtime logs 기준으로 production `5xx` entry가 보이지 않았습니다.
    - direct `500`: `0`
    - direct `502`: `0`
    - direct `503`: `0`
    - direct `504`: `0`
    - `--level error` client-side `5xx` filter: `0`
 
-2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 `9` unique rows로 확인되었습니다. `308`은 없습니다.
+2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 `26` unique rows로 확인되었습니다. `308`은 없습니다.
 
-3. `404`는 현재일 00:00~03:00 창의 direct status-code query에서 `0`건입니다. 지난 12시간 교차 확인에서는 `23` unique rows의 scanner/probe noise가 확인되었으나, 이는 대부분 5월 26일 후반 시간대의 샘플입니다.
+3. `404`는 현재일 00:00~06:00 창에서 `2` unique rows입니다. 확인된 항목은 모두 crawler/bot noise로 분류됩니다.
 
 4. 구체적인 5xx runtime error 신호가 없으므로, 현재까지 server-error 불안정성은 없는 것으로 판단됩니다.
 
@@ -42,55 +43,40 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 상태 | 확인된 샘플 행 수 | 주요 해석 |
 |---|---:|---|
-| 307 | 9 | legacy `/features/documentation/*`, `/features/demo/*`, 콘텐츠 경로 redirect 샘플 |
+| 307 | 26 | legacy `/features/documentation/*`, `/features/demo/*`, `/solutions/*` 콘텐츠 경로 redirect, `/plans` 등 |
 | 308 | 0 | 없음 |
-| 404 | 0 | 현재일 00:00~03:00 창에서 없음 (12h 교차 확인: scanner noise 23건) |
+| 404 | 2 | scanner noise (`/posts/event/3`, `/sitemap.xml.gz`) |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 0 | 5xx 없음 |
 | 504 | 0 | 5xx 없음 |
 | `--level error` 중 5xx | 0 | 5xx 없음 |
 
-## 주요 404 / 리다이렉트 패턴
-
-### 307 상위 샘플
+## 주요 307 / 리다이렉트 패턴
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
+| 9 | `/solutions/aip/integrations` | redirect | same-origin `https://querypie.ai/platforms/aip/integrations?category=*` |
+| 4 | `/solutions/acp/integrations` | redirect | external `https://www.querypie.com/solutions/acp/integrations?category=*` |
+| 2 | `/plans` | redirect | empty message |
+| 1 | `/ja/plans` | redirect | external `https://www.querypie.com/ja/plans` |
+| 1 | `/ko/features/documentation/white-paper/16/next-step-mcp-pam` | redirect | external `https://www.querypie.com/...` (bingbot) |
 | 1 | `/whitepapers/17/mcp-security-threats` | redirect | empty message |
 | 1 | `/blog/9/penetration-testing-standard` | redirect | empty message |
 | 1 | `/blog/8/secure-login-token-management` | redirect | empty message |
-| 1 | `/features/documentation/white-paper/17/mcp-security-threats` | redirect | `https://querypie.ai/whitepapers/17/mcp-security-threats` same-origin redirect |
-| 1 | `/features/documentation/blog/9` | redirect | `https://www.querypie.com/features/documentation/blog/9` 외부 redirect |
-| 1 | `/features/documentation/blog/9/penetration-testing-standard` | redirect | `https://querypie.ai/blog/9/penetration-testing-standard` same-origin redirect |
-| 1 | `/features/documentation/blog/8/secure-login-token-management` | redirect | `https://querypie.ai/blog/8/secure-login-token-management` same-origin redirect |
-| 1 | `/features/documentation/blog/8` | redirect | `https://www.querypie.com/features/documentation/blog/8` 외부 redirect |
-| 1 | `/features/demo/acp-features/14/register-servers` | redirect | `https://www.querypie.com/features/demo/acp-features/14/register-servers` 외부 redirect |
+| 1 | `/features/documentation/white-paper/17/mcp-security-threats` | redirect | same-origin `https://querypie.ai/whitepapers/17/mcp-security-threats` |
+| 1 | `/features/documentation/blog/9` | redirect | external `https://www.querypie.com/features/documentation/blog/9` |
+| 1 | `/features/documentation/blog/9/penetration-testing-standard` | redirect | same-origin `https://querypie.ai/blog/9/penetration-testing-standard` |
+| 1 | `/features/documentation/blog/8/secure-login-token-management` | redirect | same-origin `https://querypie.ai/blog/8/secure-login-token-management` |
+| 1 | `/features/documentation/blog/8` | redirect | external `https://www.querypie.com/features/documentation/blog/8` |
+| 1 | `/features/demo/acp-features/14/register-servers` | redirect | external `https://www.querypie.com/features/demo/acp-features/14/register-servers` |
 
-### 404 (12h 교차 확인 샘플)
-
-현재일 00:00~03:00 창에서는 direct `404` 행이 없었습니다. 12h 교차 확인에서 관찰된 scanner/probe noise 목록은 다음과 같습니다.
+## 주요 404 패턴
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 3 | `/wp-json/wp/v2/posts` | scanner-noise | WordPress exploit probe |
-| 2 | `/xmlrpc.php` | scanner-noise | WordPress exploit probe |
-| 2 | `/.well-known/traffic-advice` | scanner-noise | web standard discovery probe |
-| 2 | `/feed` | scanner-noise | feed probe |
-| 1 | `/posts/event/1` | scanner-noise | legacy path probe |
-| 1 | `/posts/event/5` | scanner-noise | legacy path probe |
-| 1 | `/_next/data` | scanner-noise | framework path probe |
-| 1 | `/api/v1/posts` | scanner-noise | API probe |
-| 1 | `/api/articles` | scanner-noise | API probe |
-| 1 | `/api/posts` | scanner-noise | API probe |
-| 1 | `/wp-json/wp/v2/pages` | scanner-noise | WordPress exploit probe |
-| 1 | `/feed.xml` | scanner-noise | feed probe |
-| 1 | `/index.xml` | scanner-noise | feed probe |
-| 1 | `/atom.xml` | scanner-noise | feed probe |
-| 1 | `/rss` | scanner-noise | feed probe |
-| 1 | `/sitemap_index.xml` | scanner-noise | sitemap probe |
-| 1 | `/sitemap.xml.gz` | scanner-noise | sitemap probe |
-| 1 | `/posts/event/6` | scanner-noise | legacy path probe |
+| 1 | `/posts/event/3` | scanner-noise | `meta-externalagent` crawler |
+| 1 | `/sitemap.xml.gz` | scanner-noise | `bingbot` sitemap probe |
 
 ## 5xx / error 로그
 
@@ -100,9 +86,9 @@ Vercel 프로젝트: `corp-web-japan`
 
 1. `5xx` 이슈는 runtime log 기준으로 이 window에 없습니다. direct status-code query와 `--level error` client-side 필터 모두 `0`건입니다.
 
-2. `404`는 현재일 00:00~03:00 구간에서 direct 확인되지 않았습니다. 12h 교차 확인에서 관찰된 항목은 전원 scanner/bot noise이며 콘텐츠/애플리케이션 관련 반복 404는 없습니다.
+2. `404`는 현재일 00:00~06:00 구간에서 `2`건 확인되었으며, 전원 crawler/bot noise입니다. 콘텐츠/애플리케이션 관련 반복 404는 없습니다.
 
-3. `307`은 legacy `/features/documentation/*`, `/features/demo/*` 경로의 redirect가 대부분이며, 일부는 `querypie.ai` same-origin redirect이고 일부는 `www.querypie.com` 외부 redirect입니다. 이는 기존에 운영 중인 redirect 정책의 정상 동작으로 보입니다.
+3. `307`은 legacy `/features/documentation/*`, `/features/demo/*`, `/solutions/*` 경로의 redirect가 대부분입니다. `/solutions/aip/integrations`는 same-origin redirect(9건), `/solutions/acp/integrations`는 external redirect(4건)로, 기존 redirect 정책의 정상 동작으로 보입니다. `/plans`는 단순 redirect(2건)입니다.
 
 4. `308`은 이 window에서 확인되지 않았습니다.
 
