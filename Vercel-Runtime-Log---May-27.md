@@ -1,18 +1,18 @@
 # Vercel Runtime Log - May 27
 
 날짜: 2026-05-27
-감사 수행 시각: 2026-05-27 06:00 KST
+감사 수행 시각: 2026-05-27 09:00 KST
 저장소 위키: `querypie/corp-web-japan`
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
-실제 로그 확인 범위: 2026-05-27 00:00:00 KST ~ 2026-05-27 06:00 KST
+실제 로그 확인 범위: 2026-05-27 00:00:00 KST ~ 2026-05-27 09:00 KST
 저장소 `origin/main` 컨텍스트: `bf23acf` — test: add stage sitemap E2E workflow (#581)
 
 ## 범위
 
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
-- 요청한 KST 기준 로그 창: `2026-05-27 00:00:00`부터 감사 시각(`06:00 KST`)까지
+- 요청한 KST 기준 로그 창: `2026-05-27 00:00:00`부터 감사 시각(`09:00 KST`)까지
 - 실제 데이터 범위: 당일 진행 중인 로그이며 감사 시각까지의 부분 데이터입니다.
 - 확인 초점: 307/308, 404, 500/502/503/504, `--level error`
 
@@ -22,20 +22,20 @@ Vercel 프로젝트: `corp-web-japan`
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
 - `--level error` 결과에는 5xx가 아닌 행이 섞일 수 있으므로 5xx 집계는 status field를 기준으로 별도 필터링했습니다.
-- 본 감사는 당일 06:00 KST에 수행되었으므로, 보고된 수치는 00:00~06:00 구간의 부분 데이터입니다.
+- 본 감사는 당일 09:00 KST에 수행되었으므로, 보고된 수치는 00:00~09:00 구간의 부분 데이터입니다.
 
 ## 요약
 
-1. `2026-05-27` 00:00~06:00 KST 접근 가능한 Vercel runtime logs 기준으로 production `5xx` entry가 보이지 않았습니다.
+1. `2026-05-27` 00:00~09:00 KST 접근 가능한 Vercel runtime logs 기준으로 production `5xx` entry가 보이지 않았습니다.
    - direct `500`: `0`
    - direct `502`: `0`
    - direct `503`: `0`
    - direct `504`: `0`
    - `--level error` client-side `5xx` filter: `0`
 
-2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 `26` unique rows로 확인되었습니다. `308`은 없습니다.
+2. `307`은 legacy 경로 및 canonicalization redirect 패턴이 `34` unique rows로 확인되었습니다. `308`은 없습니다.
 
-3. `404`는 현재일 00:00~06:00 창에서 `2` unique rows입니다. 확인된 항목은 모두 crawler/bot noise로 분류됩니다.
+3. `404`는 현재일 00:00~09:00 창에서 `3` unique rows입니다. 확인된 항목은 모두 crawler/bot noise로 분류됩니다.
 
 4. 구체적인 5xx runtime error 신호가 없으므로, 현재까지 server-error 불안정성은 없는 것으로 판단됩니다.
 
@@ -43,9 +43,9 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 상태 | 확인된 샘플 행 수 | 주요 해석 |
 |---|---:|---|
-| 307 | 26 | legacy `/features/documentation/*`, `/features/demo/*`, `/solutions/*` 콘텐츠 경로 redirect, `/plans` 등 |
+| 307 | 34 | legacy `/features/documentation/*`, `/features/demo/*`, `/solutions/*` 콘텐츠 경로 redirect, `/plans` 등 |
 | 308 | 0 | 없음 |
-| 404 | 2 | scanner noise (`/posts/event/3`, `/sitemap.xml.gz`) |
+| 404 | 3 | scanner noise (`/sitemaps.xml`, `/posts/event/3`, `/sitemap.xml.gz`) |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 0 | 5xx 없음 |
@@ -56,11 +56,18 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 9 | `/solutions/aip/integrations` | redirect | same-origin `https://querypie.ai/platforms/aip/integrations?category=*` |
+| 10 | `/solutions/aip/integrations` | redirect | same-origin `https://querypie.ai/platforms/aip/integrations?category=*` |
 | 4 | `/solutions/acp/integrations` | redirect | external `https://www.querypie.com/solutions/acp/integrations?category=*` |
 | 2 | `/plans` | redirect | empty message |
+| 1 | `/events/11/querypie-server-management-ko` | redirect | empty message |
+| 1 | `/blog/23/querypie-payroll-partnership` | redirect | empty message |
+| 1 | `/whitepapers/24/ai-tranformation-japan` | redirect | empty message |
+| 1 | `/features/demo` | redirect | external `https://www.querypie.com/features/demo` |
+| 1 | `/features/documentation` | redirect | external `https://www.querypie.com/features/documentation` |
+| 1 | `/ja/features/documentation` | redirect | external `https://www.querypie.com/ja/features/documentation` |
+| 1 | `/events/3/querypie-ai-summit-2026` | redirect | empty message |
 | 1 | `/ja/plans` | redirect | external `https://www.querypie.com/ja/plans` |
-| 1 | `/ko/features/documentation/white-paper/16/next-step-mcp-pam` | redirect | external `https://www.querypie.com/...` (bingbot) |
+| 1 | `/ko/features/documentation/white-paper/16/next-step-mcp-pam` | redirect | external `https://www.querypie.com/ko/features/documentation/white-paper/16/next-step-mcp-pam` |
 | 1 | `/whitepapers/17/mcp-security-threats` | redirect | empty message |
 | 1 | `/blog/9/penetration-testing-standard` | redirect | empty message |
 | 1 | `/blog/8/secure-login-token-management` | redirect | empty message |
@@ -75,8 +82,9 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 1 | `/posts/event/3` | scanner-noise | `meta-externalagent` crawler |
-| 1 | `/sitemap.xml.gz` | scanner-noise | `bingbot` sitemap probe |
+| 1 | `/sitemaps.xml` | scanner-noise | `Mozilla/5.0 ... bingbot` crawler |
+| 1 | `/posts/event/3` | scanner-noise | `meta-externalagent/1.1` crawler |
+| 1 | `/sitemap.xml.gz` | scanner-noise | `Mozilla/5.0 ... bingbot` crawler |
 
 ## 5xx / error 로그
 
@@ -86,9 +94,9 @@ Vercel 프로젝트: `corp-web-japan`
 
 1. `5xx` 이슈는 runtime log 기준으로 이 window에 없습니다. direct status-code query와 `--level error` client-side 필터 모두 `0`건입니다.
 
-2. `404`는 현재일 00:00~06:00 구간에서 `2`건 확인되었으며, 전원 crawler/bot noise입니다. 콘텐츠/애플리케이션 관련 반복 404는 없습니다.
+2. `404`는 현재일 00:00~09:00 구간에서 `3`건 확인되었으며, 전원 crawler/bot noise입니다. 콘텐츠/애플리케이션 관련 반복 404는 없습니다. 06:00 시점에는 2건이었으나 09:00 기준으로 `/sitemaps.xml`(`bingbot`) 추가가 확인되었습니다.
 
-3. `307`은 legacy `/features/documentation/*`, `/features/demo/*`, `/solutions/*` 경로의 redirect가 대부분입니다. `/solutions/aip/integrations`는 same-origin redirect(9건), `/solutions/acp/integrations`는 external redirect(4건)로, 기존 redirect 정책의 정상 동작으로 보입니다. `/plans`는 단순 redirect(2건)입니다.
+3. `307`은 legacy `/features/documentation/*`, `/features/demo/*`, `/solutions/*` 경로의 redirect가 대부분입니다. `/solutions/aip/integrations`는 same-origin redirect(10건), `/solutions/acp/integrations`는 external redirect(4건)로, 기존 redirect 정책의 정상 동작으로 보입니다. `/plans`는 단순 redirect(2건)입니다.
 
 4. `308`은 이 window에서 확인되지 않았습니다.
 
@@ -100,4 +108,4 @@ Vercel 프로젝트: `corp-web-japan`
 
 ---
 
-*Hermes Agent가 생성한 보고서입니다.*
+*Report generated by Hermes Agent.*
