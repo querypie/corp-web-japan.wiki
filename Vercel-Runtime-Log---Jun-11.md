@@ -1,18 +1,18 @@
 # Vercel Runtime Log - Jun 11
 
 날짜: 2026-06-11
-감사 수행 시각: 2026-06-11 15:01 KST
+감사 수행 시각: 2026-06-11 18:03 KST
 저장소 위키: `querypie/corp-web-japan`
-제품 저장소 `origin/main` 스냅샷: `6cf8c1f` (`Prevent reviewer debug controls from leaking into production (#608)`)
+제품 저장소 `origin/main` 스냅샷: `3ce6674` (`docs: Fix OpenSpec validation (#611)`)
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
-실제 로그 확인 범위: 2026-06-11 00:00 KST ~ 2026-06-11 15:01 KST
+실제 로그 확인 범위: 2026-06-11 00:00 KST ~ 2026-06-11 18:03 KST
 
 ## 범위
 
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
-- 요청한 KST 기준 로그 창: `2026-06-11T00:00:00+09:00`부터 `2026-06-11T15:01:45+09:00`까지
+- 요청한 KST 기준 로그 창: `2026-06-11T00:00:00+09:00`부터 `2026-06-11T18:03:09+09:00`까지
 - 실제 데이터 범위: KST 당일 시작부터 감사 시각까지의 rolling daily window입니다. 현재 환경의 최근 24시간 접근 제약 안에 포함됩니다.
 - 확인 초점: 307/308, 404, 500/502/503/504, `--level error`
 - Vercel CLI 확인: 현재 `vercel logs --help`에서 `--project`, `--environment`, `--since`, `--until`, `--status-code`, `--level`, `--json`, `--no-branch`, `--scope` 옵션을 사용할 수 있음을 확인했습니다.
@@ -21,9 +21,9 @@ Vercel 프로젝트: `corp-web-japan`
 
 - 이번 KST 당일 rolling window에서 production Runtime Log status-specific query는 `307` raw 1000행 capped / dedupe 후 50 unique rows, `308` 1행, `404` raw 1000행 capped / dedupe 후 50 unique rows를 반환했습니다.
 - production 5xx Runtime Log는 확인되지 않았습니다. direct `500`/`502`/`503`/`504` status query와 `--level error` client-side 5xx 필터가 모두 `0`건입니다.
-- 24시간 existence check는 정상적으로 로그를 반환했습니다(`50` unique rows, status mix: `200` 2건, `404` 48건). 따라서 이번 결과는 인증/쿼리 실패가 아니라 접근 가능한 production Runtime Log evidence로 해석합니다.
+- 24시간 existence check는 정상적으로 로그를 반환했습니다(`50` unique rows, status mix: `200` 35건, `307` 15건). 따라서 이번 결과는 인증/쿼리 실패가 아니라 접근 가능한 production Runtime Log evidence로 해석합니다.
 - `307`과 `404` query는 각각 raw JSON line 1000행을 반환했지만 dedupe 후 50 unique rows에 머물렀습니다. 이는 Vercel Runtime Log query의 limit/plateau 특성으로 보이며, 해당 수치는 전체 트래픽 총량이 아닌 capped/sampled evidence입니다.
-- 404 sample은 `/sftp*.json`, `/config/*`, dotfile, build/config 파일명 등 config/secret discovery 성격의 probe가 중심입니다. 현재 evidence만으로는 신규 redirect-review 후보로 보기 어렵습니다.
+- 404 sample은 `/sftp*.json`, `/.aws/config`, dotfile, IDE/build/config 파일명 등 config/secret discovery probe가 대부분입니다. `/terms-of-use` 1건도 `referer: null` 및 MJ12bot user agent로 관측되어 현재 evidence만으로는 신규 redirect-review 후보로 보기 어렵습니다.
 
 ## 데이터 무결성 참고
 
@@ -41,7 +41,7 @@ Vercel 프로젝트: `corp-web-japan`
 | 상태 | 확인된 행 수 | 주요 해석 |
 |---|---:|---|
 | 307 | 50 unique rows (`1000` raw capped) | legacy/content/canonical redirect 샘플. capped/sampled evidence이며 exact total이 아닙니다. |
-| 308 | 1 | `/demo/use-cases`에서 확인된 redirect 샘플 |
+| 308 | 1 | `/demo/use-cases`에서 확인된 canonical redirect 샘플 |
 | 404 | 50 unique rows (`1000` raw capped) | 대부분 config/secret/build-file discovery probe 성격의 runtime-visible 404 sample. capped/sampled evidence이며 exact total이 아닙니다. |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
@@ -53,14 +53,17 @@ Vercel 프로젝트: `corp-web-japan`
 
 | 반복 | 상태 | 경로 | 분류 | 비고 |
 |---:|---:|---|---|---|
-| 2 | 307 | `/features/demo/acp-features/10/submit-server-access-workflow` | redirect | missing-path allowlist/external redirect 샘플 |
-| 2 | 307 | `/features/documentation/white-paper/29/ai-agent-guardrails-governance-2026-implementation` | redirect | same-origin whitepaper canonical redirect 샘플 |
-| 2 | 307 | `/api/og/ja` | redirect/API | API/OG 관련 redirect 샘플 |
+| 3 | 307 | `/features/demo` | redirect | category query가 붙은 external redirect 샘플 |
+| 2 | 307 | `/resources/discover/white-paper/17/mcp-security-threats` | redirect | legacy whitepaper route redirect 샘플 |
+| 2 | 307 | `/features/documentation/white-paper/29/ai-agent-guardrails-governance-2026-implementation` | redirect | legacy whitepaper route redirect 샘플 |
 | 1 | 308 | `/demo/use-cases` | redirect | canonical redirect 샘플 |
+| 1 | 307 | `/company/contact-us` | redirect | external company/contact-us redirect 샘플 |
+| 1 | 307 | `/ko/features/documentation` | redirect | external localized documentation redirect 샘플 |
+| 1 | 307 | `/company/certifications` | redirect | external company/certifications redirect 샘플 |
+| 1 | 307 | `/features/demo/use-cases/4/superb-ai-hyun-kim` | redirect | `/use-cases/4/superb-ai-hyun-kim`로 향하는 same-origin redirect 샘플 |
+| 1 | 307 | `/features/demo/use-cases/12/work-collaboration-agent` | redirect | `/use-cases/12/work-collaboration-agent`로 향하는 same-origin redirect 샘플 |
 | 1 | 307 | `/events/16` | redirect | event detail canonicalization 또는 redirect 샘플 |
-| 1 | 307 | `/features/demo/use-cases/9/server-access-agent` | redirect | `/use-cases/9/server-access-agent`로 향하는 same-origin redirect 샘플 |
-| 1 | 307 | `/features/demo/use-cases/22/aws-log-analytics-agent` | redirect | `/use-cases/22/aws-log-analytics-agent`로 향하는 same-origin redirect 샘플 |
-| 1 | 307 | `/features/documentation/white-paper/30/saas-end-or-evolution/download` | redirect | legacy whitepaper download 계열 redirect 샘플 |
+| 1 | 404 | `/terms-of-use` | crawler/stale-path | `referer: null`, MJ12bot user agent; 현재 evidence만으로 redirect 후보로 보지 않음 |
 | 1 | 404 | `/prevlaravel/sftp-config.json` | secret/config-probe | `referer: null`, scanner user agent; redirect 후보 아님 |
 | 1 | 404 | `/sftp.json` | secret/config-probe | `referer: null`, scanner user agent; redirect 후보 아님 |
 | 1 | 404 | `/sftp-config.json` | secret/config-probe | `referer: null`, scanner user agent; redirect 후보 아님 |
@@ -76,7 +79,6 @@ Vercel 프로젝트: `corp-web-japan`
 | 1 | 404 | `/.vscode/launch.json` | config-probe | IDE config discovery probe 성격 |
 | 1 | 404 | `/.vscode/settings.json` | config-probe | IDE config discovery probe 성격 |
 | 1 | 404 | `/tsconfig.json` | config-probe | build/config discovery probe 성격 |
-| 1 | 404 | `/composer.lock` | config-probe | package metadata discovery probe 성격 |
 
 ## 5xx / error 로그
 
