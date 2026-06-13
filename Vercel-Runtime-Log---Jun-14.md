@@ -1,26 +1,27 @@
 # Vercel Runtime Log - Jun 14
 
 날짜: 2026-06-14
-감사 수행 시각: 2026-06-14 00:01:40 KST
+감사 수행 시각: 2026-06-14 03:02:30 KST
 저장소 위키: `querypie/corp-web-japan`
 이번 감사에 사용한 제품 저장소 `origin/main` 스냅샷: `3ce6674` (`docs: Fix OpenSpec validation (#611)`)
 Vercel 프로젝트: `corp-web-japan`
 환경: `production`
-실제 로그 확인 범위: 2026-06-14 00:00:00 KST ~ 2026-06-14 00:01:40 KST
+실제 로그 확인 범위: 2026-06-14 00:00:00 KST ~ 2026-06-14 03:02:30 KST
 
 ## 범위
 
 - 확인한 프로젝트: `corp-web-japan`
 - 환경: `production`
-- 요청한 KST 기준 로그 창: `2026-06-14T00:00:00+09:00`부터 `2026-06-14T00:01:40+09:00`까지
-- 실제 데이터 범위: 현재 KST calendar day가 시작된 직후 실행된 same-day rolling window입니다.
+- 요청한 KST 기준 로그 창: `2026-06-14T00:00:00+09:00`부터 `2026-06-14T03:02:30+09:00`까지
+- 실제 데이터 범위: 현재 KST calendar day의 00:00부터 감사 시각까지 접근 가능한 same-day rolling window입니다.
 - 확인 초점: 307/308, 404, 500/502/503/504, `--level error`
 
 ## 요약
 
-- 24시간 existence check는 정상적으로 Runtime Log를 반환했습니다. 최근 24시간 샘플 50 unique rows의 status mix는 `200` 45건, `307` 5건입니다.
-- 이번 same-day window(`00:00:00`~`00:01:40 KST`)에서는 status-specific query 기준으로 307/308/404/500/502/503/504 행이 모두 `0`건입니다.
-- `--level error` query에서도 실제 5xx로 필터링되는 행은 `0`건입니다. 따라서 이번 확인 범위에서 production runtime-visible 5xx는 발견되지 않았습니다.
+- 24시간 existence check는 정상적으로 Runtime Log를 반환했습니다. 최근 24시간 샘플은 50 raw rows / 50 unique rows였고, query/auth/tool failure는 확인되지 않았습니다.
+- 이번 same-day window(`00:00:00`~`03:02:30 KST`)에서 status-specific query 기준으로 307은 8건, 404는 1건 확인되었습니다. 308/500/502/503/504는 모두 0건입니다.
+- `--level error` query는 0건이었고, client-side 5xx 필터에서도 실제 5xx 행은 0건입니다. 따라서 이번 확인 범위에서 production runtime-visible 5xx는 발견되지 않았습니다.
+- 확인된 404는 `/posts/event/6` 1건이며 `referer: null`, user agent는 `meta-externalagent`입니다. 현재 증거만으로는 in-site navigation 문제라기보다 외부 crawler/unfurl 또는 stale legacy URL 접근으로 해석하는 것이 안전합니다.
 
 ## 데이터 무결성 참고
 
@@ -28,16 +29,16 @@ Vercel 프로젝트: `corp-web-japan`
 - 이 리포트는 Runtime Log 기반 운영 스냅샷이며 전체 트래픽 집계가 아닙니다.
 - Vercel CLI/API의 limit, dedupe, pagination 제약 때문에 일부 수치는 샘플 또는 capped evidence로 해석해야 합니다.
 - `--level error` 결과에는 5xx가 아닌 행이 섞일 수 있으므로 5xx 집계는 status field를 기준으로 별도 필터링했습니다.
-- 이번 cron run은 KST 일자 시작 직후 실행되어 actual same-day query window가 약 1분 40초로 매우 짧습니다. 따라서 당일 전체 결과가 아니라 같은 날짜 wiki page의 첫 rolling snapshot입니다.
+- 이번 run의 status-specific query들은 capped evidence에 도달하지 않았고, dedupe로 제거된 중복 row도 없었습니다.
 - Runtime Logs는 edge/static layer에서 처리된 모든 user-visible 404를 보장하지 않습니다. 이번 수치는 application runtime-visible log evidence입니다.
 
 ## 상태 코드별 요약
 
 | 상태 | 확인된 행 수 | 주요 해석 |
 |---|---:|---|
-| 307 | 0 | 이번 same-day query window에서는 redirect runtime rows가 확인되지 않았습니다. |
+| 307 | 8 | legacy 또는 allowlist redirect runtime rows가 확인되었습니다. 대부분 crawler user agent 또는 referer 없는 접근입니다. |
 | 308 | 0 | 이번 same-day query window에서는 canonicalization redirect rows가 확인되지 않았습니다. |
-| 404 | 0 | 이번 same-day query window에서는 runtime-visible 404 rows가 확인되지 않았습니다. |
+| 404 | 1 | `/posts/event/6` 1건입니다. `meta-externalagent` crawler/unfurl 성격이며 referer는 없습니다. |
 | 500 | 0 | 5xx 없음 |
 | 502 | 0 | 5xx 없음 |
 | 503 | 0 | 5xx 없음 |
@@ -46,11 +47,17 @@ Vercel 프로젝트: `corp-web-japan`
 
 ## 주요 404 / 리다이렉트 패턴
 
-이번 actual window에서 404/307/308 status-specific query가 모두 0건이므로 반복 path pattern은 확인되지 않았습니다.
-
 | 반복 | 경로 | 분류 | 비고 |
 |---:|---|---|---|
-| 0 | `-` | 없음 | 이번 window에서 확인된 404/redirect sample 없음 |
+| 1 | `/posts/event/6` | stale/external crawler 404 | `[runtime-404]`, `referer: null`, user agent `meta-externalagent/1.1`; 현재 증거만으로 redirect 추가 후보로 보기는 이릅니다. |
+| 1 | `/features/documentation/blog/9` | legacy external redirect | `https://www.querypie.com/features/documentation/blog/9`로 307; AhrefsBot 접근 |
+| 1 | `/features/documentation` | legacy external redirect | `https://www.querypie.com/features/documentation?category=blog`로 307; Sogou spider 접근 |
+| 1 | `/features/documentation/blog/12/internal-data-leaks` | same-origin redirect | `https://querypie.ai/blog/12/internal-data-leaks`로 307; Sogou spider 접근 |
+| 1 | `/ja/features/documentation/blog/2/querypie-cracking-global-markets` | same-origin redirect | `https://querypie.ai/blog/2/querypie-cracking-global-markets`로 307; Applebot 접근 |
+| 1 | `/features/documentation/blog/8` | legacy external redirect | `https://www.querypie.com/features/documentation/blog/8`로 307; AhrefsBot 접근 |
+| 1 | `/ja/features/documentation/blog/22/ai-agent-security-replit-case` | same-origin redirect | `https://querypie.ai/blog/22/ai-agent-security-replit-case`로 307; Applebot 접근 |
+| 1 | `/events/4/aip-mcp-hands-on-workshop` | redirect row | status 307 row는 확인되었으나 structured runtime message는 비어 있습니다. |
+| 1 | `/features/demo/webinars/2/okta-paloalto-querypie-webinar` | redirect row | status 307 row는 확인되었으나 structured runtime message는 비어 있습니다. |
 
 ## 5xx / error 로그
 
@@ -63,13 +70,15 @@ Vercel 프로젝트: `corp-web-japan`
 ## 운영적 해석
 
 1. 이번 확인 범위에서는 Vercel production Runtime Log 기준 5xx 이슈가 없습니다. direct `500`/`502`/`503`/`504` query와 `--level error` client-side 5xx filter가 모두 0건입니다.
-2. same-day window가 매우 짧아 404/307/308 패턴을 판단할 샘플이 아직 없습니다. 24시간 existence check는 로그 접근과 CLI query 자체가 정상임을 확인하기 위한 보조 증거로만 사용했습니다.
-3. 이 page는 하루 동안 3시간 간격으로 같은 날짜 report를 업데이트하는 rolling daily report입니다. 이후 run에서 당일 window가 넓어지면 404/redirect pattern과 error summary가 더 의미 있게 갱신됩니다.
+2. 307 rows는 기존 `features/documentation` 계열과 일부 event/webinar 계열 legacy URL 접근에 대한 redirect evidence입니다. structured message가 있는 행은 대부분 crawler user agent와 `referer: null`을 동반합니다.
+3. 404 row는 `/posts/event/6` 단일 hit이며 `meta-externalagent` user agent입니다. 반복성이 아직 낮고 referer도 없어 현재 in-site link 문제로 단정하지 않습니다.
+4. 이 page는 하루 동안 3시간 간격으로 같은 날짜 report를 업데이트하는 rolling daily report입니다. 이후 run에서 당일 window가 넓어지면 404/redirect pattern과 error summary가 계속 갱신됩니다.
 
 ## 권장 다음 조치
 
 - 현재 접근 가능한 same-day window 기준으로는 5xx 조치가 필요하지 않습니다.
-- 다음 scheduled run에서 같은 `Vercel Runtime Log - Jun 14` page를 업데이트해 당일 누적 runtime-visible pattern을 확장합니다.
+- `/posts/event/6`이 이후 run에서도 반복되거나 실제 user referer가 붙는 경우에만 canonical event route 또는 redirect 정책 검토 후보로 올립니다.
+- 307 legacy redirect rows는 현시점에서 정상적인 allowlist/redirect evidence로 보고, crawler성 접근과 실제 사용자 유입을 다음 run에서 계속 구분합니다.
 - 완료된 full-day authoritative total이 필요하면 Runtime Logs 만료 전에 별도 archival pipeline으로 raw log evidence를 보존해야 합니다.
 
 ---
